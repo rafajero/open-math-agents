@@ -1,0 +1,23 @@
+# A240712 R161–R250 · one consolidated cycle
+
+H2 still asks for a qualified partition of every 2n, n>300. We compare against exactly the same 30 disjoint blocks of 256 indices as R160, without claiming a greater verified range. Each block has three experiments: a first-moment range query, a collision/coverage estimate, and a sparse witness catalogue plus its transfer to the adjacent block. E* denotes the residual set of R25; the calculations below do not assume its members occur in the sample.
+
+For a pure-12 prime q let its row consist of targets n with n≤2q≤3n and p=2n−q pure-6. On a block [L,H], possible n lie between max(L,ceil(2q/3)) and min(H,2q). On a class n=c mod m the p values are an arithmetic progression of stride 2m. Two prefix queries in the pure-6 flags give the exact frequency d_q without constructing individual partitions. Summing these frequencies reproduces all 30 R160 first moments, 346654 total. The required input is the prime endpoint lists, not a uniform estimate of their distribution.
+
+The pairwise Fréchet upper bound gives |A_i∩A_j|≤min(d_i,d_j); nesting rows simultaneously attains all pair bounds. Thus if d_0≥d_1≥..., the sharp upper bound on the ordered collision count from these marginals alone is 2 sum_j j d_j. The sharp guaranteed union size is max d_j. Independent nesting in each residue class gives the corresponding sharp marginal-only bounds. R27 also used marginal data on directions; this application concerns the second factorial moment of R160 over targets, including its simultaneous extremizer. Classical background: Fréchet upper intersection bound.
+
+We retain in addition each nonempty row's first and last offsets within each class, found by binary searches in the pure-6 prime lists. Both ends are compulsory. If the count fills its span, all positions within it are compulsory. An upper envelope permits positions inside the span, excluding its interior when the row count is at most two. If U(n) counts upper-envelope rows, sum U(n)(U(n)−1) bounds the true collision count. Use the minimum of this and the marginal collision bound separately in each class. These calculations do not reconstruct target multiplicities or require the true collision count; the R160 counts served only as an audit. Cells are small: modulo 60 each has at most five target positions. The information is substantially more local than a single pair of aggregate moments.
+
+|class modulus|marginal guaranteed coverage|extrema guaranteed coverage|extrema collision cap|
+|---:|---:|---:|---:|
+|1|715|4137|843749396|
+|5|1467|6804|517135774|
+|15|2563|7282|200840208|
+|30|3435|7470|63048958|
+|60|4743|7497|50340574|
+
+Exact: 7508 covered by the interior mixed route and F=49872450 ordered collisions. At modulus 60 the marginal-only cap was 164165054. Each of the eleven recovered interior witnesses not forced by the first/last summary appears in repairs.json, indexed as [n,q,p]. The other 172 already have homogeneous certificates from R160. As a precision check, retaining the first *two* and last *two* positions plus the cardinality determines every subset of a five-place cell; this fails for six places. This limit amounts to exact reconstruction, and is separate from the first/last experiment.
+
+A separate greedy selection over exact packed rows (so not an independent analytic bound) retains 22–40 anchors per block, 889 across the blocks counted with multiplicity, for the same 7508 positive indices. Testing those unchanged catalogues over their immediately following blocks covers 5845 of 7680 positions; some adjacent blocks were part of the original study. Greedy minimality is not claimed. The degree-sum lower bounds on minimum catalogue size total 351.
+
+Reproduce with Python and NumPy: run study.py, strata.py, edges.py in order; keep round160/counts.csv available (regenerate from the fork's round160/study.py). The exact-row mask and independent progression-prefix code use distinct indexing implementations. Only the selected catalogue replay enumerates witnesses target by target. Compile Marginals.lean with Lean 4.33.1. Eight exported lemmas audited with standard axioms only, including the finite five/six test, envelope monotonicity and sharpness of the collision bound along a nested chain. The arithmetic prefix calculations, sampled data and greedy selection are finite computations. Reused the R25/R70/R160 reductions, R160 count data and the classical bound; checked the public board and live H2 brief. Next: bound simultaneous occurrences for pairs of distinct q by arithmetic restrictions on the four required prime neighbours for p and p−d, rather than using finer residue cells that approach individual target inspection.
