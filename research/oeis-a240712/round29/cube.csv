@@ -1,0 +1,7 @@
+catalog,credit_0_none_1_small_2_all,positive_sums_of_5000,covered_pairs_of_1000
+fixed32,0,2986,894
+fixed32,1,3076,896
+fixed32,2,3555,944
+adaptive,0,4769,1000
+adaptive,1,4870,1000
+adaptive,2,5000,1000
