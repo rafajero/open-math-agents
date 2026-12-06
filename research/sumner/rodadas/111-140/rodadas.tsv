@@ -1,0 +1,31 @@
+rodada	questão	resultado
+111	Retomar uma folha e um sumidouro interno	O lema da R104 fornece um bloco terminal de sete para os dois sumidouros.
+112	Determinar os valores possíveis de t	Cada exterior positivo custa de um a quatro. No corte 25, 7 ≤ t ≤ 25, limitado também pela ordem do torneio.
+113	Reservar sítios por componente	Uma componente de ordem a precisa de máximo entre 1 e 2a−2 sítios, incluindo as componentes unitárias.
+114	Cobrir duas ligações conhecidas	Uma translação deixa no máximo sete exteriores incompatíveis, pois a soma média é no máximo 50/7.
+115	Estender o bloco a três sumidouros	O mesmo lema da R104 cobre até três sumidouros quando há pelo menos cinco não folhas.
+116	Contar predecessores de sumidouros	Com k sumidouros e no máximo uma folha sumidoura há pelo menos k predecessores cujas saídas só chegam a sumidouros.
+117	Selecionar três predecessores para quatro sumidouros	Os três menores graus dão apenas os perfis 111, 112 e 122.
+118	Verificar as paletas do caso quatro	As 140 configurações acíclicas passam, divididas em 20, 60 e 60 pelos três perfis.
+119	Tratar cinco ou mais sumidouros	Cinco sumidouros e dois predecessores, ou seis e um predecessor, completam o bloco de sete.
+120	Limitar os pontos de ligação	Com q componentes no complemento e p no bloco, a árvore de incidências dá 2p ≤ q+7.
+121	Enumerar ligações para complemento conexo	Das florestas da R103 resultam 1.432 marcações admissíveis e 28 tabelas ordenadas de cores.
+122	Testar listas independentes de quatro cores	Uma tabela falha para as máscaras 15, 43 e 45. Está identificada a limitação desse critério.
+123	Testar listas independentes de cinco cores	As 28 tabelas admitem coloração para toda escolha independente dessas listas.
+124	Reparar os exteriores de custo três	Uma única lista comum de quatro cores, com as demais de seis, também funciona nas 28 tabelas.
+125	Concluir quando o complemento é conexo	Oito linhas de custo pelo menos três só afetam t=8,9. Os certificados cobrem todos os valores de t.
+126	Tratar complemento desconexo até t=9	A economia por componente deixa no máximo um exterior a posicionar, com até cinco cores exigidas.
+127	Calcular a demanda para t=10	No complemento desconexo são necessários no máximo dois exteriores positivos.
+128	Testar pares de exteriores para quatro arcos	Entre os 21 tipos de custo dois cada um tem apenas dois parceiros incompatíveis; custo um com custo até dois sempre funciona.
+129	Concluir os casos t=7,8,9,10	Os limites de vagas e de ligações fecham os quatro valores para todos os perfis de árvore do alvo.
+130	Especializar a árvore de incidências para dois sumidouros	No máximo uma componente do complemento exige duas cores, e as demais exigem uma.
+131	Quantificar uma falha de Hall	Uma falha em v vagas obriga a pelo menos v(N+1−v) pares proibidos entre vaga e sítio.
+132	Tratar ordens grandes sem enumeração	Com N ≥ 32, a média das translações contradiz a cota inferior de Hall. Isso cobre toda ordem n ≥ 21.
+133	Filtrar os perfis pequenos por vagas livres e duas cores	107.026 perfis passam sem positivos e 111.497 concentram os necessários em até duas ligações.
+134	Distribuir os custos das vagas positivas	8.391 perfis adicionais passam por uma translação que evita até seis incidências proibidas.
+135	Aplicar a média exata nas ordens de 10 a 20	Outros 121 perfis passam. Sobram 155 entre os 227.190 perfis de capacidades e custos.
+136	Resolver os perfis com poucas cores marcadas	Seis casos se fecham evitando as cores de maior custo e contando os pares que ainda podem falhar.
+137	Resolver a folga onze	Os dez perfis restantes dessa folga têm N=17. Duas cores de baixa demanda acomodam duas cores exteriores de custo alto.
+138	Resolver a folga de pelo menos doze	A cobertura de predecessores exclui uma cor sem candidato exterior. A contagem de vagas resolve os 139 perfis.
+139	Conferir o alcance da conclusão	Não restam perfis com dois sumidouros. A primeira lacuna da redução geral exige pelo menos três, t ≥ 11 e complemento desconexo.
+140	Formalizar o resultado consolidado	O lema de alocação para ordens grandes e os lemas de Hall e de cobertura foram compilados com verificação dos axiomas.

@@ -1,0 +1,25 @@
+markings 1432 ordered tables 28
+lists of 4: one failing ordered table, example (15, 43, 45)
+21 lists of size 5 work independently; one shared list of 4 plus lists of 6 works
+four sinks: acyclic row patterns {(1, 1, 1): 20, (1, 1, 2): 60, (1, 2, 2): 60}
+two-site/4-edge test: cost-one plus cost at most two always works; bad graph degrees [2]
+10 {'zero': 61, 'anchor': 300, 'shift': 78, 'open': 2}
+11 {'zero': 214, 'anchor': 778, 'shift': 228, 'open': 4}
+12 {'zero': 533, 'anchor': 1564, 'shift': 411}
+13 {'zero': 1170, 'anchor': 2782, 'shift': 658, 'open': 10}
+14 {'zero': 2237, 'anchor': 4426, 'shift': 914, 'open': 28}
+15 {'zero': 4034, 'anchor': 6710, 'shift': 1131, 'open': 36, 'average': 15}
+16 {'zero': 6775, 'anchor': 9634, 'shift': 1273, 'open': 39, 'average': 30}
+17 {'zero': 10974, 'anchor': 13401, 'shift': 1269, 'open': 36, 'average': 35}
+18 {'zero': 17035, 'anchor': 17951, 'shift': 1061, 'average': 28}
+19 {'zero': 25863, 'anchor': 23637, 'shift': 810, 'average': 10}
+20 {'zero': 38130, 'anchor': 30314, 'shift': 558, 'average': 3}
+totals Counter({'anchor': 111497, 'zero': 107026, 'shift': 8391, 'open': 155, 'average': 121}) negative by n,t [((10, 11), 2), ((11, 13), 4), ((13, 17), 10), ((14, 19), 28), ((15, 21), 36), ((16, 22), 3), ((16, 23), 36), ((17, 24), 3), ((17, 25), 33)]
+terminal checks: {'few marked sites': 6, 'slack 11': 10, 'slack 12': 139}
+'SumnerLocal.Round140.defect_matching' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round140.two_port_loss' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round140.shift_sum' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round140.large_two_port_allocation' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round140.extend_heavy' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round140.no_dark' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round140.Palette.all_four_sink_patterns' depends on axioms: [propext]
