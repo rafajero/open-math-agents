@@ -1,0 +1,12 @@
+8 old tested 346 left 24 nodes 74092
+8 one tested 24 left 24 nodes 822
+8 two tested 24 left 24 nodes 4312
+8 three tested 24 left 10 nodes 10903
+summary 8 {'old': 322, 'three': 14} unresolved 10
+7 one tested 77 left 77 nodes 1895
+7 two tested 77 left 64 nodes 14004
+7 three tested 64 left 20 nodes 60082
+summary 7 {'two': 13, 'three': 44} unresolved 20
+audited positive certificate leaves 62673 negative complete matrices 30
+'SumnerLocal.Round108.finish' depends on axioms: [propext, Quot.sound]
+'SumnerLocal.Round108.cover_sound' does not depend on any axioms
