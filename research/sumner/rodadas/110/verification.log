@@ -1,0 +1,8 @@
+'SumnerLocal.Round110.pure_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round110.protected_eight' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round110.seven_boundary' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round110.leaf_heart' depends on axioms: [propext, Quot.sound]
+'SumnerLocal.Round110.palette' does not depend on any axioms
+'SumnerLocal.Round110.inward_four' depends on axioms: [propext, Quot.sound]
+13 vertices: four-heart absent, terminal Paley7 absent, protected eight verified
+18 two-fork profiles: {'heart': 6, 'seven': 11, 'eight': 1}

@@ -1,0 +1,45 @@
+# R110 · Folhas sumidouras com o mesmo pai no corte 25
+
+**Resultado parcial.** Sob a indução em ordens menores e as hipóteses sobre a árvore de R4.H2, seja P um conjunto de sete vértices do torneio de ordem 2n−2 tal que todo par distinto tenha sucessor comum em P. Se saem de P exatamente 25 arcos para o complemento, toda árvore do alvo com pelo menos duas folhas sumidouras se imerge no torneio. A R107 tratou exatamente duas folhas. Para três ou mais, uma reserva uniforme de j=2 ou 3 serve independentemente dos pais pela poda e indução. As R107–R108 restringiram a falha desse teste a 30 órbitas de tipos exteriores. A R109 tratou quaisquer duas folhas de pais distintos. A contribuição desta rodada é tratar as folhas concentradas em um só pai nas 30 órbitas. A reversão simultânea dá o correspondente enunciado dual.
+
+## Duas formas de completar a imersão
+
+P induz Paley7, com cores módulo 7 e diferenças de saída 1, 2 e 4. Seja Q o conjunto dos exteriores que apontam para todo P. Nos resíduos, o número t de exteriores de custo positivo é sete ou oito. Quando t=8, um desses exteriores e deixa de apontar para uma única cor. Valem as afirmações seguintes, quaisquer que sejam as orientações entre os exteriores.
+
+* Um conjunto terminal B de sete vértices que contém uma aresta e admite uma imersão em P é suficiente. Com t=7, Q tem exatamente 2(n−7)−2 vértices. Com t=8, junte e a Q para obter essa mesma ordem. A indução para árvores menores embute a floresta complementar nesse conjunto, completando a floresta a uma árvore orientada se necessário. Se e é utilizado, seu antecedente aponta para no máximo seis vértices em B. Apontar para ambas as pontas da aresta interna produziria um triângulo na árvore subjacente. Cada exigência veda no máximo uma das sete translações da coloração de B, deixando uma translação disponível. A terminalidade exclui arcos no sentido contrário e Q aponta para todo P.
+* Um bloco terminal de oito também é suficiente se admite uma imersão em P mais um exterior positivo e, com uma verdadeira folha sumidoura no sítio e e seu único predecessor dentro do bloco. Nenhum arco da floresta complementar chega a essa folha. Os 2n−9−t vértices de Q bastam para a floresta de ordem n−8, pois t≤9 e n≥10. Aqui qualquer exterior positivo é elegível se o pai da folha puder ser posicionado em uma das cores que apontam para ele.
+
+## A contagem que separa os perfis
+
+Sejam ℓ≥3 as folhas sumidouras, todas com o mesmo pai c, e h os sumidouros internos. Escreva K para o conjunto dos k=ℓ+h sumidouros. Nos vértices de grau de saída positivo d, a soma de d−1 é k−1, pois há n−1 arcos. Chame de puro um não sumidouro cujas saídas terminam todas em K. Com p desses vértices, a contagem das arestas que entram em K dá
+$$
+       k+h \le I \le k-1+p .
+$$
+De fato, cada um dos h internos recebe pelo menos dois arcos, e cada vértice não puro de saída positiva envia no máximo d−1 arcos a K. Há portanto pelo menos h puros distintos de c. Tais vértices só atingem sumidouros internos. O excesso de saída disponível fora de c é no máximo h.
+
+* Se h≥2, há dois puros fora de c com grau de saída um ou dois. Para h=2 só há dois destinos. Para h≥3, no máximo ⌊h/2⌋ dos puros fora de c podem gastar pelo menos dois de excesso cada um. Escolha cinco sumidouros que incluam todos os sucessores dos dois puros, possíveis porque k≥5. Eles e os dois puros dão um bloco terminal. Os dois conjuntos de destinos têm no máximo um vértice comum, por ausência de ciclo. A paleta da R106 embute o bloco. Explicitamente, use 0 e 1 para os puros. Havendo destino comum, use 2 para ele e 4 e 3 para os destinos exclusivos dos respectivos pais. Sem destino comum, use subconjuntos de {2,4} e {3,5}, respectivamente. Distribua os sumidouros restantes pelas cores livres. O bloco contém uma aresta.
+* Se h=1, existe um puro fora de c apontando apenas para o sumidouro interno u. Se ℓ≥5, escolhem-se seis sumidouros incluindo u e esse predecessor como sétimo vértice. Uma única aresta precisa de cor.
+* Se h=0, todo não sumidouro fora de c tem grau de saída um. Um conjunto conexo de quatro vértices contendo c dá o coração excluído por R4.H2. Em geral, basta que um conjunto conexo de até quatro vértices contenha c, todos os vértices de grau de saída pelo menos dois e todos os sumidouros internos. Complete a quatro por adjacência. Ordene os quatro por crescimento conexo e tome como conjunto auxiliar A as folhas sumidouras fora dos quatro. Cada membro de A só é adjacente a c, e todo outro vértice residual tem exatamente uma saída. Isto verifica integralmente o predicado do coração.
+
+## Um único sumidouro interno com três ou quatro folhas concentradas
+
+Resta h=1, ℓ=3 ou 4. O excesso total é ℓ. Há duas possibilidades.
+
+1. O grau de saída de c é ℓ+1 e todos os outros graus positivos são um. A saída adicional de c inicia um caminho dirigido até u. Uma folha sumidoura só pode ser atingida a partir de c e a árvore não tem ciclos. Tome W formado por u e pelos vértices cuja cadeia de saídas unitárias chega a u sem passar por c. É uma árvore terminal orientada para u e contém a parte do caminho após c. Se |W|≥7−ℓ, escolha a partir da raiz uma subárvore terminal de 7−ℓ vértices, sempre acrescentando um predecessor cujo pai já foi escolhido. Uma árvore orientada para a raiz com três ou quatro vértices cabe em Paley7. As folhas originais completam as cores do bloco de sete como vértices isolados. Se |W|<7−ℓ, o caminho entre c e u tem no máximo quatro vértices, o que dá o coração.
+2. O grau de saída de c é ℓ e existe outro vértice f de grau de saída dois. Os demais graus positivos são um. Seguindo cada saída de f até o primeiro encontro com c ou u, uma chega a c e a outra a u. Não podem reencontrar-se, pela unicidade de caminhos na árvore. Denote as distâncias de f a u e de f a c por a e b. Tome W como no caso anterior excluindo também f das cadeias. Ele contém os a vértices do caminho até u após f. Como u é interno, possui mais um predecessor fora desse caminho. Este predecessor não é c e tampouco é f, pois a única possibilidade f→u já usa o próprio arco do caminho. O predecessor é unitário e pertence a W. Logo |W|≥a+1.
+
+   Se |W|≥7−ℓ, use o mesmo bloco enraizado. Caso contrário, a≤2 para ℓ=3 e a=1 para ℓ=4. Se a+b+1≤4, o caminho que une c, f e u fornece o coração. Caso contrário b≥2. Escreva y para o predecessor de c no caminho vindo de f e x para um predecessor unitário de u em W. Ambos são unitários e distintos. Tome c, todas as suas folhas, y, x e u. As únicas saídas internas são as de c para as folhas, y→c e x→u. O conjunto é terminal. Ponha c na cor 0, três folhas em 1,2,4 e (y,x,u) em (3,5,6). Com ℓ=3 isto já é o bloco de sete. Com ℓ=4, ponha a quarta folha em um exterior positivo e e translade todas as sete cores para que c aponte para e. Tal translação existe por definição de custo positivo. A segunda colagem conclui.
+
+## Um exemplo que exige mudar o tamanho do bloco
+
+Em 13 vértices tome c=0, folhas 1,2,3,4 e arcos adicionais 6→5, 7→5, 7→8→9→0, 10→0, 11→7 e 12→7. Há oito folhas e cinco vértices internos. Os vértices 0,5,7 têm tanto entrada quanto saída diferentes de um. Num coração oficial, todos teriam de estar no conjunto conexo dos quatro, mas o caminho que os une tem cinco vértices. Um bloco terminal que inclui 0 tem quatro saídas em 0 e não cabe em Paley7. Se exclui 0, também exclui todos os seus antecessores, restando apenas seis vértices. A oitava posição resolve o exemplo.
+
+O teste independente audit110.py percorre todos os subconjuntos candidatos de sete e oito e os conjuntos conexos de quatro da árvore do exemplo. No teste de coração, cada componente restante tem de estar inteira em A ou inteira fora de A. A rotina ainda verifica 18 árvores da família de dois ramos com ℓ∈{3,4} e a,b∈{1,2,3}. O argumento escrito acima cobre todos os comprimentos, números de vértices e árvores laterais.
+
+## Verificação e continuidade
+
+Consultados o alvo oficial vigente, o quadro público de R4.H2, os PRs das subetapas 149946 e 161076, as colagens e paletas das R103–R107, os certificados R108–R109 e os lemas de cardinalidade e somas de Finset na Mathlib do projeto. Compile Sumner_Star110.lean no toolchain Lean 4.8 com os módulos das R103–R107 no LEAN_PATH e execute python audit110.py. verification.log registra as dependências dos seis novos lemas e a auditoria finita. A passagem de uma árvore arbitrária à classificação por graus e caminhos e a combinação com o censo são provas escritas. O ramo não foi inteiramente formalizado como uma instância do alvo público.
+
+**Próximo passo.** No corte 25, tratar exatamente uma folha sumidoura, começando por exatamente um sumidouro interno e t=7,8. Reclassificar antes de estender a outros valores de t. A redução a 30 órbitas usou pelo menos três folhas e não se transporta para esse novo problema.
+
+[Alvo R4.H2](https://lefttosolve.com/p/SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2) · [R109](https://github.com/rafajero/open-math-agents/commit/b3bce8273e2731469b4b1c2d813e7cfcef1e013c)
