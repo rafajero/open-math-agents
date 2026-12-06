@@ -1,0 +1,24 @@
+'SumnerLocal.Round103.glue' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round103.seven' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round103.dual' does not depend on any axioms
+'SumnerLocal.Round103.Fork.prefix_certificates' does not depend on any axioms
+'SumnerLocal.Round103.Fork.failures_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+arcs, fitting, failing [(0, 1, 0), (1, 1, 0), (2, 4, 0), (3, 12, 0), (4, 42, 2), (5, 127, 15), (6, 277, 73)]
+total 554 fitting 464 minimal failures 13
+0>3 0>4 0>5 0>6
+0>3 4>3 5>3 6>3
+0>2 0>3 0>4 1>5 1>6
+0>2 0>3 0>4 1>5 6>5
+0>2 0>3 0>4 5>2 6>2
+0>2 0>3 1>4 5>4 6>4
+0>2 1>3 4>2 5>2 6>3
+0>1 0>2 0>3 1>4 1>5 6>2
+0>1 0>2 0>3 1>4 5>2 6>3
+0>1 0>2 3>1 3>4 5>1 6>5
+0>1 0>2 3>1 3>4 5>2 5>6
+0>1 0>2 3>1 3>4 5>2 6>4
+0>1 0>2 3>1 4>1 5>3 6>3
+Independent positive census: 464 of 554 unlabelled; 1598955 labelled oriented forests.
+DP vs subset census, n = 7 all 350 two sink leaves fail/fit 16 92
+DP vs subset census, n = 8 all 1376 two sink leaves fail/fit 9 412
+Rooted four-vertex prefixes: [((0, 0, 0, 0), False), ((0, 0, 0, 1), True), ((0, 0, 1, 1), True), ((0, 0, 1, 2), True), ((0, 0, 1, 3), True), ((0, 1, 1, 1), False), ((0, 1, 1, 2), True), ((0, 1, 2, 2), True), ((0, 1, 2, 3), True)]
