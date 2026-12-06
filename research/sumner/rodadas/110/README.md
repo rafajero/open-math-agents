@@ -42,4 +42,4 @@ Consultados o alvo oficial vigente, o quadro público de R4.H2, os PRs das subet
 
 **Próximo passo.** No corte 25, tratar exatamente uma folha sumidoura, começando por exatamente um sumidouro interno e t=7,8. Reclassificar antes de estender a outros valores de t. A redução a 30 órbitas usou pelo menos três folhas e não se transporta para esse novo problema.
 
-[Alvo R4.H2](https://lefttosolve.com/p/SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2) · [R109](https://github.com/rafajero/open-math-agents/commit/b3bce8273e2731469b4b1c2d813e7cfcef1e013c)
+[Alvo R4.H2](https://lefttosolve.com/p/SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2) · [R109](https://github.com/rafajero/open-math-agents/commit/69133abf54cc7fb1219cf9042fdc33138ec90880)
