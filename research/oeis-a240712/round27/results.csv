@@ -1,0 +1,5 @@
+range,pool,targets,positive_mixed_marginal,positive_mixed_cut,positive_mixed_exact,positive_either_marginal,positive_either_cut,positive_either_exact,sum_mixed_marginal,sum_mixed_cut,sum_mixed_exact,sum_either_marginal,sum_either_cut,sum_either_exact,strict_mixed,strict_either
+R26,first32,1000,920,921,927,976,976,976,2699,2753,2791,4095,4242,4266,53,134
+R26,screened,1000,1000,1000,1000,1000,1000,1000,37144,37145,46047,44597,44779,60586,1,158
+fresh,first32,1000,858,859,893,969,969,969,2051,2084,2269,3801,3989,4020,33,165
+fresh,screened,1000,1000,1000,1000,1000,1000,1000,37561,37561,46475,44833,45010,60950,0,153
