@@ -1,0 +1,6 @@
+'Sumner620.cheap_fallback' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Sumner620.two_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner620.three_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner620.smallest_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+patterns 193 universal triples 1386
+1 21 231 385 105 0 0 
