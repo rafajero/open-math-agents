@@ -1,0 +1,3 @@
+'Sumner260.slots' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Sumner260.cheapest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner260.cheap_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
