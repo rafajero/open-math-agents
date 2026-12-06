@@ -1,0 +1,40 @@
+'SumnerLocal.Round104.three_sinks_forks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLocal.Round103.glue' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round103.seven' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round103.dual' does not depend on any axioms
+'SumnerLocal.Round104.small_kernel' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round104.terminal_seven_of_bounded' depends on axioms: [propext, Quot.sound, Classical.choice]
+'SumnerLocal.Round104.cut_of_bounded' depends on axioms: [propext, Quot.sound, Classical.choice]
+Level00.lean: 1 kernel-checked declarations. SHA256 da411b7767b1ccf22a27c267e3dc96c89904e0d1a88f2f2d86dd0cb1a856780a
+Level01.lean: 1 kernel-checked declarations. SHA256 7964a7a11ec9b2bca13e5907fe7f660bb9162ab082bae86e185d92ea7a800cf3
+Level02.lean: 2 kernel-checked declarations. SHA256 81caa988ec035fa2a7bb945af619cac8e99513a3e5d0f3b092171d4a8f2ab9f3
+Level03.lean: 5 kernel-checked declarations. SHA256 80069d58e52f3d419b4d0b09c2973c228d585a65c1c990966af870d776f778d8
+Level04.lean: 13 kernel-checked declarations. SHA256 bf642ffe93043565e068acf25e38f170c062a73261240c38a6aa2c9adbfb06aa
+Level05.lean: 39 kernel-checked declarations. SHA256 5eeec944b287f839da4363fc6ce5d035be950f50a9212216df9fe36a7cebbfd2
+Level06.lean: 124 kernel-checked declarations. SHA256 76ea7d1c0d0963e95eb70c883b37848966d0565ef12d71b65f409a73cdf99af5
+Level07.lean: 51 kernel-checked declarations. SHA256 dd3750bd76a81f7d222320507f192c8e8857282412588fa443154f283b529f3c
+Level08.lean: 45 kernel-checked declarations. SHA256 2d5311662c74612c86b316872bb8156127a41ca0f913175f993a3fb9d1c49d6d
+Level09.lean: 49 kernel-checked declarations. SHA256 13d9d665f416d3de3f0b8a668aedeb530e75ca18636abc56ea5fe5e9ddc0c43f
+Level10.lean: 53 kernel-checked declarations. SHA256 121d605e98901afc47b6ef20c64c2b5d48ce51abad06a90cc21527cdb7765fcc
+Level11.lean: 57 kernel-checked declarations. SHA256 123fc6f97940f5ada0fb177fab976ba0b993a1280afd7642fb8e287f6c6c832f
+Level12.lean: 61 kernel-checked declarations. SHA256 a2187351942f445ae05305b3bb3dc0ef797907519be6f602d961309aa526fbc8
+Level13.lean: 65 kernel-checked declarations. SHA256 282e7b77070e24b83b87a554498901568518b0e9f84ade0a6396fead8d01c4cf
+Axioms across census files: ['Classical.choice', 'Quot.sound', 'propext']
+Necessary range, levels 0..13: 5757 source extensions, 4099 positive certificates, 1658 isomorphisms, 498531 terminal subsets checked independently.
+21261 labelled extensions checked, 16653 positive, 4608 negative; 83416999 terminal subsets inspected.
+7 51 max nonleaves 5 bad >=5 1 target {('comparable', 3): 1, ('incomparable', 3): 1, ('incomparable', 4): 1, ('ternary', 2): 2, ('ternary', 3): 4, ('ternary', 4): 1}
+example (((0, 1), (0, 2), (3, 1), (3, 4), (5, 2), (6, 4)), 5, 3, 1)
+8 45 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+9 49 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+10 53 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+11 57 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+12 61 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+13 65 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+14 69 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+15 73 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+16 77 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+17 81 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+18 85 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+19 89 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+20 93 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
+21 97 max nonleaves 4 bad >=5 0 target {('comparable', 3): 1, ('incomparable', 3): 1, ('ternary', 2): 2, ('ternary', 3): 1}
