@@ -1,0 +1,31 @@
+Rodada	Meta	Resultado verificado	Evidência
+41	Reproduzir a base da R40	42.357 de 66.646 totais múltiplos de 30 admitem o centro homogêneo antes de k².	Reexecução sobre 630≤T≤2.000.000
+42	Isolar a exceção entre k² e kℓ	Um composto sem fator abaixo de k, nessa faixa e abaixo de k³, só pode ser k².	Prova de fatoração
+43	Medir o ganho da primeira extensão	51.446 totais cobertos, ganho de 9.089. Em T=810, 41+769=53+757.	Enumeração com as duas distâncias
+44	Quantificar os falsos pares do teste sem exclusão	16.963 ocorrências inválidas. Em T=690, as pontas superiores 641 e 647 refletiriam em 49 e 43.	Contagem por ocorrência, incluindo as duas orientações de distância testadas 6 e 12
+45	Testar o limite superior da primeira faixa	Em T=690, o primo 613 tem complemento 77=7×11. A exclusão de apenas 49 não vale no extremo kℓ.	Contraexemplo numérico ao prolongamento
+46	Ampliar até o segundo quadrado	58.890 totais cobertos com x e x+d abaixo de ℓ² e exclusão dos compostos efetivos.	Teste de alcance da região
+47	Classificar os compostos da faixa cúbica	Abaixo de k³, todo composto sem fator abaixo de k é produto de exatamente dois primos, admitida repetição.	Prova algébrica e comparação com divisão direta
+48	Confrontar a faixa cúbica com a R40	65.826 totais cobertos; 820 ficaram sem certificado nesse teste. Para k≥11 todos os alvos da amostra foram cobertos.	Contagem por menor primo omitido
+49	Usar os dois primos superiores na reflexão	Um fator de x+h não pode dividir T+h nem T+h+b se q e q+b forem primos maiores que o fator.	Identidade por redução módulo r
+50	Permitir testes diretos de pequenos primos	Se o divisor testado coincide com o próprio número, a posição permanece elegível. O certificado cúbico incorpora essa exceção.	Verificação lógica e por crivo independente
+51	Transferir a reflexão para a solução mista	Dois complementos a distância 6 certificados e uma parcela superior de distância 12 dão a soma qualificada no alvo.	Prova em ambas as orientações da parcela inferior
+52	Comparar centros no alvo e deslocados	Na primeira faixa de 10 mil, com todos os sinais e a janela cúbica sem testes extras, 3.878 têm centro no alvo e 5.242 têm centro deslocado; pode haver interseção.	Separação das orientações
+53	Diagnosticar a obstrução módulo 3	Na faixa inicial, a janela quadrática com sinais não certificou nenhum T não divisível por 3. A janela cúbica com sinais certificou 2.388 desses totais.	Estratificação por T módulo 3
+54	Testar 3 diretamente nas duas pontas inferiores	A cobertura cúbica com todos os sinais passou de 5.701 para 9.565 em 10 mil totais na faixa inicial.	Comparação com a mesma altura máxima de 4.096
+55	Acrescentar o teste direto por 5	A cobertura chegou a 9.977 de 10 mil na faixa inicial. Em 63 o teste só encontrou orientações mistas.	Separação entre êxitos mistos e homogêneos
+56	Medir as perdas por impor pureza antecipadamente	Na faixa inicial, o último teste encontrou 9.911 alvos com solução mista e 6.372 com solução mista pura dentro das mesmas janelas.	Pureza exigida somente nos dois somandos escolhidos
+57	Repetir a regra congelada na segunda faixa	Em 10 mil totais a partir de 2.100.002, os três testes cúbicos com sinais resolveram 5.094, 9.106 e 9.901.	Validação em faixa distinta e divisão direta de amostras
+58	Identificar o status dos 99 controles	Todos os 99 que faltavam têm centro homogêneo de distância 6 em busca mais ampla. Portanto nenhum deles pertence a E*.	Testemunhas individuais em summary.json
+59	Estabelecer o limite para um perfil modular fixo	Com altura L fixa, uma solução com primo a distância ≤L da borda exige ponto em uma de L+1 translações dos primos.	Contagem superior por (L+1)π(N)
+60	Controlar perfis excepcionalmente grandes	Para o J-ésimo primo omitido exceder um bloco de J primos de teste, pelo menos um precisa dividir um dos totais deslocados.	Contagem por um número limitado de progressões
+61	Permitir qualquer função finita do perfil	As janelas de borda assim escolhidas cobrem um conjunto de densidade zero, mesmo sem limite de crescimento imposto à função do perfil.	Desigualdade finita e densidade zero dos primos
+62	Buscar a parcela pura de distância 12 no interior	Em 10 mil totais da primeira faixa, sempre existiu q entre n e 3n/2 com complemento puro de distância 6. O maior primeiro posto foi 258.	Catálogo ordenado de primos puros de distância 12
+63	Medir a mesma regra na segunda faixa	Os 10 mil totais tiveram solução interior; o maior primeiro posto foi 295. Recuperou os 99 controles da R58.	Regra preservada; 9.817 de 10 mil até o posto 128
+64	Testar o posto 295 em ordem de grandeza maior	No bloco de mil totais pares a partir de 10⁸, quatro ultrapassaram 295. O maior primeiro posto foi 412.	Crivo segmentado na vizinhança de T/2
+65	Testar se 512 posições bastariam	No bloco de mil totais pares a partir de 10¹⁰, um ultrapassou 512; precisou do posto 569.	Divisão direta das pontas e dos vizinhos da testemunha extrema
+66	Submeter a escolha interior a novo teste de escala	No bloco de mil totais pares a partir de 10¹², 44 ultrapassaram 295 e três ultrapassaram 512. O maior primeiro posto foi 877.	Para T=1.000.000.000.894, x=499.999.849.403 e q=500.000.151.491
+67	Caracterizar os alvos que selecionam um mesmo q	O candidato de índice i aparece num único intervalo de índices n, delimitado pelos candidatos i−K e i; as restrições do complemento apenas encurtam esse intervalo.	Fórmula confrontada com 1.024 combinações de catálogos e postos
+68	Somar os comprimentos dos intervalos	A soma é no máximo KX para n≤X; cada alvo seleciona no máximo K candidatos.	Dupla contagem e identidade de transposição
+69	Aplicar Brun–Titchmarsh por intervalo	O número de alvos cobertos é O(X/√log X + KX/log log X), mesmo aceitando qualquer primo como complemento.	Prova analítica uniforme no catálogo e no posto; hipóteses explícitas na formalização auxiliar
+70	Fechar o ciclo e auditar as implicações	Para K=o(log log X) a cobertura tem densidade zero. A existência ponto a ponto no conjunto residual permanece aberta.	12 lemas auxiliares compilados no fechamento; aplicações analíticas justificadas no texto
