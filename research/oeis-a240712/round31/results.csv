@@ -1,0 +1,7 @@
+range_start,catalog,overlap_rows,pairs,before,confirmed,fork,fork_beyond_catalogue_mixed,exact,both_flanks_already,any_flank_already,first_flank_cross_verified,both_flanks_deficient_no_center,flat_pass,strat_pass,directional_joint_pass,directional_one_flank,directional_two_qualified,actual_one_flank,bound_loss_only,midpoint_count_insufficient,actual_midpoint_joint_pass,conditional_any,new_qualified_vs_before
+25001,adaptive,0,1000,1000,1000,1000,0,1000,988,1000,0,0,0,0,0,0,1000,0,0,0,0,1000,0
+25001,fixed32,0,1000,933,934,947,11,944,450,876,2,91,0,0,63,67,945,71,4,20,68,967,14
+26001,adaptive,0,1000,1000,1000,1000,0,1000,990,1000,0,0,0,0,0,0,1000,0,0,0,0,1000,0
+26001,fixed32,0,1000,918,920,921,1,928,504,863,12,99,0,0,24,24,921,25,1,74,25,900,3
+27001,adaptive,0,1000,1000,1000,1000,0,1000,991,1000,0,0,0,0,0,0,1000,0,0,0,0,1000,0
+27001,fixed32,0,1000,954,957,958,1,965,512,912,7,63,0,0,18,20,958,21,1,42,19,942,4
