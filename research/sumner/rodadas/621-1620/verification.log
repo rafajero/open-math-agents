@@ -1,0 +1,5 @@
+'Sumner1620.lift_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner1620.minimum_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner1620.core_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner1620.minimum_budget' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Sumner1620.two_heaviest' depends on axioms: [propext, Classical.choice, Quot.sound]
