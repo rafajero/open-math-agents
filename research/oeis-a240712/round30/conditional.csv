@@ -1,0 +1,5 @@
+lo,hi,catalog,conditional_pass,extra_after_jump,extra_with_actual_witness,pass_without_catalogue_witness
+25001,26000,fixed32,990,57,8,49
+26001,27000,fixed32,939,21,3,18
+26001,27000,adaptive,1000,0,0,0
+25001,26000,adaptive,1000,0,0,0
