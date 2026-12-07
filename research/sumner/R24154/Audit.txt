@@ -1,0 +1,5 @@
+'Sumner.Round54.tailFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round54.endpointHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round54.embeds_double_broom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round54.splitEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round54.boundaryPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
