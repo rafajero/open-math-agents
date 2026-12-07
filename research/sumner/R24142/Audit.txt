@@ -1,0 +1,40 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sumner.Seven.Repair.embeds_three_four_H2 {W V : Type} [Fintype W] [DecidableEq W] [Fintype V] [DecidableEq V]
+  {D : Digraph W} [DecidableRel D.Adj] {G : Digraph V} [DecidableRel G.Adj] {n : ℕ} (hW : Fintype.card W = n)
+  (hD : SumnerUniversalTournamentConjecture.IsOrientedTree D) (hV : Fintype.card V = 2 * n - 2) (hG : G.IsTournament)
+  (hc : 2 ≤ n - (Sumner.Eight.Helpers.leaves D).card) (cap : n + 4 ≤ 3 * (Sumner.Eight.Helpers.leaves D).card)
+  (hk : (Sumner.Eight.Helpers.leaves D).card = 7) (hs : Sumner.Eight.Helpers.semi G (n - 5))
+  (unit : ∀ w ∈ Sumner.Eight.Helpers.core D, Sumner.Eight.Helpers.pos D w + Sumner.Eight.Helpers.neg D w ≤ 1)
+  (profile :
+    ∑ w ∈ Sumner.Eight.Helpers.core D, Sumner.Eight.Helpers.pos D w = 3 ∨
+      ∑ w ∈ Sumner.Eight.Helpers.core D, Sumner.Eight.Helpers.pos D w = 4) :
+  SumnerUniversalTournamentConjecture.Embeds D G
+Sumner.Seven.Five.embeds_two_five_both {W V : Type} [Fintype W] [DecidableEq W] [Fintype V] [DecidableEq V]
+  {D : Digraph W} [DecidableRel D.Adj] {G : Digraph V} [DecidableRel G.Adj] {n : ℕ} (hn : 2 ≤ n)
+  (hW : Fintype.card W = n) (hD : SumnerUniversalTournamentConjecture.IsOrientedTree D)
+  (hV : Fintype.card V = 2 * n - 2) (hG : G.IsTournament) (hc : 2 ≤ n - (Sumner.Eight.Helpers.leaves D).card)
+  (hk : (Sumner.Eight.Helpers.leaves D).card = 7) (hs : Sumner.Eight.Helpers.semi G (n - 5))
+  (unit : ∀ w ∈ Sumner.Eight.Helpers.core D, Sumner.Eight.Helpers.pos D w + Sumner.Eight.Helpers.neg D w ≤ 1)
+  (profile :
+    ∑ w ∈ Sumner.Eight.Helpers.core D, Sumner.Eight.Helpers.pos D w = 2 ∨
+      ∑ w ∈ Sumner.Eight.Helpers.core D, Sumner.Eight.Helpers.pos D w = 5) :
+  SumnerUniversalTournamentConjecture.Embeds D G
+Sumner.Seven.embeds_seven_H2 {W V : Type} [Fintype W] [DecidableEq W] [Fintype V] [DecidableEq V] {D : Digraph W}
+  [DecidableRel D.Adj] {G : Digraph V} [DecidableRel G.Adj] {n : ℕ} (hW : Fintype.card W = n)
+  (hD : SumnerUniversalTournamentConjecture.IsOrientedTree D) (hV : Fintype.card V = 2 * n - 2) (hG : G.IsTournament)
+  (hc : 2 ≤ n - (Sumner.Eight.Helpers.leaves D).card) (cap : n + 4 ≤ 3 * (Sumner.Eight.Helpers.leaves D).card)
+  (hk : (Sumner.Eight.Helpers.leaves D).card = 7) (hs : Sumner.Eight.Helpers.semi G (n - 5))
+  (unit : ∀ w ∈ Sumner.Eight.Helpers.core D, Sumner.Eight.Helpers.pos D w + Sumner.Eight.Helpers.neg D w ≤ 1) :
+  SumnerUniversalTournamentConjecture.Embeds D G
+'Sumner.Seven.Repair.hallTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.Repair.embeds_seven_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.Repair.growSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.Repair.packPins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.Repair.seedCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.Repair.highBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.Repair.embeds_three_four_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.Five.regrowFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.Five.embeds_two_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.Five.embeds_two_five_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.embeds_edge_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Seven.embeds_seven_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
