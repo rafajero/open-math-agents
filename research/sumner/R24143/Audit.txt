@@ -1,0 +1,43 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sumner.Repeated.initial_outer_H2 {W V : Type} [Fintype W] [DecidableEq W] [Fintype V] [DecidableEq V] {D : Digraph W}
+  [DecidableRel D.Adj] {G : Digraph V} [DecidableRel G.Adj] {n : ℕ} (hw : Fintype.card W = n)
+  (tree : SumnerUniversalTournamentConjecture.IsOrientedTree D) (hv : Fintype.card V = 2 * n - 2) (t : G.IsTournament)
+  (cap : n + 4 ≤ 3 * (Sumner.Eight.Helpers.leaves D).card) (hc : 2 ≤ n - (Sumner.Eight.Helpers.leaves D).card) :
+  ∃ f, Function.Injective f ∧ ∀ (x y : ↥(Sumner.Eight.Helpers.core D)), D.Adj ↑x ↑y → G.Adj (f x) (f y)
+Sumner.Repeated.minimum_zero {P L V : Type} [Fintype P] [DecidableEq P] [Fintype L] [DecidableEq L] [Fintype V]
+  [DecidableEq V] {C : Digraph P} [DecidableRel C.Adj] {G : Digraph V} [DecidableRel G.Adj] {n : ℕ}
+  (tree : SumnerUniversalTournamentConjecture.IsOrientedTree C) (key : L → P × Bool)
+  (order : Fintype.card P + Fintype.card L = n) (host : Fintype.card V = 2 * n - 2) (hk : 9 ≤ Fintype.card L)
+  (t : G.IsTournament) (hs : Sumner.Eight.Helpers.semi G (n - 5)) (rep : ¬Function.Injective fun l => (key l).1)
+  (f : Copy C G) (minimal : ∀ (g : Copy C G), score C G key f ≤ score C G key g) : score C G key f = 0
+Sumner.Repeated.embeds_repeated_nine {W V : Type} [Fintype W] [DecidableEq W] [Fintype V] [DecidableEq V]
+  {D : Digraph W} [DecidableRel D.Adj] {G : Digraph V} [DecidableRel G.Adj] {n : ℕ} (hW : Fintype.card W = n)
+  (tree : SumnerUniversalTournamentConjecture.IsOrientedTree D) (hV : Fintype.card V = 2 * n - 2)
+  (tour : G.IsTournament) (hc : 2 ≤ n - (Sumner.Eight.Helpers.leaves D).card)
+  (hk : 9 ≤ (Sumner.Eight.Helpers.leaves D).card) (hs : Sumner.Eight.Helpers.semi G (n - 5))
+  (repeatParent : ¬∀ p ∈ Sumner.Eight.Helpers.core D, Sumner.Eight.Helpers.pos D p + Sumner.Eight.Helpers.neg D p ≤ 1) :
+  SumnerUniversalTournamentConjecture.Embeds D G
+Sumner.Repeated.embeds_nine_or_more {W V : Type} [Fintype W] [DecidableEq W] [Fintype V] [DecidableEq V] {D : Digraph W}
+  [DecidableRel D.Adj] {G : Digraph V} [DecidableRel G.Adj] {n : ℕ} (hW : Fintype.card W = n)
+  (tree : SumnerUniversalTournamentConjecture.IsOrientedTree D) (hV : Fintype.card V = 2 * n - 2) (t : G.IsTournament)
+  (hc : 2 ≤ n - (Sumner.Eight.Helpers.leaves D).card) (hk : 9 ≤ (Sumner.Eight.Helpers.leaves D).card)
+  (hs : Sumner.Eight.Helpers.semi G (n - 5)) : SumnerUniversalTournamentConjecture.Embeds D G
+Sumner.Repeated.close_outer_H2 (h : Residual) :
+  OMA.R_SumnerUniversalTournamentConjecture_sumner_conjecture_R1_H3_R1_H3_R1_H2_R1.H2
+'OMAPort_Sumner.SumnerFC.q31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.initial_outer_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.rootedCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.minimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.zero_iff_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.two_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.hallTriangleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.readObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.forceRepeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.minimum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.selectCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.improveCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.embeds_repeated_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.embeds_nine_or_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.close_outer_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.select_double_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Repeated.double_pairs_of_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
