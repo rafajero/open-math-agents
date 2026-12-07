@@ -1,0 +1,80 @@
+"""Compare two partial certificates on n=30801..31550; audit the shared exception."""
+from pathlib import Path
+from math import isqrt
+import csv,sys
+import numpy as np
+D=Path(__file__).parent
+x=np.arange(62000);P=x>=2;spf=x.copy()
+for f in range(2,isqrt(len(x))+1):
+ if P[f]:
+  P[f*f::f]=False
+  t=spf[f*f::f];np.minimum(t,f,out=t)
+near=lambda g:np.roll(P,g)|np.roll(P,-g)
+h6=near(6); right=np.flatnonzero(P&near(12))
+def domain(n):
+ q=right[np.searchsorted(right,(n+1)//2):np.searchsorted(right,3*n//2,'right')]
+ return q,2*n-q
+def capacities(q):
+ live=set(map(int,q)); picked=set()
+ for b in sorted(live):
+  if b-12 not in picked:picked.add(b)
+ return len(picked)
+def critical(b,live):
+ l=r=b
+ while l-12 in live:l-=12
+ while r+12 in live:r+=12
+ return (b-l)%24==0 and (r-b)%24==0
+def save(file,head,rows):
+ with (D/(file+'.csv')).open('w') as f:
+  w=csv.writer(f);w.writerow(head.split());w.writerows(rows)
+def rough(v,z):return (spf[v]>z)|(spf[v]==v)
+rows=[]
+for n in range(30801,31551):
+ q,p=domain(n);keep=rough(p,23);q=q[keep];p=p[keep]
+ chosen=np.arange(len(q))%4!=3;k=int(P[p[chosen]].sum());C=capacities(q);gap=C-k+1
+ # Same initial information; count individual additional primality tests.
+ for policy in ('critical','all'):
+  live=set(map(int,q));cap=C;lo=k;cost=0;limit=max(64,3*gap)
+  for action in ('c','v'):
+   if action=='c':
+    for y in p[~chosen]:
+     if lo>cap or cost>=limit:break
+     cost+=1;lo+=int(P[y])
+   else:
+    for b in q:
+     if lo>cap or cost>=limit:break
+     b=int(b)
+     gain=critical(b,live)
+     if policy=="critical" and not gain:continue
+     for y in (2*n-b-6,2*n-b+6):
+      if cost>=limit:break
+      if rough(y,13):
+       cost+=1
+       if P[y]:live.remove(b);cap-=int(gain);break
+  assert cap==capacities(live) and lo<=int(P[p].sum()) and cap>=capacities(q[~h6[p]])
+  rows.append((33253+n-30801,n,policy,k,C,gap,limit,cost,lo,cap,int(lo>cap)))
+save('tests','rodada n regra Kmin teto deficit limite custo Kfinal Cfinal certificado',rows)
+for policy in ('critical','all'):
+ r=[v for v in rows if v[2]==policy];print(policy,sum(v[-1] for v in r),sum(v[7] for v in r))
+# Post hoc continuation; critical phase skipped these vertices without querying them.
+hybrid=[]
+for row in rows:
+ if row[2]!='critical':continue
+ rid,n,_,k,C,gap,limit,spent,K,cap,ok=row
+ if not ok:
+  q,p=domain(n);q=q[rough(p,23)];live=set(map(int,q));deferred=[]
+  for b in map(int,q):
+   if not critical(b,live):deferred.append(b);continue
+   if any(rough(y,13) and P[y] for y in (2*n-b-6,2*n-b+6)):live.remove(b)
+  assert capacities(live)==cap and spent<limit
+  for b in deferred:
+   if K>cap or spent>=limit:break
+   for y in (2*n-b-6,2*n-b+6):
+    if spent>=limit:break
+    if rough(y,13):
+     spent+=1
+     if P[y]:live.remove(b);cap=capacities(live);break
+  print('continuation',n,spent,limit,K,cap)
+ hybrid.append((rid,n,'hybrid',k,C,gap,limit,spent,K,cap,int(K>cap)))
+save('tests','rodada n regra Kmin teto deficit limite custo Kfinal Cfinal certificado',rows+hybrid)
+print('hybrid',sum(v[-1] for v in hybrid),sum(v[7] for v in hybrid))
