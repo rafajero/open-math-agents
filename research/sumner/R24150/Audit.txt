@@ -1,0 +1,8 @@
+'Sumner.Round50.countHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round50.reserveSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round50.growTwoEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round50.selectSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round50.embeds_same_0_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round50.embeds_same_0_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round50.embeds_same_1_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round50.embeds_same_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
