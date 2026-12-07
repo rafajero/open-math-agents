@@ -1,0 +1,510 @@
+import Frontier58
+open Sumner.Round58
+#print axioms Sumner.Round58.five_arcs
+#print axioms Sumner.Round58.bridge
+#print axioms Sumner.Round58.pool
+#print axioms Sumner.Round58.extend
+#print axioms Sumner.Round58.atDegree
+#print axioms Sumner.Round58.extraCut
+#print axioms Sumner.Round58.finish
+#print axioms Sumner.Round58.original
+#print axioms Sumner.Round58.row20
+#print axioms Sumner.Round58.entire
+#print axioms Sumner.Round58.dispatchFive
+#print axioms Sumner.Round58.embeds11_exact5
+#print axioms Sumner.Round58.embeds11_five
+#print axioms Sumner.Round58.outer_H2_iff_remaining
+#print axioms Sumner.Round58.rowBook15
+#print axioms Sumner.Round58.rowBook16
+#print axioms Sumner.Round58.rowBook17
+#print axioms Sumner.Round58.rowBook18
+#print axioms Sumner.Round58.rowBook19
+#print axioms Sumner.Round58.rowBook20
+#print axioms Sumner.Round58.rowBook21
+#print axioms Sumner.Round58.rowBook22
+#print axioms Sumner.Round58.rowBook23
+#print axioms Sumner.Round58.rowBook24
+#print axioms Sumner.Round58.rowBook25
+#print axioms Sumner.Round58.rowBook26
+#print axioms Sumner.Round58.rowBook27
+#print axioms Sumner.Round58.rowBook28
+#print axioms Sumner.Round58.rowBook29
+#print axioms Sumner.Round58.rowBook30
+#print axioms Sumner.Round58.rowBook31
+#print axioms Sumner.Round58.rowBook32
+#print axioms Sumner.Round58.rowBook33
+#print axioms Sumner.Round58.rowBook34
+#print axioms Sumner.Round58.rowBook35
+#print axioms Sumner.Round58.rowBook36
+#print axioms Sumner.Round58.rowBook37
+#print axioms Sumner.Round58.rowBook38
+#print axioms Sumner.Round58.rowBook39
+#print axioms Sumner.Round58.rowBook40
+#print axioms Sumner.Round58.rowBook41
+#print axioms Sumner.Round58.rowBook42
+#print axioms Sumner.Round58.rowBook43
+#print axioms Sumner.Round58.rowBook44
+#print axioms Sumner.Round58.rowBook45
+#print axioms Sumner.Round58.rowBook46
+#print axioms Sumner.Round58.rowBook47
+#print axioms Sumner.Round58.rowBook48
+#print axioms Sumner.Round58.rowBook49
+#print axioms Sumner.Round58.rowBook50
+#print axioms Sumner.Round58.rowBook51
+#print axioms Sumner.Round58.rowBook52
+#print axioms Sumner.Round58.rowBook53
+#print axioms Sumner.Round58.rowBook54
+#print axioms Sumner.Round58.rowBook55
+#print axioms Sumner.Round58.rowBook56
+#print axioms Sumner.Round58.rowBook57
+#print axioms Sumner.Round58.rowBook58
+#print axioms Sumner.Round58.rowBook59
+#print axioms Sumner.Round58.rowBook60
+#print axioms Sumner.Round58.rowBook61
+#print axioms Sumner.Round58.rowBook62
+#print axioms Sumner.Round58.rowBook63
+section
+open private r288938 r289194 r293290 r358826 from ExactBook24
+#print axioms r288938
+#print axioms r289194
+#print axioms r293290
+#print axioms r358826
+end
+section
+open private r288955 r289211 r293307 r358843 from ExactBook25
+#print axioms r288955
+#print axioms r289211
+#print axioms r293307
+#print axioms r358843
+end
+section
+open private r419466 r419467 r419483 r489354 r489355 r489371 from ExactBook35
+#print axioms r419466
+#print axioms r419467
+#print axioms r419483
+#print axioms r489354
+#print axioms r489355
+#print axioms r489371
+end
+section
+open private r419466 r419467 r419482 r419483 r489354 r489355 r489370 r489371 from ExactBook36
+#print axioms r419466
+#print axioms r419467
+#print axioms r419482
+#print axioms r419483
+#print axioms r489354
+#print axioms r489355
+#print axioms r489370
+#print axioms r489371
+end
+section
+open private r419466 r419467 r419483 r489354 r489355 r489371 from ExactBook37
+#print axioms r419466
+#print axioms r419467
+#print axioms r419483
+#print axioms r489354
+#print axioms r489355
+#print axioms r489371
+end
+section
+open private r92330 r92586 r96426 r96682 r157866 r158122 r161962 r162218 r223402 r223658 r227498 r227754 r420010 r420266 r424106 r424362 r428202 r428458 r432554 r489642 r489898 r493738 r493994 r498090 from ExactBook38
+#print axioms r92330
+#print axioms r92586
+#print axioms r96426
+#print axioms r96682
+#print axioms r157866
+#print axioms r158122
+#print axioms r161962
+#print axioms r162218
+#print axioms r223402
+#print axioms r223658
+#print axioms r227498
+#print axioms r227754
+#print axioms r420010
+#print axioms r420266
+#print axioms r424106
+#print axioms r424362
+#print axioms r428202
+#print axioms r428458
+#print axioms r432554
+#print axioms r489642
+#print axioms r489898
+#print axioms r493738
+#print axioms r493994
+#print axioms r498090
+end
+section
+open private r92347 r92603 r96443 r96699 r157883 r158139 r161979 r162235 r223419 r223675 r227515 r227771 r420027 r420283 r424123 r424379 r428219 r428475 r432571 r489659 r489915 r493755 r494011 r498107 from ExactBook39
+#print axioms r92347
+#print axioms r92603
+#print axioms r96443
+#print axioms r96699
+#print axioms r157883
+#print axioms r158139
+#print axioms r161979
+#print axioms r162235
+#print axioms r223419
+#print axioms r223675
+#print axioms r227515
+#print axioms r227771
+#print axioms r420027
+#print axioms r420283
+#print axioms r424123
+#print axioms r424379
+#print axioms r428219
+#print axioms r428475
+#print axioms r432571
+#print axioms r489659
+#print axioms r489915
+#print axioms r493755
+#print axioms r494011
+#print axioms r498107
+end
+section
+open private r92330 r92586 r96426 r96682 r157866 r158122 r161962 r162218 r223402 r223658 r227498 r227754 r420010 r420266 r424106 r424362 r428202 r428458 r432554 r489642 r489898 r493738 r493994 r498090 from ExactBook40
+#print axioms r92330
+#print axioms r92586
+#print axioms r96426
+#print axioms r96682
+#print axioms r157866
+#print axioms r158122
+#print axioms r161962
+#print axioms r162218
+#print axioms r223402
+#print axioms r223658
+#print axioms r227498
+#print axioms r227754
+#print axioms r420010
+#print axioms r420266
+#print axioms r424106
+#print axioms r424362
+#print axioms r428202
+#print axioms r428458
+#print axioms r432554
+#print axioms r489642
+#print axioms r489898
+#print axioms r493738
+#print axioms r493994
+#print axioms r498090
+end
+section
+open private r92347 r92603 r96443 r96699 r157883 r158139 r161979 r162235 r223419 r223675 r227515 r227771 r420027 r420283 r424123 r424379 r428219 r428475 r432571 r489659 r489915 r493755 r494011 r498107 from ExactBook41
+#print axioms r92347
+#print axioms r92603
+#print axioms r96443
+#print axioms r96699
+#print axioms r157883
+#print axioms r158139
+#print axioms r161979
+#print axioms r162235
+#print axioms r223419
+#print axioms r223675
+#print axioms r227515
+#print axioms r227771
+#print axioms r420027
+#print axioms r420283
+#print axioms r424123
+#print axioms r424379
+#print axioms r428219
+#print axioms r428475
+#print axioms r432571
+#print axioms r489659
+#print axioms r489915
+#print axioms r493755
+#print axioms r494011
+#print axioms r498107
+end
+section
+open private r288362 r288363 r292730 r292731 r353898 r353899 r358266 r358267 from ExactBook46
+#print axioms r288362
+#print axioms r288363
+#print axioms r292730
+#print axioms r292731
+#print axioms r353898
+#print axioms r353899
+#print axioms r358266
+#print axioms r358267
+end
+section
+open private r288362 r288363 r292730 r292731 r353898 r353899 r358266 r358267 from ExactBook47
+#print axioms r288362
+#print axioms r288363
+#print axioms r292730
+#print axioms r292731
+#print axioms r353898
+#print axioms r353899
+#print axioms r358266
+#print axioms r358267
+end
+section
+open private r288362 r288363 r292730 r292731 r353898 r353899 r358266 r358267 from ExactBook48
+#print axioms r288362
+#print axioms r288363
+#print axioms r292730
+#print axioms r292731
+#print axioms r353898
+#print axioms r353899
+#print axioms r358266
+#print axioms r358267
+end
+section
+open private r288362 r288363 r292730 r292731 r353898 r353899 r358266 r358267 from ExactBook49
+#print axioms r288362
+#print axioms r288363
+#print axioms r292730
+#print axioms r292731
+#print axioms r353898
+#print axioms r353899
+#print axioms r358266
+#print axioms r358267
+end
+section
+open private r26763 r30858 r30859 r34986 r34987 r35003 r71818 r71819 r75914 r75915 r80010 r80011 r92298 r92299 r96394 r96395 r100522 r100523 r100539 r145546 r145547 r157834 r166058 r166059 r227467 r231594 r231595 r280219 r280474 r280475 r281002 r281003 r281019 r284299 r284315 r284554 r284555 r284570 r284571 r284842 r284843 r284859 r285098 r285099 r285115 r288907 r288923 r289179 r293002 r293003 r293018 r293019 r293274 r293275 r297130 r297131 r297147 r297386 r297387 r297403 r301482 r301483 r301499 r349835 r349851 r350090 r350091 r350106 r350107 r350378 r350379 r350395 r350634 r350635 r350651 r354443 r354459 r358538 r358539 r358554 r358555 r362666 r362667 r362683 r362922 r362923 r362939 r419979 r424074 r424075 r428202 r428203 r428219 r489610 r489611 r493738 r493739 r559786 r560059 from ExactBook61
+#print axioms r26763
+#print axioms r30858
+#print axioms r30859
+#print axioms r34986
+#print axioms r34987
+#print axioms r35003
+#print axioms r71818
+#print axioms r71819
+#print axioms r75914
+#print axioms r75915
+#print axioms r80010
+#print axioms r80011
+#print axioms r92298
+#print axioms r92299
+#print axioms r96394
+#print axioms r96395
+#print axioms r100522
+#print axioms r100523
+#print axioms r100539
+#print axioms r145546
+#print axioms r145547
+#print axioms r157834
+#print axioms r166058
+#print axioms r166059
+#print axioms r227467
+#print axioms r231594
+#print axioms r231595
+#print axioms r280219
+#print axioms r280474
+#print axioms r280475
+#print axioms r281002
+#print axioms r281003
+#print axioms r281019
+#print axioms r284299
+#print axioms r284315
+#print axioms r284554
+#print axioms r284555
+#print axioms r284570
+#print axioms r284571
+#print axioms r284842
+#print axioms r284843
+#print axioms r284859
+#print axioms r285098
+#print axioms r285099
+#print axioms r285115
+#print axioms r288907
+#print axioms r288923
+#print axioms r289179
+#print axioms r293002
+#print axioms r293003
+#print axioms r293018
+#print axioms r293019
+#print axioms r293274
+#print axioms r293275
+#print axioms r297130
+#print axioms r297131
+#print axioms r297147
+#print axioms r297386
+#print axioms r297387
+#print axioms r297403
+#print axioms r301482
+#print axioms r301483
+#print axioms r301499
+#print axioms r349835
+#print axioms r349851
+#print axioms r350090
+#print axioms r350091
+#print axioms r350106
+#print axioms r350107
+#print axioms r350378
+#print axioms r350379
+#print axioms r350395
+#print axioms r350634
+#print axioms r350635
+#print axioms r350651
+#print axioms r354443
+#print axioms r354459
+#print axioms r358538
+#print axioms r358539
+#print axioms r358554
+#print axioms r358555
+#print axioms r362666
+#print axioms r362667
+#print axioms r362683
+#print axioms r362922
+#print axioms r362923
+#print axioms r362939
+#print axioms r419979
+#print axioms r424074
+#print axioms r424075
+#print axioms r428202
+#print axioms r428203
+#print axioms r428219
+#print axioms r489610
+#print axioms r489611
+#print axioms r493738
+#print axioms r493739
+#print axioms r559786
+#print axioms r560059
+end
+section
+open private r10378 r10379 r14474 r14475 r26762 r26763 r30858 r30859 r34987 r35003 r71818 r71819 r75914 r75915 r92298 r92299 r96394 r96395 r100522 r100523 r100539 r280218 r280219 r280474 r280475 r281003 r281019 r284298 r284299 r284314 r284315 r284554 r284555 r284570 r284571 r284843 r284859 r285099 r285115 r288906 r288907 r288922 r288923 r289178 r289179 r293002 r293003 r293018 r293019 r293274 r297131 r297147 r297387 r297403 r301483 r301499 r349834 r349835 r349850 r349851 r350379 r350395 r350635 r350651 r354442 r354443 r354458 r354459 r362667 r362683 r362923 r362939 from ExactBook62
+#print axioms r10378
+#print axioms r10379
+#print axioms r14474
+#print axioms r14475
+#print axioms r26762
+#print axioms r26763
+#print axioms r30858
+#print axioms r30859
+#print axioms r34987
+#print axioms r35003
+#print axioms r71818
+#print axioms r71819
+#print axioms r75914
+#print axioms r75915
+#print axioms r92298
+#print axioms r92299
+#print axioms r96394
+#print axioms r96395
+#print axioms r100522
+#print axioms r100523
+#print axioms r100539
+#print axioms r280218
+#print axioms r280219
+#print axioms r280474
+#print axioms r280475
+#print axioms r281003
+#print axioms r281019
+#print axioms r284298
+#print axioms r284299
+#print axioms r284314
+#print axioms r284315
+#print axioms r284554
+#print axioms r284555
+#print axioms r284570
+#print axioms r284571
+#print axioms r284843
+#print axioms r284859
+#print axioms r285099
+#print axioms r285115
+#print axioms r288906
+#print axioms r288907
+#print axioms r288922
+#print axioms r288923
+#print axioms r289178
+#print axioms r289179
+#print axioms r293002
+#print axioms r293003
+#print axioms r293018
+#print axioms r293019
+#print axioms r293274
+#print axioms r297131
+#print axioms r297147
+#print axioms r297387
+#print axioms r297403
+#print axioms r301483
+#print axioms r301499
+#print axioms r349834
+#print axioms r349835
+#print axioms r349850
+#print axioms r349851
+#print axioms r350379
+#print axioms r350395
+#print axioms r350635
+#print axioms r350651
+#print axioms r354442
+#print axioms r354443
+#print axioms r354458
+#print axioms r354459
+#print axioms r362667
+#print axioms r362683
+#print axioms r362923
+#print axioms r362939
+end
+section
+open private r27035 r31130 r31131 r39338 r39339 r39355 r72090 r72091 r76186 r92570 r92571 r96666 r96667 r104874 r104875 r104891 r280203 r280219 r280458 r280459 r280474 r280475 r280746 r280747 r280763 r281002 r281003 r281019 r284299 r284315 r284554 r284555 r284570 r284571 r284842 r284843 r284859 r285098 r285099 r285115 r288923 r289179 r293018 r293019 r293274 r297386 r297387 r297403 r301482 r301483 r301499 r349835 r350378 r350379 r350395 r354443 r354459 r362666 r362667 r362683 r362922 r362923 r362939 r367018 r367019 r367035 r559274 r559275 r559291 r629162 from ExactBook63
+#print axioms r27035
+#print axioms r31130
+#print axioms r31131
+#print axioms r39338
+#print axioms r39339
+#print axioms r39355
+#print axioms r72090
+#print axioms r72091
+#print axioms r76186
+#print axioms r92570
+#print axioms r92571
+#print axioms r96666
+#print axioms r96667
+#print axioms r104874
+#print axioms r104875
+#print axioms r104891
+#print axioms r280203
+#print axioms r280219
+#print axioms r280458
+#print axioms r280459
+#print axioms r280474
+#print axioms r280475
+#print axioms r280746
+#print axioms r280747
+#print axioms r280763
+#print axioms r281002
+#print axioms r281003
+#print axioms r281019
+#print axioms r284299
+#print axioms r284315
+#print axioms r284554
+#print axioms r284555
+#print axioms r284570
+#print axioms r284571
+#print axioms r284842
+#print axioms r284843
+#print axioms r284859
+#print axioms r285098
+#print axioms r285099
+#print axioms r285115
+#print axioms r288923
+#print axioms r289179
+#print axioms r293018
+#print axioms r293019
+#print axioms r293274
+#print axioms r297386
+#print axioms r297387
+#print axioms r297403
+#print axioms r301482
+#print axioms r301483
+#print axioms r301499
+#print axioms r349835
+#print axioms r350378
+#print axioms r350379
+#print axioms r350395
+#print axioms r354443
+#print axioms r354459
+#print axioms r362666
+#print axioms r362667
+#print axioms r362683
+#print axioms r362922
+#print axioms r362923
+#print axioms r362939
+#print axioms r367018
+#print axioms r367019
+#print axioms r367035
+#print axioms r559274
+#print axioms r559275
+#print axioms r559291
+#print axioms r629162
+end
