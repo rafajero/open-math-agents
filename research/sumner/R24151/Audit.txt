@@ -1,0 +1,4 @@
+'Sumner.Round51.embeds_triples_true_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round51.embeds_triples_true_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round51.embeds_triples_false_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumner.Round51.embeds_triples_false_false' depends on axioms: [propext, Classical.choice, Quot.sound]
