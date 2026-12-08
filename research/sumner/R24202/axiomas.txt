@@ -1,0 +1,2 @@
+'Front202.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Front202.size' depends on axioms: [propext]
