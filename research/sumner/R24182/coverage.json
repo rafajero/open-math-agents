@@ -1,0 +1,18 @@
+{
+  "universe": 719,
+  "prior": 567,
+  "new_trees": 110,
+  "new_pairs": 498,
+  "covered_trees": 677,
+  "covered_pairs": 3333,
+  "total_pairs": 3595,
+  "complete_all_bands": 646,
+  "partial": 31,
+  "open_all": 42,
+  "remaining_pairs": 262,
+  "first_proved_floor": {
+    "3": 10,
+    "4": 21,
+    "0": 79
+  }
+}
