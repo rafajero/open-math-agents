@@ -1,0 +1,7 @@
+# Sumner após R24196
+
+Na frente de 3.337 representantes de 12 vértices e sete folhas, o ciclo passou de 3.595 para 3.710 pares árvore–semigrau formalizados entre os cinco semigraus exatos 2 a 6 em torneios de ordem 22. São 115 novos pares em 42 IDs e 733 árvores nos cinco regimes, contando as 719 anteriores. Onze das novas árvores até dispensam a hipótese de semigrau. Restam 12.975 pares nesta frente.
+
+Index96.complete reúne os primeiros 100 pares. O Lean certifica o tamanho e os pares distintos. Os 15 Final96.hom* são as 15 exceções da triagem anterior. Para os nove de semigrau 3, Cut95.regularCut prova que a dicotomia dos graus impõe blocos regulares de 15 e 7 com todos os arcos do maior para o menor. Inserem-se oito e quatro vértices, respectivamente. Para os seis de semigrau 6, o ramo adverso tem todos os graus de saída entre 6 e 11. Uma escolha de raiz por média permite a inserção gulosa. Good96 completa ambas as provas no ramo complementar. A auditoria dos teoremas de imersão no Lean 4.33.1 com a Mathlib oficial encontrou somente propext, Classical.choice e Quot.sound. Nenhum dos 15 pares se sobrepõe aos primeiros 100.
+
+Próxima prioridade: dos IDs sem imersão contabilizada neste ciclo ou no catálogo inicial, 1.746 têm candidato incondicional pela média na triagem finita. Classificar por florestas e custo das novas cotas, reaproveitar os 106 nós e priorizar os maiores grupos. Os casos dos demais semigraus nesses mesmos IDs e a conjectura geral seguem abertos conforme a cobertura registrada.
