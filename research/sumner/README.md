@@ -1,5 +1,10 @@
 # Sumner — resultados verificados
 
+## R24219–R24220 · Sumidouros internos no grau quatro
+
+Sob indução nas ordens menores, qualquer árvore com sumidouro interno se imerge se há um vértice de grau de saída quatro (n ≥ 7). A reversão cobre uma fonte interna e grau de entrada quatro. No alvo R4.H2, um contraexemplo no lado de saída quatro teria todos os sumidouros folhas, pelo menos duas dessas folhas e as restrições de vizinhança demonstradas em `private_witness`. A imersão residual segue aberta. [Enunciado equivalente e prova Lean 4.33.1](R24220/DegreeFour.lean)
+
+
 ## R24216–R24218 · R4.H2 equivale ao caso de semigrau mínimo pelo menos 4
 
 Fechamos o ramo de semigrau exatamente 3 sob a hipótese indutiva da R4 e as exclusões oficiais. O argumento cobre um sumidouro interno, duas folhas sumidouras por absorção com j=2 e uma única folha sumidoura por um pivô no pai. A reversão cobre o grau de entrada. O arquivo consolidado importa o lema de cisão de Stefano299. O teorema `SumnerLowDegree.ExactThree.r4h2_iff_atLeastFour` compilou localmente em Lean 4.33.1 com os três axiomas usuais. Aceitação oficial pendente.
