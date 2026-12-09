@@ -1,5 +1,12 @@
 # Sumner — resultados verificados
 
+## R24216–R24218 · R4.H2 equivale ao caso de semigrau mínimo pelo menos 4
+
+Fechamos o ramo de semigrau exatamente 3 sob a hipótese indutiva da R4 e as exclusões oficiais. O argumento cobre um sumidouro interno, duas folhas sumidouras por absorção com j=2 e uma única folha sumidoura por um pivô no pai. A reversão cobre o grau de entrada. O arquivo consolidado importa o lema de cisão de Stefano299. O teorema `SumnerLowDegree.ExactThree.r4h2_iff_atLeastFour` compilou localmente em Lean 4.33.1 com os três axiomas usuais. Aceitação oficial pendente.
+
+[Enunciado e prova em Lean](R24218/SemidegreeThree.lean)
+
+
 ## R24213–R24215 · O ramo de semigrau até 2 de R4.H2
 
 Sob a indução para ordens menores e as exclusões de absorção da R4.H2, toda árvore considerada se imerge quando o torneio tem um vértice com grau de entrada ou saída no máximo 2. Basta agora provar R4.H2 para semigrau mínimo pelo menos 3. O argumento é uniforme em n e dispensa a hipótese sobre janelas de graus. O arquivo reutiliza o lema de cisão de Stefano299. A prova foi compilada localmente em Lean 4.33.1 com as declarações públicas necessárias de R4 e R4.H2.R1. A auditoria do teorema final retornou apenas `propext`, `Classical.choice` e `Quot.sound`. A aceitação oficial está pendente.
