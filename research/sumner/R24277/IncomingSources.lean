@@ -156,6 +156,54 @@ theorem embeds_of_two_incoming_and_leaf_sources {n : ℕ} (hn : 5 ≤ n)
   exact ⟨sub,pc,fun a b outside => ⟨fun ab => Subtype.ext ((cross a.val a.property _ outside).1 ab),
     (cross a.val a.property _ outside).2⟩,s,sc,t,st,noIn,only⟩
 
+/-- For a sibling parent with two incoming arcs, the width-one condition
+on sources can be stated directly on the double pruning. Its sources away
+from the parent keep all of their outgoing arcs in the original tree. -/
+theorem embeds_of_two_incoming_and_pruned_sources {n : ℕ} (hn : 5 ≤ n)
+    (ih : Induction.SmallerSumner n) (pat : Fintype.card W = n) (tree : IsOrientedTree D)
+    (host : Fintype.card V = 2*n-2) (tour : G.IsTournament) (two : L.card = 2)
+    (P : LeafPlan D L) (p : ↥(Lᶜ)) (siblings : ∀ l, P.parent l=p ∧ P.sink l=true)
+    (v : V) (four : #(out G.Adj univ v)=4)
+    (width : ∀ x, G.Adj x v → #(out G.Adj (out G.Adj univ v) x) ≤ 3)
+    (sources : ∀ s : ↥(Lᶜ), (∀ w : ↥(Lᶜ), ¬ D.Adj w.val s.val) → #(out D.Adj Lᶜ s.val) ≤ 1)
+    (incoming : 2 ≤ #(inc D.Adj univ p.val)) : Embeds D G := by
+  classical
+  obtain ⟨b,bin,c,cin,bc⟩ := one_lt_card.mp incoming
+  obtain ⟨A,B,dis,regions⟩ := two_predecessor_regions tree p.val b c bc (mem_filter.mp bin).2 (mem_filter.mp cin).2
+  apply embeds_of_two_source_regions hn ih pat tree host tour two P p siblings v four width A B dis
+  intro C hC
+  obtain ⟨pos,pc,cross⟩ := regions C hC
+  have closed (x : W) (xc : x ∈ C) (z : W) (zx : D.Adj z x) : z ∈ C := by
+    by_contra outside
+    exact (cross x xc z outside).2 zx
+  have sub : C ⊆ Lᶜ := by
+    intro x xc
+    apply mem_compl.mpr
+    intro xl
+    let k : L := ⟨x,xl⟩
+    have px : D.Adj p.val x := ((P.arcs k p.val).1).mpr
+      ⟨(congrArg Subtype.val (siblings k).1).symm,(siblings k).2⟩
+    exact pc (closed x xc p.val px)
+  obtain ⟨s,sc,noIn⟩ := source_in_closed tree C pos closed
+  let u : ↥(Lᶜ) := ⟨s,sub sc⟩
+  have small := sources u (fun w => noIn w.val)
+  have sp : s ≠ p.val := fun e => pc (e ▸ sc)
+  have remains (x : W) (sx : D.Adj s x) : x ∈ Lᶜ := by
+    apply mem_compl.mpr
+    intro xl
+    let k : L := ⟨x,xl⟩
+    exact sp (((P.arcs k s).1.mp sx).1.trans (congrArg Subtype.val (siblings k).1))
+  obtain ⟨T,ht,ori⟩ := tree
+  have ntriv : Nontrivial W := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
+  let _ : Nontrivial W := ntriv
+  obtain ⟨t,adj⟩ := ht.connected.preconnected.exists_adj_of_nontrivial s
+  have st : D.Adj s t := (ori.2 s t adj).mpr (noIn t)
+  have first : t ∈ out D.Adj Lᶜ u.val := mem_filter.mpr ⟨remains t st,st⟩
+  exact ⟨sub,pc,fun a w outside => ⟨fun aw => Subtype.ext ((cross _ a.property _ outside).1 aw),
+    (cross _ a.property _ outside).2⟩,s,sc,t,st,noIn,
+    fun w sw => card_le_one.mp small w (mem_filter.mpr ⟨remains w sw,sw⟩) t first⟩
+
+#print axioms embeds_of_two_incoming_and_pruned_sources
 #print axioms two_predecessor_regions
 #print axioms embeds_of_two_incoming_and_leaf_sources
 #print axioms source_in_closed

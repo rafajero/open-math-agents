@@ -34,7 +34,7 @@ In a hypothetical nonembedding, the repaired copy gives a pool of $n-1$ unused v
 
 For a branch with arbitrary orientation, let $e$ count the old positions of $C$ that beat the retained parent image. Those positions can be reused. The sufficient capacity bound becomes $2|C|-2\le n-1+e$. There is at least one attachment position of this kind, so $|C|\le\lfloor(n+2)/2\rfloor$ suffices without knowing the copy. Two disjoint regions that each meet the crossing condition and contain an original source leaf also suffice, since at least one is small enough.
 
-If all sources of $D$ are leaves and the common parent $p$ of two sink leaves has indegree at least two, the required pair of disjoint regions comes from two distinct incoming arcs of $p$. Thus $D$ embeds at width at most three for every order $n\ge5$ under the smaller-order induction hypothesis. The two source leaves can be at arbitrary distances from $p$. [IncomingSources.lean](IncomingSources.lean)
+If all sources of $D$ are leaves and the common parent $p$ of two sink leaves has indegree at least two, the required pair of disjoint regions comes from two distinct incoming arcs of $p$. Thus $D$ embeds at width at most three for every order $n\ge5$ under the smaller-order induction hypothesis. The two source leaves can be at arbitrary distances from $p$. More generally, it suffices that every source of the tree obtained after pruning the two sibling sink leaves has at most one outgoing arc in that pruned tree. [IncomingSources.lean](IncomingSources.lean)
 
 ## The order forced by a terminal fan
 
