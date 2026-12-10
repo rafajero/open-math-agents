@@ -18,4 +18,12 @@ For $n\ge5$, prune two sink leaves of distinct parents and write $F$ for the rem
 
 Suppose $u$ has exactly one child $y$ in $F$. If no sink leaf can be placed at $v$, every $z$ in $I$ is beaten by a possible image of $y$ that has width at least three and total outdegree at least $n+d_F^+(y)$. Hence the ordinary vertices meeting both bounds contain a directed triangle. In particular, at most two such vertices suffice to guarantee a sink leaf at $v$.
 
-The general case with many vertices of width three or four remains open. These auxiliary results build on the per-color bounds of R24272 and the quartet classes of R24275. The current proofs in `QuartetBalance`, `PrescribedCut` and `HighTriangle` compiled in Lean 4.33.1. Their axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`.
+The high-score triangle also follows for two removed sink leaves with the same parent when $u$ differs from that parent and the whole tree fails to embed. Here only the smaller-order induction is needed in addition to the stated tree and pivot hypotheses. An original source leaf of $D$ supplies such a prescribed vertex.
+
+## Two source leaves and one sink leaf
+
+Prune two source leaves and one sink leaf. For a copy of the remaining tree in $I$, suppose every ordinary vertex is beaten by at least one color; this holds when the maximum width is three. If no sink leaf can be placed at $v$, the two neighbors of the removed source leaves have the same unique unused predecessor in the whole tournament. That predecessor is a color in $Q$. This also applies when the two neighbors coincide. Indeed, the removed sink leaf can use $v$. Two distinct free predecessors for the source leaves would then complete the embedding.
+
+The consolidated public note includes the width bounds, the prescribed source and the mixed pruning. This fork also records the high-score triangle for sibling sink leaves. [Left to Solve note 2333211](https://lefttosolve.com/api/desk/board?problem=SumnerUniversalTournamentConjecture.sumner_conjecture&since=2270485)
+
+The general case with many vertices of width three or four remains open. These auxiliary results build on the per-color bounds of R24272 and the quartet classes of R24275. The current proofs in `QuartetBalance`, `PrescribedCut`, `HighTriangle`, `SiblingHighTriangle` and `TwoSources` compiled in Lean 4.33.1. Their axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`.
