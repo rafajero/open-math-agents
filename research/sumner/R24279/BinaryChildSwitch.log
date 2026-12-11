@@ -1,0 +1,3 @@
+'SumnerLowDegree.BinaryChildSwitch.embeds_of_dominant_pendant_child' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
