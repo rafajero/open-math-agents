@@ -20,6 +20,10 @@ Uma rotação ao longo de um caminho dirigido x₀=u,x₁=z,…,xₖ até uma fo
 
 A cobertura das máscaras do quarteto também não garante que a raiz preservada z vença duas cores: ela pode vencer uma cor e a raiz y vencer as outras três. Escolher a componente maior não modifica essa contagem. Tampouco transforma uma testemunha ocupada por C em posição livre. Esses requisitos não foram acrescentados silenciosamente às hipóteses oficiais.
 
+## Reserva na mesma cópia: prova informal auxiliar
+
+Sol também derivou uma cota de posições realmente livres. Em uma cópia completa, suponha y→z e escreva U=I\(imagem(B)∪imagem(C)). A R24281 dá d⁺_U(y)+d⁺_imagem(B)(y)≤2b−3. Como os dois filhos cobrem U e |U|=b+c−1, segue c+2+d⁺_imagem(B)(y)≤d⁺_U(z)+b. Para c≥b, z vence ao menos duas posições livres. A conta foi revisada informalmente, mas não formalizada nesta rodada. Ela produz reserva para o filho que recebe o arco y→z; sozinha não fornece a dominância exigida para mover a fonte à sua imagem.
+
 ## Rota descartada: caminho dirigido grande
 
 O corolário cogitado para B um caminho dirigido para fora de u, c≥2, b≥c+2 e pelo menos ⌈(b+c+2)/2⌉ folhas-sumidouro é vazio no ramo oficial sem four-heart. B contribui no máximo uma folha-sumidouro, C no máximo c−1, e as duas folhas retiradas contribuem duas. Logo há no máximo c+2 folhas-sumidouro. As duas desigualdades forçam b=c+2 e igualdade em C. Todos os vértices de C exceto sua raiz são então folhas-sumidouro: C é uma outstar. A árvore original é inteiramente orientada para fora de u, incluindo as duas folhas reinseridas, e admite four-heart. Trata-se de uma auditoria informal da compatibilidade das hipóteses, não de um novo caso de H2 fechado. O argumento não se aplica a caminhos com orientação arbitrária.
