@@ -1,0 +1,2 @@
+'SumnerLowDegree.FanResidual.fits_of_ordered_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.FanResidual.embeds_of_ordered_two_fans' depends on axioms: [propext, Classical.choice, Quot.sound]

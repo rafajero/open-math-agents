@@ -1,0 +1,10 @@
+'SumnerLowDegree.SingleCenterPacking.fits_of_isolated_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.SingleCenterPacking.exists_center_with_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.SingleCenterPacking.pack_at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.SingleCenterPacking.pack_around_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.SingleCenterPacking.embeds_of_center_with_exact_room' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.SingleCenterPacking.embeds_of_pruned_center_with_exact_room' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

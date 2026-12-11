@@ -1,0 +1,2 @@
+'SumnerLowDegree.GreedyAbsorption.many_with_outside_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.GreedyAbsorption.branch_pool' depends on axioms: [propext, Classical.choice, Quot.sound]

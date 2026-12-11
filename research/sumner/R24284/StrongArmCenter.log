@@ -1,0 +1,2 @@
+'SumnerLowDegree.ArmCenter.exists_center_at_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.ArmCenter.embeds_of_center_with_one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
