@@ -1,0 +1,7 @@
+'_private.BinaryBranchRepair.0.SumnerLowDegree.BinaryBranchRepair.embeds_of_ordinary_siblings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.BinaryBranchRepair.embeds_of_ordinary_branch_replacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.BinaryBranchRepair.embeds_of_ordinary_clone' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,32 @@
+[
+  {
+    "key": "original",
+    "data": {
+      "n": 29,
+      "leaves": 18,
+      "forced_heart_vertices": 9,
+      "b": 4,
+      "c": 22,
+      "d": 4,
+      "z": "t1",
+      "anchor": "s1",
+      "degree_z_in_C": 4
+    },
+    "result": "Tree hypotheses and cut-size inequalities verified; no host checked."
+  },
+  {
+    "key": "subdivision",
+    "data": {
+      "n": 30,
+      "leaves": 18,
+      "forced_heart_vertices": 9,
+      "b": 4,
+      "c": 23,
+      "d": 1,
+      "z": "z",
+      "anchor": "t1",
+      "degree_z_in_C": 1
+    },
+    "result": "Tree hypotheses and cut-size inequalities verified; no host checked."
+  }
+]

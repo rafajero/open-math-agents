@@ -1,0 +1,10 @@
+'_private.CutSideCopies.0.SumnerLowDegree.CutSideCopies.bridge_tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.CutSideCopies.0.SumnerLowDegree.CutSideCopies.graft_tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.CutSideCopies.0.SumnerLowDegree.CutSideCopies.extendPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.CutSideCopies.ordinary_cut_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
