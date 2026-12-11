@@ -1,0 +1,6 @@
+'_private.BinaryBranchOrientation.0.SumnerLowDegree.BinaryBranchOrientation.dominating_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.BinaryBranchOrientation.fixed_branch_dominates_other' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
