@@ -1,0 +1,334 @@
+{
+  "kind": "exact_finite_verification",
+  "target": "tree-only conditions of R4.H2; no host or nonembedding claim",
+  "order": 29,
+  "arcs": 28,
+  "leaves": 18,
+  "core": 11,
+  "connected_acyclic": true,
+  "forced_four_heart_vertices": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "forced_four_heart_count": 9,
+  "four_heart_impossible_reason": "Every vertex outside the four-heart has indegree 1 or outdegree 1, whereas these nine have neither.",
+  "prunings_checked": 18,
+  "pruned_source_checks": 90,
+  "terminal_child_found": false,
+  "checks": [
+    {
+      "parent": "t0",
+      "removed": [
+        "l0_0",
+        "l0_1"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t0",
+      "removed": [
+        "l0_0",
+        "l0_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t0",
+      "removed": [
+        "l0_1",
+        "l0_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t1",
+      "removed": [
+        "l1_0",
+        "l1_1"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t1",
+      "removed": [
+        "l1_0",
+        "l1_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t1",
+      "removed": [
+        "l1_1",
+        "l1_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t2",
+      "removed": [
+        "l2_0",
+        "l2_1"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t2",
+      "removed": [
+        "l2_0",
+        "l2_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t2",
+      "removed": [
+        "l2_1",
+        "l2_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t3",
+      "removed": [
+        "l3_0",
+        "l3_1"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t3",
+      "removed": [
+        "l3_0",
+        "l3_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t3",
+      "removed": [
+        "l3_1",
+        "l3_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t4",
+      "removed": [
+        "l4_0",
+        "l4_1"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t4",
+      "removed": [
+        "l4_0",
+        "l4_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t4",
+      "removed": [
+        "l4_1",
+        "l4_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t5",
+      "removed": [
+        "l5_0",
+        "l5_1"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t5",
+      "removed": [
+        "l5_0",
+        "l5_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    },
+    {
+      "parent": "t5",
+      "removed": [
+        "l5_1",
+        "l5_2"
+      ],
+      "sources": 5,
+      "binary_sources_with_terminal_child": 0
+    }
+  ],
+  "vertices": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "l0_0",
+    "l0_1",
+    "l0_2",
+    "l1_0",
+    "l1_1",
+    "l1_2",
+    "l2_0",
+    "l2_1",
+    "l2_2",
+    "l3_0",
+    "l3_1",
+    "l3_2",
+    "l4_0",
+    "l4_1",
+    "l4_2",
+    "l5_0",
+    "l5_1",
+    "l5_2"
+  ],
+  "directed_edges": [
+    [
+      "s0",
+      "t0"
+    ],
+    [
+      "s0",
+      "t1"
+    ],
+    [
+      "s1",
+      "t1"
+    ],
+    [
+      "s1",
+      "t2"
+    ],
+    [
+      "s2",
+      "t2"
+    ],
+    [
+      "s2",
+      "t3"
+    ],
+    [
+      "s3",
+      "t3"
+    ],
+    [
+      "s3",
+      "t4"
+    ],
+    [
+      "s4",
+      "t4"
+    ],
+    [
+      "s4",
+      "t5"
+    ],
+    [
+      "t0",
+      "l0_0"
+    ],
+    [
+      "t0",
+      "l0_1"
+    ],
+    [
+      "t0",
+      "l0_2"
+    ],
+    [
+      "t1",
+      "l1_0"
+    ],
+    [
+      "t1",
+      "l1_1"
+    ],
+    [
+      "t1",
+      "l1_2"
+    ],
+    [
+      "t2",
+      "l2_0"
+    ],
+    [
+      "t2",
+      "l2_1"
+    ],
+    [
+      "t2",
+      "l2_2"
+    ],
+    [
+      "t3",
+      "l3_0"
+    ],
+    [
+      "t3",
+      "l3_1"
+    ],
+    [
+      "t3",
+      "l3_2"
+    ],
+    [
+      "t4",
+      "l4_0"
+    ],
+    [
+      "t4",
+      "l4_1"
+    ],
+    [
+      "t4",
+      "l4_2"
+    ],
+    [
+      "t5",
+      "l5_0"
+    ],
+    [
+      "t5",
+      "l5_1"
+    ],
+    [
+      "t5",
+      "l5_2"
+    ]
+  ]
+}

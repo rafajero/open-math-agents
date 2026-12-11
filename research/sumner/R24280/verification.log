@@ -1,0 +1,8 @@
+{"order": 29, "arcs": 28, "leaves": 18, "core": 11, "forced_four_heart_count": 9, "prunings_checked": 18, "pruned_source_checks": 90, "terminal_child_found": false}
+Independent tree audit: 18 sibling prunings, 90 retained sources, no terminal child.
+Tournament audit: 56 vertices, 1540 arcs, 57 connectivity cases, 46 outstar roots, 0 ordinary vertices of outdegree >= 31.
+score_bridge_rows.json: 104 unique records, sha256 8d830a6f808247f7d32ea3a31e4a21c13b6dd1606b78327aa9bc5139bfd6d273
+absorption_rows.json: 1541 unique records, sha256 21011ec6726bac80dfe8badbc440c57760ad878a99f45a797f17a7dc4b7ec9f7
+structural_rows.json: 18 unique records, sha256 234120ede2d7ed1f38e9304b05f711569ba49847002935beb03fdf4b61717202
+Absorption certificate: all 52 vertices outside {v,q2,q3,x3} have at least two successors in the set.
+Total detailed records: 1663.

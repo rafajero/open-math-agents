@@ -1,0 +1,118 @@
+{
+  "n": 29,
+  "host_order": 56,
+  "host_arcs": 1540,
+  "ordinary_count": 51,
+  "minimum_outdegree": 4,
+  "minimum_indegree": 26,
+  "direct_degree_four_pivots": [
+    "v"
+  ],
+  "reversed_degree_four_pivots": [],
+  "quartet_triangle": [
+    "q2",
+    "q3",
+    "q0"
+  ],
+  "strong_connectivity_deletion_cases": 57,
+  "width_histogram": {
+    "0": 0,
+    "1": 8,
+    "2": 0,
+    "3": 43,
+    "4": 0
+  },
+  "width_total": {
+    "actual": 137,
+    "minimum": 122
+  },
+  "width_balance": {
+    "left": 28,
+    "right": 43
+  },
+  "columns": {
+    "q0": {
+      "actual": 34,
+      "minimum": 31
+    },
+    "q1": {
+      "actual": 34,
+      "minimum": 31
+    },
+    "q2": {
+      "actual": 34,
+      "minimum": 30
+    },
+    "q3": {
+      "actual": 35,
+      "minimum": 30
+    }
+  },
+  "pair_intersections": {
+    "q0,q1": {
+      "actual": 21,
+      "minimum": 15
+    },
+    "q0,q2": {
+      "actual": 21,
+      "minimum": 14
+    },
+    "q0,q3": {
+      "actual": 22,
+      "minimum": 14
+    },
+    "q1,q2": {
+      "actual": 21,
+      "minimum": 14
+    },
+    "q1,q3": {
+      "actual": 22,
+      "minimum": 14
+    },
+    "q2,q3": {
+      "actual": 22,
+      "minimum": 13
+    }
+  },
+  "score_threshold": {
+    "branch_size": 5,
+    "required_score": 31,
+    "maximum_ordinary_outdegree": 29,
+    "high_ordinary_count": 0
+  },
+  "root_flexibility": {
+    "outstar_order": 21,
+    "fixed_path": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4"
+    ],
+    "available_count": 46,
+    "possible_roots": 46,
+    "minimum_available_outdegree": 20
+  },
+  "sink_absorption": {
+    "j1_pairs_checked": 1540,
+    "j1_certificate": null,
+    "j2_certificate": {
+      "key": "j2:v,q2,q3,x3",
+      "data": {
+        "j": 2,
+        "targets": [
+          "v",
+          "q2",
+          "q3",
+          "x3"
+        ]
+      },
+      "result": {
+        "absorbs": true,
+        "minimum_outside_hits": 2,
+        "first_obstruction": null
+      }
+    }
+  },
+  "scope": "Finite check of listed host restrictions and a separate root-count implication. The j=2 absorption certificate excludes this host when the pattern has at least two sink leaves."
+}
