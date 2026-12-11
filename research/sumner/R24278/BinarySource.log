@@ -1,0 +1,11 @@
+'SumnerLowDegree.BinarySource.pool_from_compatible_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BinarySource.0.SumnerLowDegree.BinarySource.repair_at_unused' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.BinarySource.children_cover_unused_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.BinarySource.binary_children_cover_quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.BinarySource.embeds_of_binary_masks_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.BinarySource.common_ordinary_predecessors_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.BinarySource.prescribed_binary_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
