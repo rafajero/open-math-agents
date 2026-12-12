@@ -1,0 +1,3 @@
+'SumnerLowDegree.Retention.initial_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Retention.blocked_le_spent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Retention.incoming_failure_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

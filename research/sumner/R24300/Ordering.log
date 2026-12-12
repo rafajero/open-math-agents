@@ -1,0 +1,4 @@
+'SumnerLowDegree.Ordering.pay_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Ordering.ordered_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Ordering.ordered_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Ordering.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]

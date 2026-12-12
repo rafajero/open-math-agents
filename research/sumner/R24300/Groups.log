@@ -1,0 +1,2 @@
+'SumnerLowDegree.Early.paid_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Early.extend_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
