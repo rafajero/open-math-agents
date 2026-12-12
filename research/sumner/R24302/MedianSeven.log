@@ -1,0 +1,4 @@
+'SumnerLowDegree.MixedBlock.MedianSeven.exhaustive' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.MixedBlock.MedianSeven.all_earlyEnds' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.MixedBlock.MedianSeven.seven' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.MixedBlock.MedianSeven.six_obstruction' depends on axioms: [propext]

@@ -1,0 +1,6 @@
+'SumnerLowDegree.MixedBlock.prefix_with_parent_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.MixedBlock.split_capacity' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.MixedBlock.tree_width_budget' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.MixedBlock.induction_width_budget' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.MixedBlock.split_two_sides' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.MixedBlock.centroid_budget' depends on axioms: [propext, Quot.sound]
