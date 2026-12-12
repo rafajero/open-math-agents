@@ -1,0 +1,2 @@
+id,date,author,hypotheses,informal_results,lean_verified,tests,pass,insufficient,impact,pending,source
+R24309,2026-12-12,"Rafael Jerônimo de Lima e Silva / ChatGPT",4,3,0,38227,38177,50,"Critério de escolha tardia da fonte e duas aplicações sob IH","Compilar Frontier.lean e integrar R24308 e R24309. Sem nota LTS","https://github.com/rafajero/open-math-agents/tree/research-notes/research/sumner/R24309"
