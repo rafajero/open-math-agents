@@ -1,0 +1,5 @@
+R24298/Extension.lean:30:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'SumnerLowDegree.Windows.no_failed_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Windows.incoming_budget' depends on axioms: [propext, Quot.sound]

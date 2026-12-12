@@ -1,0 +1,2 @@
+'SumnerLowDegree.Windows.active_before_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Windows.pass_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
