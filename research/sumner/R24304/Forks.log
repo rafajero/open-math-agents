@@ -1,0 +1,8 @@
+'SumnerLowDegree.Forks.side_credit' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Forks.side_first' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Forks.trichotomy' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Forks.sibling_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Forks.core_width' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Forks.reserve_fork' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Forks.suffix_pays' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Forks.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
