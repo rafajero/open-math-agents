@@ -1,0 +1,2 @@
+'SumnerLowDegree.Terminal.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Terminal.reserved_arc' depends on axioms: [propext, Classical.choice, Quot.sound]

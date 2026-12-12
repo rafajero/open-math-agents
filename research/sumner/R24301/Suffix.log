@@ -1,0 +1,3 @@
+'SumnerLowDegree.OrderedArms.later_positions_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.OrderedArms.paid_by_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.OrderedArms.profile192' depends on axioms: [propext, Classical.choice, Quot.sound]

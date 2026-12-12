@@ -1,0 +1,3 @@
+'SumnerLowDegree.Early.extend_sources_with_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Early.occupied_prefix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Early.extend_sources_with_compensation' depends on axioms: [propext, Classical.choice, Quot.sound]
