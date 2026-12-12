@@ -1,0 +1,3 @@
+'SumnerLowDegree.GreedyPool.half_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.GreedyPool.exists_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.GreedyPool.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]

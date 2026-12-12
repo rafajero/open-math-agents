@@ -1,0 +1,3 @@
+'SumnerLowDegree.GreedyPool.orientations' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.GreedyPool.adjacent_capacity' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.GreedyPool.allowance' depends on axioms: [propext, Quot.sound]

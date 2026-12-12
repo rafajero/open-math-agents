@@ -1,0 +1,2 @@
+'SumnerLowDegree.HallCut.embeds_of_short_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.HallCut.embeds_adjacent_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
