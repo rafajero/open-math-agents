@@ -1,0 +1,5 @@
+'SumnerLowDegree.Terminal.reserved_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Terminal.fan_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Terminal.fan_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Terminal.fan_or_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Terminal.balanced_fan' depends on axioms: [propext, Classical.choice, Quot.sound]

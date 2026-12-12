@@ -1,0 +1,7 @@
+'SumnerLowDegree.Selective.certified_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Selective.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Selective.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Selective.exchange' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Selective.first_gap' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Selective.retained' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Selective.asymmetric' depends on axioms: [propext, Quot.sound]
