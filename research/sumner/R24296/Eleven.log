@@ -1,0 +1,2 @@
+'SumnerLowDegree.HallCut.eleven_thin_of_class_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.HallCut.eleven_thin_of_three_sink_parents' depends on axioms: [propext, Classical.choice, Quot.sound]

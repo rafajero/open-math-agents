@@ -1,0 +1,2 @@
+'SumnerLowDegree.HallCut.free_beats_parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.HallCut.embeds_of_inward_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]

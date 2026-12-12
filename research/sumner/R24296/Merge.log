@@ -1,0 +1,3 @@
+'SumnerLowDegree.Front.exists_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Front.merge_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Front.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
