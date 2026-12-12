@@ -1,0 +1,1 @@
+'SumnerLowDegree.HallCut.embeds_of_prefix_bonus' depends on axioms: [propext, Classical.choice, Quot.sound]

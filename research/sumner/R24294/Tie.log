@@ -1,0 +1,1 @@
+'SumnerLowDegree.GreedyPool.regular_pool_tie' depends on axioms: [propext, Classical.choice, Quot.sound]

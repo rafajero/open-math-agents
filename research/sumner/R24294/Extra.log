@@ -1,0 +1,2 @@
+'SumnerLowDegree.HallCut.embeds_of_larger_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.HallCut.embeds_two_uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]

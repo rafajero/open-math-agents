@@ -1,0 +1,2 @@
+'SumnerLowDegree.GreedyPool.choose_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.GreedyPool.break_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

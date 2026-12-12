@@ -1,0 +1,1 @@
+'SumnerLowDegree.GreedyPool.prefix_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
