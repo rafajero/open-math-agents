@@ -1,0 +1,5 @@
+'_private.ExtendEnd.0.SumnerLowDegree.RedeiPath.insertVertexWithEndpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.RedeiPath.insertVertexEndingIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.RedeiPath.extendPathEndingIn' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'SumnerLowDegree.BranchBudget.scarce' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.BranchBudget.safe_count' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.BranchBudget.choose_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.BranchBudget.preserve_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.BranchBudget.dummy_source' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.BranchBudget.general_source' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.BranchBudget.pure_remainder' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.BranchBudget.mixed_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
