@@ -1,0 +1,5 @@
+'SumnerLowDegree.Front.side_unique_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Front.side_reaches_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Front.side_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Front.sink_leaf_of_branching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Front.embeds_of_branching_merge' depends on axioms: [propext, Classical.choice, Quot.sound]

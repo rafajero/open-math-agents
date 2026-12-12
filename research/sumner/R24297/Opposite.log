@@ -1,0 +1,1 @@
+'SumnerLowDegree.HallCut.embeds_of_opposite_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
