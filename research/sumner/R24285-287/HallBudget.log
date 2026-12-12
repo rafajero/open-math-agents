@@ -1,0 +1,6 @@
+'SumnerLowDegree.GreedyAbsorption.branch_pool_parametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.GreedyAbsorption.reduced_forest_room_total' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.GreedyAbsorption.reduced_forest_room_remove_lightest' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.GreedyAbsorption.private_arm_room' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.GreedyAbsorption.minimal_prefix_cap' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.GreedyAbsorption.mixed_family_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

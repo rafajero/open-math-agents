@@ -1,0 +1,19 @@
+'SumnerLowDegree.FanResidual.mem_commonPredecessorsOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.FanResidual.commonPredecessorsOutside_card_of_deficiency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.FanResidual.pack_small_components_of_hall_deficiency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.FanResidual.pack_ordered_components_of_hall_deficiency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.FanResidual.card_outside_atLeastSize_eq_sum_smaller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.FanResidual.match_sink_leaves_outside_common_predecessors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.FanResidual.embeds_of_common_predecessor_packing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
