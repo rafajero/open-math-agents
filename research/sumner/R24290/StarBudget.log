@@ -1,0 +1,6 @@
+'SumnerLowDegree.StarBudget.short_supply' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.StarBudget.short_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.StarBudget.reverse_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.StarBudget.stop_long' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.StarBudget.star_budget' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.StarBudget.no_inward' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,8 @@
+$ python R24277/Infraestrutura/build277.py R24290/TightWindows.lean
+TightWindows
+verified 1
+'_private.TightWindows.0.SumnerLowDegree.TightWindows.card_union_inter_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.TightWindows.tight_window_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.TightWindows.tight_window_neighborhoods' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'SumnerLowDegree.SharedSlots.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.SharedSlots.spare_le' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.SharedSlots.strict_saving' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.SharedSlots.compressed_budget' depends on axioms: [propext, Quot.sound]
