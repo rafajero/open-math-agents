@@ -1,0 +1,3 @@
+'SumnerLowDegree.GreedyPool.common_predecessor_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.GreedyPool.nine_predecessors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.GreedyPool.triple_size_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
