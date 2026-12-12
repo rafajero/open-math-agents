@@ -76,9 +76,9 @@ theorem seats (T : Tour R) (S : Finset V) (N k l p b : ℕ)
   obtain ⟨t,h,u,ok,room⟩ := calcB W.card G.card D (by omega) (card_le_card gw) (by omega)
   rw [show 2*N-1-W.card=X.card by omega] at ok
   obtain ⟨C,cg,cc,L,_,lc,hit⟩ := outer R T S y hy top G gw (card_pos.mp (by omega))
-    (loss k l) (by omega) u t X (Subset.refl _) ok
+    (loss k l) (ge.trans (Nat.add_le_add_left ec _)) u t X (Subset.refl _) ok
   obtain ⟨F,fg,fc,M,mg,mc,inside⟩ := inner R T G h
-  have ml : M.card ≤ G.card / 2^h := (Nat.le_div_iff_mul_le (by positivity)).mpr (by rw [Nat.mul_comm]; exact mc)
+  have ml : M.card ≤ G.card / 2^h := (Nat.le_div_iff_mul_le (Nat.pow_pos (by decide : 0 < (2 : ℕ)))).mpr (by rw [Nat.mul_comm]; exact mc)
   have good := union_subset cg fg
   have scores (r : V) (m : r ∈ C ∪ F) : k ≤ (inc R W r).card ∧ l ≤ (out R W r).card := by
     obtain ⟨a,d⟩ := mem_sdiff.mp (good m)

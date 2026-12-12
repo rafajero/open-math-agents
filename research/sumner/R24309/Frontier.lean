@@ -53,6 +53,7 @@ theorem chooseCenter (T : Tour R) (S K : Finset V) (e : ℕ) (ne : K.Nonempty) :
   rw [Nat.mul_assoc 2 K.card]
   omega
 
+omit [DecidableEq V] in
 theorem common (K S : Finset V) (e : ℕ) (x r : V) (hx : x ∈ S)
     (arc : R r x) (ok : x ∉ missed R S K e r) :
     e < (inc R (inc R K x) r).card := by

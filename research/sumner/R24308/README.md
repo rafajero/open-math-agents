@@ -1,5 +1,7 @@
 # Sumner R24308 · Reserva linear para uma ligação com ramos laterais
 
+[Auditoria de compilação e axiomas](../R24309/Audit.md) concluída em 12/12/2026.
+
 **Estado em 12/12/2026.** A Frente 1 continua aberta. O objetivo de Sumner é a imersão de toda árvore orientada de ordem n≥2 em qualquer torneio de ordem 2n−2. Na Frente 1 valem as hipóteses de [R4.H2](https://lefttosolve.com/p/SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2), incluindo a indução nas ordens menores (IH), e semigrau mínimo exatamente quatro. A nova redução usa IH. O lema de reserva dispensa a hipótese de grau.
 
 ## 1. O que um eventual contraexemplo precisa evitar
@@ -78,10 +80,10 @@ Na bateria original, os 144 casos sem certificado correspondem a q em {26,50,100
 
 Execute `node check.js > profiles.csv` para regenerar os resultados. A pesquisa limita o número de escolhas para buscar certificados suficientes. Falhar nesse teste não provaria inexistência de outras escolhas.
 
-O ambiente Lean 4.33.1 confirmou cross, outer e inner de Cover.lean, com #print axioms apenas propext, Classical.choice e Quot.sound. A máquina ficou offline. O texto de Cover.lean foi reconstruído a partir das operações da rodada. A cópia publicada precisa ser recompilada. Seats.lean e SparseJoin.lean são candidatos sem compilação confirmada, para a versão com o fonte. A cota linear, o caso com entradas em o e a aplicação aos parâmetros são provas escritas. Reutilize o cache da R24307 e compile Cover, Seats e SparseJoin nessa ordem. Não há prova formal da Frente 1 nem envio ao Left to Solve.
+Lean 4.33.1 confirmou os sete resultados de Cover, Seats e SparseJoin para a versão com o fonte. A cota linear, o caso com entradas em o e a aplicação aos parâmetros continuam escritos.
 
 Consultados principal, página de R4.H2, R24298, R24306, R24307 e módulos de Mathlib sobre graus e conjuntos finitos. O acesso à página R4.H2.R2.H2 falhou. A cobertura externa é parcial. Nenhuma reivindicação de prioridade bibliográfica.
 
 Próximo alvo de alta prioridade: classificar o núcleo mínimo das folhas-sumidouro com centroide ponderado de R24298 quando todos os caminhos falham nos dois orçamentos. Em particular, uma ligação sem uma cauda dominante pode ter dois filhos grandes que precisam simultaneamente do mesmo candidato. A cobertura individual de Z não garante esse predecessor comum. Testar uma condição para duas imagens de raiz antes de aplicar o mesmo argumento a várias caudas.
 
-O executor desconectou antes de atualizar os controles centrais. batch.csv registra a leva e history.py prepara uma base auxiliar a partir do teste reproduzível. O importador ainda não foi executado. Na retomada, conferir a integridade e integrar os controles centrais, preservando a numeração R24308.
+O histórico auxiliar foi regenerado e conferido na retomada de 12/12/2026.
