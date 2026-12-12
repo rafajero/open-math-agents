@@ -1,0 +1,5 @@
+'_private.FreeTail.0.SumnerLowDegree.FreeTail.hamiltonianList' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.FreeTail.exists_min_out_free_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.FreeTail.exists_max_in_free_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
