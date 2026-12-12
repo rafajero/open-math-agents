@@ -1,0 +1,5 @@
+'SumnerLowDegree.Loads.in_only' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Loads.out_only' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Loads.separated' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Loads.crossed' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Loads.window_failure' depends on axioms: [propext, Quot.sound]

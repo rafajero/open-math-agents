@@ -1,0 +1,3 @@
+'SumnerLowDegree.Strip.left_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Strip.right_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Strip.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

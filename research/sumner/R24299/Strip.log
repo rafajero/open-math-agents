@@ -1,0 +1,2 @@
+'SumnerLowDegree.Strip.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Strip.both' depends on axioms: [propext, Classical.choice, Quot.sound]

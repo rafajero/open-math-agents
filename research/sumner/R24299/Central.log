@@ -1,0 +1,3 @@
+'SumnerLowDegree.Strip.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Strip.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Strip.mixed_dense' depends on axioms: [propext, Classical.choice, Quot.sound]

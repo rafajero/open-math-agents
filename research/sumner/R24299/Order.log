@@ -1,0 +1,3 @@
+'SumnerLowDegree.Strip.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Strip.score_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Strip.exists_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]

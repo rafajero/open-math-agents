@@ -1,0 +1,5 @@
+'SumnerLowDegree.HallCut.card_add_card_parent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.HallCut.available_union_eq_compl_of_common_parent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.HallCut.embeds_of_mixed_parent_union_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

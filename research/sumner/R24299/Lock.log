@@ -1,0 +1,4 @@
+'SumnerLowDegree.Lock.tight_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Lock.common_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.Lock.locks_paid' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.Lock.incoming_fits' depends on axioms: [propext, Quot.sound]
