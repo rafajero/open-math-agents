@@ -1,0 +1,16 @@
+'_private.BroomPath.0.SumnerLowDegree.FanReservoir.exists_max_forwardArcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.BroomPath.0.SumnerLowDegree.FanReservoir.forwardArcs_prefix' depends on axioms: [propext, Quot.sound]
+'_private.BroomPath.0.SumnerLowDegree.FanReservoir.forwardArcs_move' depends on axioms: [propext, Quot.sound]
+'_private.BroomPath.0.SumnerLowDegree.FanReservoir.countP_in_le_out_of_max' depends on axioms: [propext, Quot.sound]
+'_private.BroomPath.0.SumnerLowDegree.FanReservoir.isChain_of_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.BroomPath.0.SumnerLowDegree.FanReservoir.length_suffix_le_twice_out_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.FanReservoir.exists_broom_path_with_initial_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SumnerLowDegree.FanReservoir.exists_broom_path' depends on axioms: [propext, Classical.choice, Quot.sound]

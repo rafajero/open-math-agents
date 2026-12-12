@@ -1,0 +1,2 @@
+'SumnerLowDegree.FanReservoir.entry_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumnerLowDegree.FanReservoir.mixed_batch' depends on axioms: [propext, Classical.choice, Quot.sound]

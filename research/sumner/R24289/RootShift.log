@@ -1,0 +1,6 @@
+'SumnerLowDegree.RootShift.local_shift' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.RootShift.path_shift' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.RootShift.shifted_budget' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.RootShift.equivalent_tree_budget' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.RootShift.subdivided_budget' depends on axioms: [propext, Quot.sound]
+'SumnerLowDegree.RootShift.reroot_preserves' depends on axioms: [propext, Quot.sound]
