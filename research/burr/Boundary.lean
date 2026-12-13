@@ -538,8 +538,8 @@ theorem tight {r s : ℕ} (hr : 0 < r) (hs : s ≤ r) :
 end Sharp
 
 namespace Trap
-/-- The host is restricted to [0,2m+3]. Block {2,...,m+1} and the
-upper block {m+2,...,2m+3} are transitive in decreasing order. -/
+/-- The host is restricted to [0,2m+5]. Block {2,...,m+1} and the
+upper block {m+2,...,2m+5} are transitive in decreasing order. -/
 def arc (m i j : ℕ) : Prop :=
   (i = 0 ∧ j = 1) ∨ (i = 1 ∧ 2 ≤ j ∧ j ≤ m+1) ∨
   (2 ≤ i ∧ j = 0) ∨ (m+2 ≤ i ∧ j = 1) ∨
@@ -547,10 +547,10 @@ def arc (m i j : ℕ) : Prop :=
   (2 ≤ j ∧ j < i ∧ i ≤ m+1) ∨ (m+2 ≤ j ∧ j < i)
 
 instance (m : ℕ) : DecidableRel (arc m) := fun i j => by unfold arc; infer_instance
-def S (m : ℕ) := Icc 1 (2*m+2)
+def S (m : ℕ) := Icc 1 (2*m+4)
 def X (m : ℕ) := (S m).filter (arc m 0)
 def B (m : ℕ) := Icc 2 (m+1)
-def host (m : ℕ) (i j : Fin (2*m+4)) := arc m i.val j.val
+def host (m : ℕ) (i j : Fin (2*m+6)) := arc m i.val j.val
 
 theorem oriented (m i j : ℕ) : arc m i j → ¬ arc m j i := by unfold arc; omega
 
@@ -571,17 +571,17 @@ theorem ordered {m i j : ℕ} (lt : i < j) : arc m i j ∨ arc m j i := by
   left; right; right; right; right; left; exact ⟨by omega,by omega,by omega⟩
 
 theorem freeDegree (m : ℕ) (v : ℕ) (hv : v ∈ S m) :
-    2*m+1 ≤ (Out (arc m) (S m) v).card + (Inn (arc m) (S m) v).card := by
+    2*m+3 ≤ (Out (arc m) (S m) v).card + (Inn (arc m) (S m) v).card := by
   have c := completeDegree (arc m) (S m) (by
     intro x y ne
     rcases lt_or_gt_of_ne ne with e|e
     · exact ordered e
     · exact (ordered e).symm) v hv
-  rw [show (S m).card = 2*m+2 by unfold S; rw [Nat.card_Icc]; omega] at c
+  rw [show (S m).card = 2*m+4 by unfold S; rw [Nat.card_Icc]; omega] at c
   exact c
 
 theorem complete (m : ℕ) :
-    (fromRel (host m)).chromaticNumber = ((2*m+4 : ℕ) : ℕ∞) := by
+    (fromRel (host m)).chromaticNumber = ((2*(m+4)-2 : ℕ) : ℕ∞) := by
   have he : fromRel (host m) = ⊤ := by
     ext i j
     rw [fromRel_adj,top_adj]
@@ -590,10 +590,10 @@ theorem complete (m : ℕ) :
     rcases lt_or_gt_of_ne this with lt|gt
     · exact ordered lt
     · exact (ordered gt).symm
-  rw [he,chromaticNumber_top,Fintype.card_fin]
+  rw [he,chromaticNumber_top,Fintype.card_fin,show 2*(m+4)-2 = 2*m+6 by omega]
 
 theorem initial {r s m : ℕ} (hr : 0 < r) (hs : 0 < s) (hm : m = r+s) :
-    arc m (2*m+3) 0 ∧ 1 ∈ X m ∧ 2 ∈ S m ∧ arc m 1 2 ∧
+    arc m (2*m+5) 0 ∧ 1 ∈ X m ∧ 2 ∈ S m ∧ arc m 1 2 ∧
     Left (arc m) (S m) 1 2 = Icc 3 (m+1) ∧ Right (arc m) (S m) 1 2 = Icc 3 (m+1) ∧
     (Icc 3 (m+1)).card + 1 = r+s ∧ r ≤ (Icc 3 (m+1)).card ∧ s ≤ (Icc 3 (m+1)).card := by
   refine ⟨by unfold arc; omega,?_,?_,by unfold arc; omega,?_,?_,?_⟩
@@ -627,18 +627,18 @@ theorem blocked {r s m : ℕ} (hm : m = r+s) (pos : 0 < m) :
   simp only [B,Nat.card_Icc] at le
   omega
 
-/-- Freeing just the boundary vertex, keeping the third leaf 2m+3 fixed.
+/-- Freeing just the boundary vertex, keeping the third leaf 2m+5 fixed.
 Use 1 for the new boundary, 2 and m+2 for the centres. -/
 theorem released {r s m : ℕ} (hm : m = r+s) (pos : 0 < m) :
-    arc m (2*m+3) 1 ∧ arc m 1 2 ∧ 1 ≠ 2*m+3 ∧
-      Fits (arc m) (Icc 2 (2*m+2)) r s 2 (m+2) := by
-  have u : Icc (m+3) (2*m+2) ⊆ Left (arc m) (Icc 2 (2*m+2)) 2 (m+2) := by
+    arc m (2*m+5) 1 ∧ arc m 1 2 ∧ 1 ≠ 2*m+5 ∧
+      Fits (arc m) (Icc 2 (2*m+4)) r s 2 (m+2) := by
+  have u : Icc (m+3) (2*m+4) ⊆ Left (arc m) (Icc 2 (2*m+4)) 2 (m+2) := by
     intro j hj
     rw [mem_Icc] at hj
     simp only [Left,Out,mem_erase,mem_filter,mem_Icc]
     unfold arc
     omega
-  have v : Icc (m+3) (2*m+2) ⊆ Right (arc m) (Icc 2 (2*m+2)) 2 (m+2) := by
+  have v : Icc (m+3) (2*m+4) ⊆ Right (arc m) (Icc 2 (2*m+4)) 2 (m+2) := by
     intro j hj
     rw [mem_Icc] at hj
     simp only [Right,Inn,mem_erase,mem_filter,mem_Icc]
@@ -646,7 +646,7 @@ theorem released {r s m : ℕ} (hm : m = r+s) (pos : 0 < m) :
     omega
   refine ⟨by unfold arc; omega,by unfold arc; omega,by omega,?_⟩
   apply (exactPair _ (mem_Icc.mpr (by omega)) (mem_Icc.mpr (by omega)) (by unfold arc; omega)).mpr
-  have k : (Icc (m+3) (2*m+2)).card = m := by rw [Nat.card_Icc]; omega
+  have k : (Icc (m+3) (2*m+4)).card = m+2 := by rw [Nat.card_Icc]; omega
   refine ⟨le_trans ?_ (card_le_card u),le_trans ?_ (card_le_card v),
     le_trans ?_ (card_le_card (u.trans subset_union_left))⟩ <;> omega
 end Trap
