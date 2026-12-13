@@ -1,0 +1,2 @@
+Leva,Início,Fim,Rodadas,Resultado,Próximo passo,Testes,Tipo,Hipóteses,Declarações Lean,Detalhes,Estado
+R24318,24318,24318,1,"Sob IH até b=2c+8 e dual. Com ligação única nos ramos principais foram 4341 de 4845 perfis ante 4207.","Recompilar a cópia e integrar corte com k≤3+2r",13137,Aritméticos,7,22,README.md,"Log original conferido. Recompilação e publicação da nota pendentes."
