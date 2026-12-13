@@ -1,0 +1,85 @@
+import Result
+namespace SumnerLowDegree.Pivot
+open Finset Triple Degrees Run Frontier
+variable {V : Type} [DecidableEq V] (R : V → V → Prop) [DecidableRel R]
+
+set_option maxHeartbeats 2200000 in
+theorem star (T : Tour R) {S U : Finset V} (us : U ⊆ S) {s : ℕ}
+    (lo : 12 ≤ s) (hi : s ≤ 38) (size : U.card=4*s-4)
+    {B C : Finset V → V → Prop}
+    (sb : ∀ r ∈ U, ∀ Y ⊆ out R U r, Y.card=s-1 → B (insert r Y) r)
+    (sc : SupplyAt S s C) : ∃ p ∈ U, ForkIn R B C s s U p := by
+  classical
+  let E := U.filter fun v => (out R U v).card ≤ s-2
+  have ec : E.card ≤ 2*(s-2)+1 := Terminal.low R T U (s-2)
+  obtain ⟨K,ks,kc⟩ := exists_subset_card_eq (s:=U \ E) (show 4 ≤ (U \ E).card by
+    have := diff_room U E
+    omega)
+  obtain ⟨r,hr,best⟩ := exists_min_image K (fun x => (missed R U K 0 x).card)
+    (card_pos.mp (by omega))
+  have min := sum_le_sum best
+  rw [sum_const,smul_eq_mul,kc] at min
+  have cap := incidences R T U K 0
+  have ru := (mem_sdiff.mp (ks hr)).1
+  have o : s-1 ≤ (out R U r).card := by
+    by_contra! h
+    exact (mem_sdiff.mp (ks hr)).2 (mem_filter.mpr ⟨ru,by omega⟩)
+  have sub : missed R U K 0 r ⊆ out R U r := by
+    intro z hz
+    exact mem_filter.mpr ⟨(mem_filter.mp hz).1,(mem_filter.mp hz).2.1⟩
+  obtain ⟨Y,may,ys,yc⟩ := exists_subsuperset_card_eq sub (by omega) o
+  have ro : r ∉ Y := fun h => T.1 r (mem_filter.mp (ys h)).2
+  let X := insert r Y
+  have xs : X ⊆ U := insert_subset ru (ys.trans (filter_subset _ _))
+  have xc : X.card=s := by unfold X; rw [card_insert_of_notMem ro]; omega
+  let I := inc R U r
+  have isub : I ⊆ U := filter_subset _ _
+  have ic : I.card ≤ 3*s-4 := by have := Degrees.split R T ru; unfold I; omega
+  obtain ⟨J,ji,jc,L,_,z,hit⟩ := innerSharp R T I 6
+  have empty : L = ∅ := by
+    rcases z with e|e
+    · exact e
+    change 64*(L.card+1) ≤ I.card+1 at e
+    rw [← card_eq_zero]; omega
+  let P := inc R K r ∪ J
+  have pi : P ⊆ I := union_subset (filter_subset_filter _ (ks.trans sdiff_subset)) ji
+  have pc : P.card ≤ 10 := by
+    have h := card_union_le (inc R K r) J
+    have g : (inc R K r).card ≤ K.card := card_le_card (filter_subset _ _)
+    unfold P; omega
+  have sep : Disjoint X I := by
+    apply disjoint_left.mpr
+    intro a ha h
+    have ar := (mem_filter.mp h).2
+    rcases mem_insert.mp ha with e|e
+    · subst a; exact T.1 _ ar
+    have ne : r ≠ a := fun e => T.1 _ (e ▸ ar)
+    exact (T.2 r a ne).mp (mem_filter.mp (ys e)).2 ar
+  obtain ⟨Z,zs,zc,y,hy,cy⟩ := sc (U \ (X ∪ P)) (sdiff_subset.trans us) (by
+    have := card_union_le X P
+    have := diff_room U (X ∪ P)
+    omega)
+  obtain ⟨yu,yf⟩ := mem_sdiff.mp (zs hy)
+  have yx : y ∉ X := fun h => yf (mem_union_left _ h)
+  have yp : y ∉ P := fun h => yf (mem_union_right _ h)
+  have found : ∃ p ∈ P, R p y := by
+    by_cases ry : R r y
+    · have pos : 0 < (inc R (inc R K y) r).card := by
+        by_contra! h
+        exact yx (mem_insert_of_mem (may (mem_filter.mpr ⟨yu,ry,h⟩)))
+      obtain ⟨p,hp⟩ := card_pos.mp pos
+      obtain ⟨a,b⟩ := mem_filter.mp hp
+      obtain ⟨c,d⟩ := mem_filter.mp a
+      exact ⟨p,mem_union_left _ (mem_filter.mpr ⟨c,b⟩),d⟩
+    have ne : y ≠ r := fun e => yx (mem_insert.mpr (Or.inl e))
+    obtain ⟨p,hp,w⟩ := hit y (mem_filter.mpr ⟨yu,(T.2 y r ne).mpr ry⟩)
+      (by simp [empty]) (fun a => yp (mem_union_right _ a))
+    exact ⟨p,mem_union_right _ hp,w⟩
+  obtain ⟨p,hp,w⟩ := found
+  exact ⟨p,isub (pi hp),X,xs,Z,zs.trans sdiff_subset,xc,zc,
+    disjoint_left.mpr fun _ a b => (mem_sdiff.mp (zs b)).2 (mem_union_left _ a),
+    fun a => disjoint_left.mp sep a (pi hp),fun a => (mem_sdiff.mp (zs a)).2 (mem_union_right _ hp),
+    r,mem_insert_self _ _,y,hy,sb r ru Y ys yc,cy,(mem_filter.mp (pi hp)).2,w⟩
+
+#print axioms star
+end SumnerLowDegree.Pivot
