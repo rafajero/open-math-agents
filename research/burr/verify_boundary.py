@@ -1,6 +1,6 @@
 """BURR-P01.1. Sharpness with a fixed third parent and a pure overlap deficit.
 
-This is a written argument with finite checks. Boundary.lean at 767ac525
+This is a written argument with finite checks. Boundary.lean (corrected version)
 proves the upper bound, a sharp example for the residual theorem, and the
 single-clique trap separately. The two-clique construction here combines
 sharpness and a unit deficit in a vertex-critical host.
@@ -41,7 +41,9 @@ from itertools import combinations
 
 def test(r,s,joined):
     m=r+s
-    q=2*m+4
+    k=m+4
+    q=2*k-2
+    assert q==2*m+6
     t=q-1
     u,v=m+2,q
     Z=set(range(q+1,q+2*r+2))
@@ -101,10 +103,10 @@ def test(r,s,joined):
     pairs=[(x,y) for x in out[0]&S for y in out[x]&S]
     assert all(not ok(x,y) for x,y in pairs)
     # Move c only among exterior images. Keep its leaf t. Both centres move too.
-    pool=set(range(m+3,2*m+3))
+    pool=set(range(m+3,t))
     assert 1 in out[t] and 2 in out[1] and m+2 in out[2]
-    assert len(pool)==m and pool<=out[2]&inn[m+2] and not pool&{1,t,2,m+2}
-    return dict(r=r,s=s,joined=joined,n=len(D),chi=q,pairs=len(pairs),deficit=1,
+    assert len(pool)==m+2 and pool<=out[2]&inn[m+2] and not pool&{1,t,2,m+2}
+    return dict(r=r,s=s,joined=joined,k=k,n=len(D),chi=q,pairs=len(pairs),deficit=1,
                 repair=False,release=True,chi_allowed=2*r+1 if joined else 2)
 
 if __name__=='__main__':
