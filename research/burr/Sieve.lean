@@ -70,7 +70,7 @@ theorem count (f : V → ℕ) (safe : Reserve A m s f) (p : Fin c → V) (w : V)
     (low : ∀ x ∈ P, f x < r+P.card)
     (free : ∀ x ∈ S, inc A univ x \ B ⊆ U)
     (size : c+U.card+1 ≤ m+2) :
-    (S \ P).card + 2*(m+1-c-U.card) ≤ max (r+P.card) (2*r-2*P.card) := by
+    (S \ P).card + 2*(m+1-c-U.card) ≤ max (r+P.card-1+(r+P.card)%2) (2*r-2*P.card-1) := by
   let Q := if (S \ P).Nonempty then P else (∅ : Finset V)
   let T := S \ Q
   have qs : Q ⊆ B := by unfold Q;split;exact ps;exact empty_subset _
@@ -83,6 +83,10 @@ theorem count (f : V → ℕ) (safe : Reserve A m s f) (p : Fin c → V) (w : V)
   have ts : (S \ P).card ≤ T.card := by
     apply card_le_card
     exact sdiff_subset_sdiff Subset.rfl (by unfold Q;split;exact Subset.rfl;exact empty_subset _)
+  have same : (S \ P).card=T.card ∨ (S \ P).card=0 := by
+    by_cases a : (S \ P).Nonempty
+    · left;simp [T,Q,a]
+    right;rw [not_nonempty_iff_eq_empty.mp a,card_empty]
   have budget := internalBudget A ori T
   have some : ∃ x ∈ T, 2*(inc A T x).card+1 ≤ T.card := by
     by_contra! no
@@ -118,8 +122,10 @@ theorem count (f : V → ℕ) (safe : Reserve A m s f) (p : Fin c → V) (w : V)
   have upper := (card_le_card thin).trans (card_union_le _ _)
   have := card_sdiff_add_card_eq_card tx
 
+  have tpos := card_pos.mpr tn
   by_cases small : t+1 < r+Q.card
   · have qle : Q.card ≤ P.card := by unfold Q;split;exact le_rfl;simp
+    have hx : Q.card=P.card ∨ Q.card=0 := by unfold Q;split;exact .inl rfl;exact .inr card_empty
     omega
   have dis : Disjoint (I ∩ B) Q := by
     apply Finset.disjoint_left.mpr
@@ -159,10 +165,10 @@ def keep (b : ℕ) : Wide.Base c → Prop
   | .inr _ => True
 
 def Spread (r h : ℕ) (u : Fin d → Wide.Base c) : Prop :=
-  ∃ b ≤ c, max (r+b) (2*r-2*b) < ((univ.image u).filter (keep b)).card + 2*h
+  ∃ b ≤ c, max (r+b-1+(r+b)%2) (2*r-2*b-1) < ((univ.image u).filter (keep b)).card + 2*h
 
-theorem simple (u : Fin d → Wide.Base c) (rc : r < c) (h : ℕ)
-    (many : 2*r-r/3 < (univ.image u).card+2*h) : Spread r h u := by
+theorem simple (pos : 0 < r) (u : Fin d → Wide.Base c) (rc : r < c) (h : ℕ)
+    (many : 2*r-r/3 ≤ (univ.image u).card+2*h) : Spread r h u := by
   let b := r/3
   refine ⟨b,by unfold b;omega,?_⟩
   let j (i : Fin b) : Wide.Base c := .inl ⟨i.val,by unfold b at i;omega⟩
