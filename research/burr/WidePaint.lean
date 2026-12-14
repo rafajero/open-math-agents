@@ -1,0 +1,139 @@
+import WideRank
+namespace BurrP1.Twin.Spine
+open Finset SimpleGraph Thirteen
+open scoped Classical
+variable {V : Type} [Fintype V] [DecidableEq V] (A : V → V → Prop)
+  [DecidableRel A] (ori : ∀ x y, A x y → ¬ A y x) {m s c d : ℕ}
+
+
+namespace Wide
+
+omit [Fintype V] [DecidableRel A] in
+theorem single (f : V → ℕ) (x : V) (no : ¬ Two A f x)
+    (U : Finset V) (arcs : ∀ u ∈ U, A x u ∧ f u=1) : U.card ≤ 1 := by
+  apply Finset.card_le_one.mpr
+  intro y a z b
+  by_contra ne
+  exact no ⟨y,z,(arcs _ a).1,(arcs _ b).1,(arcs _ a).2,(arcs _ b).2,ne⟩
+
+set_option maxHeartbeats 1600000 in
+include ori in
+theorem longFork (hc : 1 < c) (room : c ≤ 2*m+2)
+    (chi : ((2*(m+1)+2 : ℕ) : ℕ∞) ≤ (fromRel A).chromaticNumber) :
+    ∃ s f, Stage A m s f ∧ ∃ v, c ≤ f v := by
+  by_contra! bd
+  obtain ⟨f,ok⟩ := stages A ori bd c
+  have cap := bd c f ok
+  let H := univ.filter fun x => f x=1
+  have thin (x) (h : x ∈ H) : (inc (Thirteen.flip A) H x).card < 2 := by
+    have := single A f x (ok.first (by omega) x (mem_filter.mp h).2) (inc (Thirteen.flip A) H x)
+      (fun _ u => ⟨(mem_filter.mp u).2,(mem_filter.mp (mem_filter.mp u).1).2⟩)
+    omega
+  obtain ⟨w,wp⟩ := cheap (Thirteen.flip A) H thin
+  have pw := reverseProper A wp
+  let p (x : V) : Fin (2*(m+1)+1) := ⟨if f x=1 then (w x).val else f x+1,by
+    have := cap x;have := (w x).isLt;split <;> omega⟩
+  have pc : Proper A (Mark f) p := by
+    intro x a y b e eq
+    have u := (mem_filter.mp a).2
+    have v := (mem_filter.mp b).2
+    have := congrArg Fin.val eq
+    have wx := (w x).isLt
+    have wy := (w y).isLt
+    dsimp only [p] at this
+    split_ifs at this
+    · exact pw x (mem_filter.mpr ⟨mem_univ _,by omega⟩) y
+        (mem_filter.mpr ⟨mem_univ _,by omega⟩) e (Fin.ext this)
+    · omega
+    · omega
+    rcases ((fromRel_adj _ _ _).mp e).2 with z|z
+    · exact ok.low _ _ z (by omega) (cap x).le (by omega)
+    exact ok.low _ _ z (by omega) (cap y).le (by omega)
+  let B := univ \ Mark f
+  let extra := fun x => (Mark f).filter (fun y => A x y)
+  let top := fun x => if (extra x).card ≤ 1 then 0 else (extra x).sup f
+  let spill := fun x => inc A (Mark f ∩ pool f (top x)) x
+  let exc := fun x => (Mark f).filter fun y => A x y ∨ f y ≤ top x
+  refine (biPaint (fromRel A) (m:=m+1) (B:=B) (F:=Mark f)
+    (Finset.disjoint_left.mpr (fun _ u => (mem_sdiff.mp u).2))
+      (inc A B) spill exc p ?_ ?_ ?_ pc).elim ?_
+  · intro x a
+    have z : f x=0 := Nat.eq_zero_of_not_pos fun h =>
+      (mem_sdiff.mp a).2 (mem_filter.mpr ⟨mem_univ _,h⟩)
+    have dis : Disjoint (inc A B x) (spill x) :=
+      Finset.disjoint_left.mpr fun _ h t => (mem_sdiff.mp (mem_filter.mp h).1).2
+          (mem_inter.mp (mem_filter.mp t).1).1
+    by_cases sm : (extra x).card ≤ 1
+    · -- For a single successor charge all incoming vertices separately below.
+      have sub : inc A B x ∪ spill x ⊆ inc A univ x := union_subset
+        (filter_subset_filter _ (subset_univ _)) (filter_subset_filter _ (subset_univ _))
+      have h := (card_le_card sub).trans (ok.small x z (by omega))
+      rw [card_union_of_disjoint dis] at h
+      have e : exc x ⊆ extra x := by
+        intro v hv
+        obtain ⟨l,j⟩ := mem_filter.mp hv
+        have := (mem_filter.mp l).2
+        have a : top x=0 := if_pos sm
+        exact mem_filter.mpr ⟨l,j.resolve_right (by omega)⟩
+      have := card_image_le (s:=exc x) (f:=p)
+      have := card_le_card e
+      omega
+    obtain ⟨v,hv,w',hw,n⟩ := one_lt_card.mp (by omega : 1 < (extra x).card)
+    obtain ⟨y,hy,top'⟩ := (extra x).exists_max_image f ⟨v,hv⟩
+    have eq : top x = f y := by
+      unfold top;rw [if_neg sm]; exact le_antisymm (Finset.sup_le top') (le_sup hy)
+    have pos := (mem_filter.mp (mem_filter.mp hy).1).2
+    have need : Need A f x (f y) := by
+      have a := (mem_filter.mp (mem_filter.mp hv).1).2
+      have b := (mem_filter.mp (mem_filter.mp hw).1).2
+      have := top' v hv
+      have := top' w' hw
+      refine ⟨⟨y,(mem_filter.mp hy).2,rfl⟩,?_,?_⟩
+      · intro h
+        exact ⟨v,w',(mem_filter.mp hv).2,(mem_filter.mp hw).2,by omega,by omega,n⟩
+      intro h
+      exact ⟨v,w',(mem_filter.mp hv).2,(mem_filter.mp hw).2,a,by omega,b,by omega,n⟩
+    have bill := ok.fee x (f y) z need pos (cap y)
+    have fee : ((exc x).image p).card ≤ f y+2 := by
+      apply smallImage
+      intro u hu
+      obtain ⟨l,j⟩ := mem_filter.mp hu
+      have lim : f u ≤ f y := j.elim (fun t => top' u (mem_filter.mpr ⟨l,t⟩)) (by omega)
+      have := (w u).isLt
+      dsimp only [p];split <;> omega
+    have sub : inc A B x ∪ spill x ⊆ inc A (pool f (f y)) x := by
+      apply union_subset
+      · apply filter_subset_filter
+        intro v hv
+        have l : ¬ 0 < f v := fun h => (mem_sdiff.mp hv).2 (mem_filter.mpr ⟨mem_univ _,h⟩)
+        exact mem_filter.mpr ⟨mem_univ _,.inl (by omega)⟩
+      apply filter_subset_filter
+      intro v hv
+      rw [← eq]
+      exact (mem_inter.mp hv).2
+    have h := card_le_card sub
+    rw [card_union_of_disjoint dis] at h
+    omega
+  · intro x a y b e
+    rcases ((fromRel_adj _ _ _).mp e).2 with t|t
+    · exact .inr (.inl (mem_filter.mpr ⟨a,t⟩))
+    exact .inl (mem_filter.mpr ⟨b,t⟩)
+  · intro x a y b e
+    rcases ((fromRel_adj _ _ _).mp e).2 with t|t
+    · exact .inr (.inr (mem_filter.mpr ⟨b,.inl t⟩))
+    by_cases h : f y ≤ top x
+    · exact .inr (.inr (mem_filter.mpr ⟨b,.inr h⟩))
+    exact .inr (.inl (mem_filter.mpr ⟨mem_inter.mpr ⟨b,mem_filter.mpr ⟨mem_univ _,.inr (by omega)⟩⟩,t⟩))
+  intro g k
+  obtain ⟨_,pg⟩ := k
+  have all (z : V) : z ∈ B ∪ Mark f := by by_cases a : z ∈ Mark f <;> simp [B,a]
+  have col : (fromRel A).Colorable (2*(m+1)+1) :=
+    ⟨Coloring.mk g (fun {x y} e => pg _ (all x) _ (all y) e)⟩
+  have lt : 2*(m+1)+2 ≤ 2*(m+1)+1 := by
+    exact_mod_cast chi.trans (chromaticNumber_le_iff_colorable.mpr col)
+  omega
+
+#print axioms single
+#print axioms longFork
+end Wide
+end BurrP1.Twin.Spine
