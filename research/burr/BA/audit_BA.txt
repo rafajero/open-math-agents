@@ -1,0 +1,116 @@
+def BurrP1.Twin.Spine.Wide.Edge : {c d : ℕ} →
+  Fin c → (Fin d → Wide.Base c) → Wide.Base c ⊕ Fin d → Wide.Base c ⊕ Fin d → Prop :=
+fun {c d} r u x x_1 =>
+  match x, x_1 with
+  | Sum.inl x, Sum.inl y => Wide.Link r x y
+  | Sum.inr z, Sum.inl i => u z = i
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Wide.Link : {c : ℕ} → Fin c → Wide.Base c → Wide.Base c → Prop :=
+fun {c} r x x_1 =>
+  match x, x_1 with
+  | Sum.inl j, Sum.inl i => ↑i + 1 = ↑j
+  | Sum.inl j, Sum.inr val => j = r
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Tier.tips : {c d : ℕ} → (Fin d → Wide.Base c) → Finset (Fin d) :=
+fun {c d} u => {z | u z = Sum.inr ()}
+def BurrP1.Twin.Spine.Cross.Single : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} i u => ∀ (z : Fin d) (j : Fin c), u z = Sum.inl j → ↑j + 1 < c → j = i
+def BurrP1.Twin.Spine.Cross.Focus : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have h := (↑r - 1) / 2 - (d - t);
+  ∃ i, Cross.Single i u ∧ (↑i < ↑r ∨ 2 * (c - 1 - ↑i) ≤ ↑r + 2 * t + 4 ∨ 3 * (↑i + h + 1) + 4 * t ≤ 3 * c)
+def BurrP1.Twin.Spine.Cross.Covered : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Retry.Covered r u ∨ Cross.Focus r u
+def BurrP1.Twin.Spine.Cross.Family : {k : ℕ} → Digraph (Fin k) → Prop :=
+fun {k} T => ∃ c d e u r, (3 ≤ ↑r ∧ Cross.Covered r u) ∧ ∀ (x y : Fin k), T.Adj x y → Wide.Edge r u (e x) (e y)
+def OMA.S_opg_oriented_trees_in_n_chromatic_digraphs.ContainsSubdigraph : {V W : Type} → Digraph V → Digraph W → Prop :=
+fun {V W} D T => ∃ f, Function.Injective f ∧ ∀ (a b : W), T.Adj a b → D.Adj (f a) (f b)
+@Cross.crossed : ∀ {V : Type} [inst : Fintype V] {c d t : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r i : Fin c}
+  {u : Fin d → Wide.Base c} {h : ℕ},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber →
+      4 ≤ ↑r →
+        (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) →
+          (Tier.tips u).card = t →
+            t < d →
+              h = (↑r - 1) / 2 - (d - t) →
+                1 ≤ h →
+                  Cross.Single i u →
+                    ↑r ≤ ↑i →
+                      d ≤ 2 * t + 2 → ↑i + t + h + 1 < c → 3 * (↑i + h + 1) + 4 * t ≤ 3 * c → Trio.FitsHere A r u
+@Cross.allLengths : ∀ {c d : ℕ} {r i : Fin c} {u : Fin d → Wide.Base c},
+  3 ≤ ↑r → Cross.Single i u → (Tier.tips u).card ≤ 3 * (d - (Tier.tips u).card) + 9 → Cross.Covered r u
+@Cross.embed : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Cross.Family T → ContainsSubdigraph D T
+@Cross.embedDual : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Cross.Family (rev T) → ContainsSubdigraph D T
+@Cross.outside : ∀ {b c : ℕ},
+  23 ≤ b →
+    ∀ (r i : Fin c),
+      ↑r = 2 * b + 1 →
+        c = ↑r + b + 20 →
+          ↑i = ↑r →
+            ∀ (u : Fin 18 → Wide.Base c), (Tier.tips u).card = 16 → ∀ (z : Fin 18), u z = Sum.inl i → ¬Cross.Covered r u
+'BurrP1.Twin.Spine.Cross.allLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Cross.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Cross.embedDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Cross.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+def BurrP1.Twin.Spine.Cross.Pair : {c d : ℕ} → Fin c → Fin c → (Fin d → Wide.Base c) → ℕ → ℕ → ℕ → Prop :=
+fun {c d} r i u s t h =>
+  have L := (↑r + s - (↑i + 2 * t + 1)) / 2;
+  have x := ↑i + s;
+  have M := max ↑r ↑i;
+  x + 1 < c ∧
+    2 * (M + h + 1) + 3 * t ≤ 2 * c ∧
+      ∃ m ≤ s,
+        ↑r + m ≤ x + 1 ∧
+          L ≤ m ∧
+            2 * L + (c - 1 - x) ≤ m + 1 ∧
+              ∀ (z : Fin d) (j : Fin c), u z = Sum.inl j → ↑j + 1 < c → x < ↑j → ↑r + c + m ≤ ↑j + x + 4
+def BurrP1.Twin.Spine.Cross.Fans : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have h := (↑r - 1) / 2 - (d - t);
+  ∀ (s : ℕ),
+    t ≤ s →
+      s ≤ t + h →
+        ∀ (z : Fin d) (i : Fin c),
+          u z = Sum.inl i → ↑r ≤ ↑i ∨ ↑r + 3 ≤ ↑i + s → ↑r + s ≤ ↑i + 2 * (t + 1) ∨ Cross.Pair r i u s t h
+def BurrP1.Twin.Spine.Cross.Scope : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Cross.Covered r u ∨ (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) ∧ Cross.Fans r u
+def BurrP1.Twin.Spine.Cross.Group : {k : ℕ} → Digraph (Fin k) → Prop :=
+fun {k} T => ∃ c d e u r, (3 ≤ ↑r ∧ Cross.Scope r u) ∧ ∀ (x y : Fin k), T.Adj x y → Wide.Edge r u (e x) (e y)
+@Cross.several : ∀ {c d : ℕ} (r : Fin c) (u : Fin d → Wide.Base c),
+  2 ≤ (Tier.tips u).card →
+    c - ↑r - 1 ≤ 4 * (Tier.tips u).card + 4 →
+      (∀ (z : Fin d) (i : Fin c),
+          u z = Sum.inl i →
+            ↑i + 1 < c →
+              ↑r ≤ ↑i ∧
+                ↑i ≤ ↑r + 2 * (Tier.tips u).card + 3 ∧
+                  2 * (↑i + ((↑r - 1) / 2 - (d - (Tier.tips u).card)) + 1) + 3 * (Tier.tips u).card ≤ 2 * c) →
+        ↑r + (Tier.tips u).card + ((↑r - 1) / 2 - (d - (Tier.tips u).card)) < c → Cross.Fans r u
+@Cross.contain : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Cross.Group T → ContainsSubdigraph D T
+@Cross.containDual : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Cross.Group (rev T) → ContainsSubdigraph D T
+@Cross.remaining : ∀ {b c : ℕ},
+  23 ≤ b →
+    ∀ (r i : Fin c),
+      ↑r = 2 * b + 1 →
+        c = ↑r + b + 20 →
+          ↑i = ↑r →
+            ∀ (u : Fin 18 → Wide.Base c), (Tier.tips u).card = 16 → ∀ (z : Fin 18), u z = Sum.inl i → ¬Cross.Scope r u
+'BurrP1.Twin.Spine.Cross.several' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Cross.contain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Cross.containDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Cross.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
