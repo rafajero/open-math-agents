@@ -25,3 +25,10 @@ BCPivot.lean,BurrP1.Twin.Spine.Packing.through,"[propext, Classical.choice, Quot
 BCBoundary.lean,BurrP1.Twin.Spine.Packing.narrow,"[propext, Quot.sound]"
 BCBoundary.lean,BurrP1.Twin.Spine.Packing.excluded,"[propext, Classical.choice, Quot.sound]"
 BCBoundary.lean,BurrP1.Twin.Spine.Packing.pivotIff,"[propext, Classical.choice, Quot.sound]"
+PairStage.lean,BurrP1.Twin.Spine.PairStage.three,"[propext, Classical.choice, Quot.sound]"
+PairStage.lean,BurrP1.Twin.Spine.PairStage.seed,"[propext, Classical.choice, Quot.sound]"
+PairStage.lean,BurrP1.Twin.Spine.PairStage.transfer,"[propext, Classical.choice, Quot.sound]"
+PairStage.lean,BurrP1.Twin.Spine.PairStage.back,"[propext, Classical.choice, Quot.sound]"
+PairStage.lean,BurrP1.Twin.Spine.PairStage.Stage.grow,"[propext, Classical.choice, Quot.sound]"
+PairStage.lean,BurrP1.Twin.Spine.PairStage.initial,"[propext, Classical.choice, Quot.sound]"
+PairStage.lean,BurrP1.Twin.Spine.PairStage.carry,[]

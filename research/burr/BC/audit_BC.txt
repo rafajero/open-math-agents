@@ -463,3 +463,40 @@ fun {k} T => ∃ c d e u r, (3 ≤ ↑r ∧ Packing.Scope r u) ∧ ∀ (x y : Fi
           ∀ (z : Fin 18),
             u z = Sum.inl r → (∃ y j, u y = Sum.inl j ∧ ↑j + 1 = c) → (Packing.Scope r u ↔ b ≤ 297 ∨ b = 299 ∨ b = 300)
 'BurrP1.Twin.Spine.Packing.pivotIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairStage.three : ∀ {V : Type} (A : V → V → Prop) [inst : DecidableRel A] (H : Finset V),
+  (∀ x ∈ H, (Finset.filter (A x) H).card ≤ 1) →
+    ∃ z, BurrP1.Twin.Thirteen.Proper A H z ∧ ∀ x ∈ H, z x = 2 → ∃ y ∈ H, A x y
+'BurrP1.Twin.Spine.PairStage.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairStage.carry : ∀ {V : Type} (A : V → V → Prop) {f g : V → ℕ} {x : V} {j : ℕ},
+  PairStage.Need A f x j →
+    (∀ (y : V), A x y → f y = j → g y = j) →
+      (1 < j → ∀ (y : V), A x y → 0 < f y → f y ≤ j → 0 < g y ∧ g y ≤ j) → PairStage.Need A g x j
+'BurrP1.Twin.Spine.PairStage.carry' does not depend on any axioms
+@PairStage.transfer : ∀ {V : Type} [inst : Fintype V] (A : V → V → Prop) [inst_1 : DecidableRel A] {m s : ℕ}
+  {f g : V → ℕ},
+  Wide.Rise s f g →
+    ∀ {t : ℕ}, t ≤ s → ∀ (x : V) (b a : ℕ), (0 < t → b ≤ a) → PairStage.Bill A m f x t a → PairStage.Bill A m g x t b
+'BurrP1.Twin.Spine.PairStage.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairStage.back : ∀ {V : Type} [inst : Fintype V] (A : V → V → Prop) [inst_1 : DecidableRel A] {m s : ℕ} {f g : V → ℕ},
+  Wide.Rise s f g →
+    ∀ {t : ℕ},
+      t ≤ s →
+        ∀ (x : V),
+          PairStage.Bill A m g x t (BurrP1.Twin.inc A (Ascent.High g t) x).card →
+            PairStage.Bill A m f x t (BurrP1.Twin.inc A (Ascent.High f t) x).card
+'BurrP1.Twin.Spine.PairStage.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairStage.Stage.grow : ∀ {V : Type} [inst : Fintype V] (A : V → V → Prop) [inst_1 : DecidableRel A] {m s : ℕ}
+  {f g : V → ℕ},
+  PairStage.Stage A m s f →
+    Wide.Rise s f g →
+      PairStage.Good A g →
+        (∀ (v u : V), A v u → 0 < f u → f u < f v → g u < g v) →
+          (0 < s → ∀ (v u : V), A v u → f v = 0 → 0 < g v → 0 < f u → g u < g v) →
+            (∀ (x : V), f x = 0 → 0 < g x → PairStage.Bill A m f x s (Terminal.debit A g s x)) → PairStage.Stage A m s g
+'BurrP1.Twin.Spine.PairStage.Stage.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairStage.initial : ∀ {V : Type} [inst : Fintype V] (A : V → V → Prop) [inst_1 : DecidableRel A] {m : ℕ} {f : V → ℕ},
+  Unified.Stage A m 0 f → PairStage.Stage A m 0 f
+'BurrP1.Twin.Spine.PairStage.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairStage.seed : ∀ {V : Type} [inst : Fintype V] (A : V → V → Prop) [inst_1 : DecidableRel A] {m : ℕ},
+  (∀ (x y : V), A x y → ¬A y x) → ∀ {f : V → ℕ}, Unified.Peak A m 0 f → ∃ g, PairStage.Stage A m 1 g
+'BurrP1.Twin.Spine.PairStage.seed' depends on axioms: [propext, Classical.choice, Quot.sound]

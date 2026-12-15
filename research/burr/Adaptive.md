@@ -48,6 +48,10 @@ For b=298 or b≥301 set s=⌊(2b+141)/3⌋. The price at the pivot must be one.
 
 ## Verification
 
-Lean 4.33.1 and Mathlib v4.33.1 with selective OMA imports. [20 modules](BC/new_BC.txt), [kernel replay](BC/kernel_BC.txt), [26 axiom reports](BC/axiomas_BC.csv) and [signatures](BC/audit_BC.txt). Standard axioms only.
+Lean 4.33.1 and Mathlib v4.33.1 with selective OMA imports. [21 modules including the appendix](BC/new_BC.txt), [kernel replay](BC/kernel_BC.txt), [33 axiom reports including the appendix](BC/axiomas_BC.csv) and [signatures](BC/audit_BC.txt). Standard axioms only.
 
 The [arithmetic check](BC/check_BC.py) takes sample_BB.csv from the research archive or its regeneration by [check_BB.py](BB/check_BB.py). Of 17,155 distinct BB profiles, 16,726 already passed. The new tests cover the other 429, with 301 direct and 128 using a jump. A further 160 pivot cases, 161≤b≤320, yield 139 more and 21 outside. The [second implementation](BC/cross_BC.py) rechecks all 589 cases using explicit enumeration of m and jumps. The [385 interval checks](BC/windows_BC.py) are separate. These computations test arithmetic hypotheses only. They do not enumerate host digraphs or estimate coverage of unrestricted F4.
+
+## BC appendix · A first rank with two colors
+
+An exploratory component of the same pass is separate from the 26 results above and the public BB–BC note. [PairStage](BC/PairStage.lean) adapts the list coloring argument of MixedPaint and the stage promotion of AVRank. At internal outdegree at most one, use two colors for sinks and allow a third color elsewhere. Summing indegrees and outdegrees gives a vertex of degree below its list size in each nonempty induced subgraph. The third color class is independent and every member has an outgoing neighbor. From a peak at stage zero in the oriented host, a simultaneous promotion yields a modified stage one with a bipartite first rank. The seven public lemmas in the appendix include this initial step. Positive stages beyond one and their use in the embedding are still [proposed work](BC/PairStage.md).

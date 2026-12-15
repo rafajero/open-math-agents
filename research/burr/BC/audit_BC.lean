@@ -1,4 +1,5 @@
 import BCBoundary
+import PairStage
 open OMA.S_opg_oriented_trees_in_n_chromatic_digraphs
 open BurrP1.Twin.Spine
 #print Wide.Edge
@@ -73,3 +74,17 @@ open BurrP1.Twin.Spine
 #print axioms Packing.excluded
 #check @Packing.pivotIff
 #print axioms Packing.pivotIff
+#check @PairStage.three
+#print axioms PairStage.three
+#check @PairStage.carry
+#print axioms PairStage.carry
+#check @PairStage.transfer
+#print axioms PairStage.transfer
+#check @PairStage.back
+#print axioms PairStage.back
+#check @PairStage.Stage.grow
+#print axioms PairStage.Stage.grow
+#check @PairStage.initial
+#print axioms PairStage.initial
+#check @PairStage.seed
+#print axioms PairStage.seed
