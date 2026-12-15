@@ -1,0 +1,374 @@
+def BurrP1.Twin.Spine.Wide.Edge : {c d : ℕ} →
+  Fin c → (Fin d → Wide.Base c) → Wide.Base c ⊕ Fin d → Wide.Base c ⊕ Fin d → Prop :=
+fun {c d} r u x x_1 =>
+  match x, x_1 with
+  | Sum.inl x, Sum.inl y => Wide.Link r x y
+  | Sum.inr z, Sum.inl i => u z = i
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Wide.Link : {c : ℕ} → Fin c → Wide.Base c → Wide.Base c → Prop :=
+fun {c} r x x_1 =>
+  match x, x_1 with
+  | Sum.inl j, Sum.inl i => ↑i + 1 = ↑j
+  | Sum.inl j, Sum.inr val => j = r
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Tier.tips : {c d : ℕ} → (Fin d → Wide.Base c) → Finset (Fin d) :=
+fun {c d} u => {z | u z = Sum.inr ()}
+def OMA.S_opg_oriented_trees_in_n_chromatic_digraphs.ContainsSubdigraph : {V W : Type} → Digraph V → Digraph W → Prop :=
+fun {V W} D T => ∃ f, Function.Injective f ∧ ∀ (a b : W), T.Adj a b → D.Adj (f a) (f b)
+def BurrP1.Twin.Spine.Cross.Single : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} i u => ∀ (z : Fin d) (j : Fin c), u z = Sum.inl j → ↑j + 1 < c → j = i
+def BurrP1.Twin.Spine.Harvest.Extra : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → ℕ → ℕ → ℕ → Prop :=
+fun {c d} r u s t h' =>
+  have δ := c - 1 - (↑r + s) + 2 * t + 2;
+  ∃ h K l z prices,
+    1 ≤ l ∧
+      Cross.Single r u ∧
+        1 ≤ z ∧
+          z ≤ t ∧
+            d ≤ 2 * (t - z) + 2 ∧
+              h + z + 1 + (d - t) = ↑r / 2 ∧
+                3 * (↑r + h + 2) + 4 * t ≤ 3 * c + 3 ∧
+                  ↑r + (h + z) + z + (t + K) ≤ c ∧
+                    ↑r + s + 1 < c ∧
+                      2 * t + 2 + K < s ∧
+                        Packing.Order r r u s t h' l δ prices ∧
+                          ArcBand.copies u r + l = d - t ∧
+                            ArcBand.copies u r < Packing.count r r s t l ∧
+                              s + (d - t - l - 1) < Packing.count r r s t l + δ + K + 2 * ArcBand.copies u r
+def BurrP1.Twin.Spine.Harvest.Range : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have h' := ↑r / 2 - (d - t) - 1;
+  1 ≤ ArcBand.copies u r ∧
+    t + ArcBand.copies u r < d ∧
+      ↑r + (t + h') < c ∧
+        ∀ (s : ℕ),
+          t ≤ s → s ≤ t + h' → Packing.Direct r u s t h' ∨ Packing.PlusLast r u s t h' ∨ Harvest.Extra r u s t h'
+def BurrP1.Twin.Spine.Harvest.Scope : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Solo.Scope r u ∨ (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) ∧ DualRank.Upper r u ∧ Harvest.Range r u
+def BurrP1.Twin.Spine.Harvest.Free : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  ∃ b t G p Z,
+    d = t + p ∧
+      (Tier.tips u).card = t ∧
+        6 ≤ G ∧
+          p + Z + 2 ≤ b ∧
+            3 * (G + Z) ≤ t + 2 ∧
+              t ≤ 3 * (G + Z) ∧
+                1 ≤ Z ∧
+                  t ≤ 4 * G ∧
+                    p + 1 + 2 * Z ≤ t ∧
+                      ↑r / 2 = b ∧
+                        c + p = ↑r + b + t + G ∧
+                          1 ≤ p ∧
+                            (∀ (z : Fin d) (j : Fin c), u z = Sum.inl j → j = r) ∧
+                              (t ≤ 3 * p + 15 ∨
+                                b + 5 * Z ≤ 14 * t + 16 * G + 3 * p + 41 ∨
+                                  b + 5 * Z = 14 * t + 16 * G + 3 * p + 43 ∨ b + 5 * Z = 14 * t + 16 * G + 3 * p + 44)
+def BurrP1.Twin.Spine.Harvest.Covered : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Harvest.Scope r u ∨ Harvest.Free r u
+def BurrP1.Twin.Spine.Harvest.Group : {k : ℕ} → Digraph (Fin k) → Prop :=
+fun {k} T => ∃ c d e u r, (3 ≤ ↑r ∧ Harvest.Covered r u) ∧ ∀ (x y : Fin k), T.Adj x y → Wide.Edge r u (e x) (e y)
+@BridgeRank.stockPath : ∀ {V : Type} [inst : Fintype V] {c d t L : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A]
+  {r : Fin c} {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber →
+      DualRank.Upper r u →
+        4 ≤ ↑r →
+          (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) →
+            (Tier.tips u).card = t →
+              t < d →
+                ∀ (a : ℕ),
+                  t + a < d →
+                    L = t + (↑r / 2 - (d - t) - 1) →
+                      ↑r + L < c →
+                        ¬Trio.FitsHere A r u →
+                          ∃ f w P R g p s Q,
+                            Unified.Full A (c + d - 2) f ∧
+                              Notch.Frame A f R P w ∧
+                                ↑R = ↑r ∧
+                                  Notch.Frame A f r g w ∧
+                                    (BurrP1.Twin.inc A Finset.univ w \ insert w (Finset.image g Finset.univ)).card < t ∧
+                                      c + d ≤
+                                          {i | A (g i) w}.card + ↑r / 2 +
+                                            (BurrP1.Twin.inc A Finset.univ w \
+                                                insert w (Finset.image g Finset.univ)).card ∧
+                                        (∀ (i : Fin (c + (c - ↑r - 1) + 2 * (t + a) + 2)) (j : Fin c),
+                                            ↑i = ↑j → P i = g j) ∧
+                                          Rebook.Loose A f s r p w ∧
+                                            Rebook.Stock A f r p w t Q ∧
+                                              t ≤ s ∧
+                                                s ≤ L ∧
+                                                  (∀ (i : Fin c) (j : Fin (c + (c - ↑r - 1) + 2 * (t + a) + 2)),
+                                                      ↑j = ↑i + s → p i = P j) ∧
+                                                    (∀ (i : Fin c), ∀ x ∈ Q, f x < f (p i)) ∧
+                                                      ∃ j, ↑j = ↑r + s ∧ {l | A (g l) w ∧ ↑l < ↑j}.card = ↑r + t
+'BurrP1.Twin.Spine.BridgeRank.stockPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.chordsLong : ∀ {V : Type} [inst : Fintype V] {c d m t n : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A]
+  {f : V → ℕ} {w : V} {r i : Fin c} {u : Fin d → Wide.Base c} {p : Fin c → V} {s : ℕ} {R : Fin n} {P : Fin n → V}
+  {Q : Finset V} {h l δ : ℕ} {prices : Fin d → ℕ},
+  (∀ (x y : V), A x y → ¬A y x) →
+    Unified.Full A m f →
+      c + d = m + 2 →
+        Notch.Frame A f R P w →
+          c + (c - ↑r - 1) + 2 * t + 2 ≤ n →
+            ↑R = ↑r →
+              4 ≤ ↑r →
+                (Tier.tips u).card = t →
+                  Rebook.Loose A f s r p w →
+                    Rebook.Stock A f r p w t Q →
+                      (∀ (i : Fin c) (j : Fin n), ↑j = ↑i + s → p i = P j) →
+                        (∀ (i : Fin c), ∀ x ∈ Q, f x < f (p i)) →
+                          Packing.Blocked A P r u s t h →
+                            Packing.Order r i u s t h l δ prices →
+                              ¬Trio.FitsHere A r u →
+                                ↑r ≤ ↑i →
+                                  1 ≤ l →
+                                    ↑i + s + 1 < c →
+                                      ↑i + s + 1 + δ ≤ c + 2 * t + 2 →
+                                        ∀ (x : Fin n),
+                                          ↑x = ↑i + s →
+                                            ∀ (y : Fin n),
+                                              ↑x < ↑y →
+                                                ↑y ≤ ↑x + 1 + δ →
+                                                  A (P y) (P x) →
+                                                    Packing.Entry A P x y (c - 1 - ↑x + Packing.count r i s t l)
+                                                      (c + s + (↑y - ↑x - 1)) (d - t - l - 1)
+'BurrP1.Twin.Spine.Packing.chordsLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.lastLong : ∀ {V : Type} [inst : Fintype V] {c d m t n : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A]
+  {f : V → ℕ} {w : V} {r : Fin c} {u : Fin d → Wide.Base c} {p : Fin c → V} {s : ℕ} {R : Fin n} {P : Fin n → V}
+  {Q : Finset V} {h : ℕ},
+  (∀ (x y : V), A x y → ¬A y x) →
+    Unified.Full A m f →
+      c + d = m + 2 →
+        Notch.Frame A f R P w →
+          c + (c - ↑r - 1) + 2 * t + 2 ≤ n →
+            ↑R = ↑r →
+              4 ≤ ↑r →
+                (Tier.tips u).card = t →
+                  Rebook.Loose A f s r p w →
+                    Rebook.Stock A f r p w t Q →
+                      (∀ (i : Fin c) (j : Fin n), ↑j = ↑i + s → p i = P j) →
+                        (∀ (i : Fin c), ∀ x ∈ Q, f x < f (p i)) →
+                          Packing.Blocked A P r u s t h → Packing.PlusLast r u s t h → Trio.FitsHere A r u
+'BurrP1.Twin.Spine.Packing.lastLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.stockGap : ∀ {V : Type} {c t n a : ℕ} {A : V → V → Prop} [inst : DecidableRel A] {s K h : ℕ} (P : Fin n → V)
+  (x : Fin n),
+  ↑x + 1 < c →
+    {y | ↑x < ↑y ∧ ↑y ≤ c + 2 * (t + h) + 2 ∧ A (P y) (P x)}.card ≤ h →
+      (∀ (z : Fin n), c + s ≤ ↑z + K → ↑z < c + s → c ≤ ↑z → ¬A (P z) (P x)) →
+        c - 1 - ↑x + a ≤ {z | ↑x + 1 ≤ ↑z ∧ ↑z < c + s ∧ A (P z) (P x)}.card →
+          h < a → a + (c - 1 - ↑x) + 2 * (t + h) + 2 + K ≤ s + (h - 1)
+'BurrP1.Twin.Spine.Packing.stockGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.chargeRanks : ∀ {V : Type} [inst : Fintype V] {c d m q : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A]
+  {f : V → ℕ} {w : V} {r : Fin c} {p : Fin c → V} {s : ℕ} {Q : Finset V},
+  Rebook.Loose A f s r p w →
+    (∀ x ∈ Q, 0 < f x) →
+      (∀ x ∈ Q, ∀ (j : Fin c), f x ≠ f (p j)) →
+        Set.InjOn f ↑Q →
+          ∀ {i : Fin c},
+            c + d = m + 2 →
+              q < f (p i) →
+                0 < q →
+                  Unified.Bill A m f (p i) q (Terminal.debit A f q (p i)) →
+                    ∀ (N B : ℕ),
+                      (have I := BurrP1.Twin.inc A (pool f q) (p i);
+                        I.card + N ≤
+                          (I \ insert w (Finset.image p Finset.univ)).card + c + (Unified.backers A f p i q).card + B) →
+                        2 * d + 2 * N ≤
+                          2 * (BurrP1.Twin.inc A Finset.univ (p i) \ (insert w (Finset.image p Finset.univ) ∪ Q)).card +
+                                  2 +
+                                f (p i) +
+                              2 * B +
+                            2 * {x ∈ Q | f (p i) < f x}.card
+'BurrP1.Twin.Spine.Packing.chargeRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.topRanks : ∀ {V : Type} [inst : Fintype V] {c d m t : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A]
+  {f : V → ℕ} {w : V} {r : Fin c} {p : Fin c → V} {s : ℕ} {Q : Finset V},
+  (∀ (x y : V), A x y → ¬A y x) →
+    Unified.Full A m f →
+      c + d = m + 2 →
+        Rebook.Loose A f s r p w →
+          ∀ (i : Fin c),
+            ↑i + 1 = c →
+              Q.card = t →
+                (∀ x ∈ Q, 0 < f x) →
+                  (∀ x ∈ Q, ∀ (j : Fin c), f x ≠ f (p j)) →
+                    Set.InjOn f ↑Q →
+                      (∀ x ∈ Q, f x < f (p i)) →
+                        ↑r + s < c + 2 * t + 2 →
+                          d ≤
+                            (BurrP1.Twin.inc A Finset.univ (p i) \ (insert w (Finset.image p Finset.univ) ∪ Q)).card + t
+'BurrP1.Twin.Spine.Packing.topRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.bySite : ∀ {V : Type} {d : ℕ} {D : Type} [inst : DecidableEq D] (u : Fin d → D) (L : D → Finset V),
+  (∀ (i : D), {z | u z = i}.card ≤ (L i).card) →
+    (∀ (i j : D), i ≠ j → Disjoint (L i) (L j)) → ∃ l, Function.Injective l ∧ ∀ (z : Fin d), l z ∈ L (u z)
+'BurrP1.Twin.Spine.Packing.bySite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.splitStock : ∀ {V : Type} [inst : Fintype V] {c d t a : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A]
+  {f : V → ℕ} {w : V} {r : Fin c} {u : Fin d → Wide.Base c} {p : Fin c → V} {s : ℕ} {Q : Finset V},
+  Rebook.Loose A f s r p w →
+    (Tier.tips u).card = t →
+      Cross.Single r u →
+        ArcBand.copies u r = a →
+          ↑r + 1 < c →
+            ∀ (Z : Finset V),
+              Q.card = t →
+                Z.card = a →
+                  Disjoint Q Z →
+                    Q ⊆ BurrP1.Twin.inc A Finset.univ w \ insert w (Finset.image p Finset.univ) →
+                      Z ⊆ BurrP1.Twin.inc A Finset.univ (p r) \ insert w (Finset.image p Finset.univ) →
+                        (∀ (i : Fin c),
+                            ↑i + 1 = c →
+                              d ≤
+                                (BurrP1.Twin.inc A Finset.univ (p i) \
+                                      (insert w (Finset.image p Finset.univ) ∪ (Q ∪ Z))).card +
+                                  (t + a)) →
+                          Trio.FitsHere A r u
+'BurrP1.Twin.Spine.Packing.splitStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.capJump : ∀ {V : Type} [inst : Fintype V] {c d m t n : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A]
+  {f : V → ℕ} {w : V} {r : Fin c} {u : Fin d → Wide.Base c} {p : Fin c → V} {s : ℕ} {R : Fin n} {P : Fin n → V}
+  {Q : Finset V},
+  (∀ (x y : V), A x y → ¬A y x) →
+    Unified.Full A m f →
+      c + d = m + 2 →
+        Notch.Frame A f R P w →
+          ∀ (a : ℕ),
+            n = c + (c - ↑r - 1) + 2 * (t + a) + 2 →
+              ↑R = ↑r →
+                4 ≤ ↑r →
+                  (Tier.tips u).card = t →
+                    Rebook.Loose A f s r p w →
+                      Rebook.Stock A f r p w t Q →
+                        (∀ (i : Fin c) (j : Fin n), ↑j = ↑i + s → p i = P j) →
+                          (∀ (i : Fin c), ∀ x ∈ Q, f x < f (p i)) →
+                            ¬Trio.FitsHere A r u →
+                              Cross.Single r u →
+                                ArcBand.copies u r = a →
+                                  1 ≤ a →
+                                    t + a < d →
+                                      ∀ (x : Fin n),
+                                        ↑x = ↑r + s →
+                                          ↑x + 1 < c → {y | ↑x < ↑y ∧ ↑y ≤ c + 2 * (t + a) + 2 ∧ A (P y) (P x)}.card ≤ a
+'BurrP1.Twin.Spine.Packing.capJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Harvest.occupied : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber →
+      3 ≤ ↑r → (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) → DualRank.Upper r u → Harvest.Range r u → Trio.FitsHere A r u
+'BurrP1.Twin.Spine.Harvest.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Harvest.combined : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber → 3 ≤ ↑r → Harvest.Scope r u → Trio.FitsHere A r u
+'BurrP1.Twin.Spine.Harvest.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.harvest : ∀ {b c t G p q z : ℕ},
+  6 ≤ G →
+    p + z + 1 ≤ b →
+      3 * (G + z) ≤ t + 2 →
+        t ≤ 3 * (G + z) →
+          1 ≤ z →
+            t ≤ 4 * G →
+              p + 2 * z ≤ t →
+                ∀ (r : Fin c),
+                  ↑r / 2 = b →
+                    c + p = ↑r + b + t + G →
+                      ∀ (u : Fin (t + p) → Wide.Base c),
+                        (Tier.tips u).card = t →
+                          Cross.Single r u →
+                            (∃ y j, u y = Sum.inl j ∧ ↑j + 1 = c) →
+                              ArcBand.copies u r + q = p →
+                                1 ≤ q →
+                                  q < p →
+                                    b + 5 * z ≤ 14 * t + 16 * G + 3 * p + 6 * q + 32 ∨
+                                        b + 5 * z = 14 * t + 16 * G + 3 * p + 6 * q + 34 ∨
+                                          b + 5 * z = 14 * t + 16 * G + 3 * p + 6 * q + 35 →
+                                      DualRank.Upper r u ∧ Harvest.Range r u
+'BurrP1.Twin.Spine.Packing.harvest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.outHarvest : ∀ {b c t G p q z : ℕ},
+  6 ≤ G →
+    p + z + 1 ≤ b →
+      3 * (G + z) ≤ t + 2 →
+        t ≤ 3 * (G + z) →
+          1 ≤ z →
+            t ≤ 4 * G →
+              p + 2 * z ≤ t →
+                ∀ (r : Fin c),
+                  ↑r / 2 = b →
+                    c + p = ↑r + b + t + G →
+                      ∀ (u : Fin (t + p) → Wide.Base c),
+                        (Tier.tips u).card = t →
+                          Cross.Single r u →
+                            (∃ y j, u y = Sum.inl j ∧ ↑j + 1 = c) →
+                              ArcBand.copies u r + q = p →
+                                1 ≤ q →
+                                  q < p →
+                                    b + 5 * z = 14 * t + 16 * G + 3 * p + 6 * q + 33 ∨
+                                        14 * t + 16 * G + 3 * p + 6 * q + 36 ≤ b + 5 * z →
+                                      ¬Harvest.Range r u
+'BurrP1.Twin.Spine.Packing.outHarvest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Harvest.rangeIff : ∀ {b c t G p q z : ℕ},
+  6 ≤ G →
+    p + z + 1 ≤ b →
+      3 * (G + z) ≤ t + 2 →
+        t ≤ 3 * (G + z) →
+          1 ≤ z →
+            t ≤ 4 * G →
+              p + 2 * z ≤ t →
+                ∀ (r : Fin c),
+                  ↑r / 2 = b →
+                    c + p = ↑r + b + t + G →
+                      ∀ (u : Fin (t + p) → Wide.Base c),
+                        (Tier.tips u).card = t →
+                          Cross.Single r u →
+                            (∃ y j, u y = Sum.inl j ∧ ↑j + 1 = c) →
+                              ArcBand.copies u r + q = p →
+                                1 ≤ q →
+                                  q < p →
+                                    (Harvest.Range r u ↔
+                                      b + 5 * z ≤ 14 * t + 16 * G + 3 * p + 6 * q + 32 ∨
+                                        b + 5 * z = 14 * t + 16 * G + 3 * p + 6 * q + 34 ∨
+                                          b + 5 * z = 14 * t + 16 * G + 3 * p + 6 * q + 35)
+'BurrP1.Twin.Spine.Harvest.rangeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Harvest.included : ∀ {b c t G p q z : ℕ},
+  6 ≤ G →
+    p + z + 1 ≤ b →
+      3 * (G + z) ≤ t + 2 →
+        t ≤ 3 * (G + z) →
+          1 ≤ z →
+            t ≤ 4 * G →
+              p + 2 * z ≤ t →
+                ∀ (r : Fin c),
+                  ↑r / 2 = b →
+                    c + p = ↑r + b + t + G →
+                      ∀ (u : Fin (t + p) → Wide.Base c),
+                        (Tier.tips u).card = t →
+                          Cross.Single r u →
+                            (∃ y j, u y = Sum.inl j ∧ ↑j + 1 = c) →
+                              ArcBand.copies u r + q = p →
+                                1 ≤ q →
+                                  q < p →
+                                    t ≤ 3 * p + 9 + 3 * q ∨
+                                        b + 5 * z ≤ 14 * t + 16 * G + 3 * p + 6 * q + 32 ∨
+                                          b + 5 * z = 14 * t + 16 * G + 3 * p + 6 * q + 34 ∨
+                                            b + 5 * z = 14 * t + 16 * G + 3 * p + 6 * q + 35 →
+                                      Harvest.Scope r u
+'BurrP1.Twin.Spine.Harvest.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Harvest.free : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber → 3 ≤ ↑r → Harvest.Free r u → Trio.FitsHere A r u
+'BurrP1.Twin.Spine.Harvest.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Harvest.cover : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber → 3 ≤ ↑r → Harvest.Covered r u → Trio.FitsHere A r u
+'BurrP1.Twin.Spine.Harvest.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Harvest.contain : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Harvest.Group T → ContainsSubdigraph D T
+'BurrP1.Twin.Spine.Harvest.contain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Harvest.containDual : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Harvest.Group (rev T) → ContainsSubdigraph D T
+'BurrP1.Twin.Spine.Harvest.containDual' depends on axioms: [propext, Classical.choice, Quot.sound]
