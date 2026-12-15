@@ -1,0 +1,95 @@
+def BurrP1.Twin.Spine.Wide.Edge : {c d : ℕ} →
+  Fin c → (Fin d → Wide.Base c) → Wide.Base c ⊕ Fin d → Wide.Base c ⊕ Fin d → Prop :=
+fun {c d} r u x x_1 =>
+  match x, x_1 with
+  | Sum.inl x, Sum.inl y => Wide.Link r x y
+  | Sum.inr z, Sum.inl i => u z = i
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Wide.Link : {c : ℕ} → Fin c → Wide.Base c → Wide.Base c → Prop :=
+fun {c} r x x_1 =>
+  match x, x_1 with
+  | Sum.inl j, Sum.inl i => ↑i + 1 = ↑j
+  | Sum.inl j, Sum.inr val => j = r
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Tier.tips : {c d : ℕ} → (Fin d → Wide.Base c) → Finset (Fin d) :=
+fun {c d} u => {z | u z = Sum.inr ()}
+def BurrP1.Twin.Spine.ArmFree.PathShape : {k : ℕ} → Digraph (Fin k) → Prop :=
+fun {k} T => ∃ c d e a r, 3 ≤ ↑r ∧ ∀ (x y : Fin k), T.Adj x y → Wide.Edge r (fun z => Sum.inl (a z)) (e x) (e y)
+def BurrP1.Twin.Spine.ArmFree.Room : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => (Tier.tips u).card = 0 ∨ (Tier.tips u).card + (↑r - 1) / 2 ≤ d
+def BurrP1.Twin.Spine.ArmFree.Shape : {k : ℕ} → Digraph (Fin k) → Prop :=
+fun {k} T => ∃ c d e u r, (3 ≤ ↑r ∧ ArmFree.Room r u) ∧ ∀ (x y : Fin k), T.Adj x y → Wide.Edge r u (e x) (e y)
+def OMA.S_opg_oriented_trees_in_n_chromatic_digraphs.ContainsSubdigraph : {V W : Type} → Digraph V → Digraph W → Prop :=
+fun {V W} D T => ∃ f, Function.Injective f ∧ ∀ (a b : W), T.Adj a b → D.Adj (f a) (f b)
+@ArmFree.upper : ∀ {V : Type} [inst : Fintype V] {c d m : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {f : V → ℕ}
+  {w : V} {r : Fin c} {p : Fin c → V},
+  (∀ (x y : V), A x y → ¬A y x) →
+    Unified.Full A m f →
+      c + d = m + 2 →
+        Notch.Frame A f r p w →
+          1 ≤ ↑r →
+            ∀ (i : Fin c),
+              ↑r ≤ ↑i → d ≤ (BurrP1.Twin.inc A Finset.univ (p i) \ insert w (Finset.image p Finset.univ)).card
+@ArmFree.slots : ∀ {V : Type} [inst : Fintype V] {c d m : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {f : V → ℕ}
+  {w : V} {r : Fin c} {p : Fin c → V},
+  (∀ (x y : V), A x y → ¬A y x) →
+    Wide.Good A f →
+      Unified.Full A m f →
+        c + d = m + 2 →
+          4 ≤ ↑r →
+            Notch.Frame A f r p w →
+              Notch.Best A f r p →
+                Prefix.Optimal A f r p w →
+                  ∀ (i : Fin c),
+                    d ≤
+                      (BurrP1.Twin.inc A Finset.univ (p i) \ insert w (Finset.image p Finset.univ)).card +
+                        if ↑i < ↑r then 1 else 0
+@ArmFree.pathOnly : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber →
+      3 ≤ ↑r → (∀ (z : Fin d), ∃ i, u z = Sum.inl i) → Trio.FitsHere A r u
+@ArmFree.embedPath : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), ArmFree.PathShape T → ContainsSubdigraph D T
+@ArmFree.embedPathDual : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), ArmFree.PathShape (rev T) → ContainsSubdigraph D T
+'BurrP1.Twin.Spine.ArmFree.embedPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.ArmFree.embedPathDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+def BurrP1.Twin.Spine.Tier.First : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  (∃ x i, u x = Sum.inl i ∧ ↑i + 1 = c) ∧
+    (∃ y, u y = Sum.inr ()) ∧
+      ∀ (z : Fin d) (i : Fin c), u z = Sum.inl i → Descent.price r i ≤ (Tier.PathBelow r u (Descent.price r i)).card
+def BurrP1.Twin.Spine.Secure.loss : {c : ℕ} → Fin c → ℕ → Wide.Base c → ℕ :=
+fun {c} r a =>
+  Sum.elim
+    (fun i =>
+      if ↑i < ↑r then (↑i - 1 + 4 - ↑r) / 2 else ((↑r + 2 * a + 2 * if ↑i = ↑r then 0 else 1) - (2 * ↑i + 1)) / 2)
+    fun x => 1
+def BurrP1.Twin.Spine.Secure.Sorted : {c d : ℕ} → Fin c → ℕ → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r a u => ∀ (z : Fin d), Secure.loss r a (u z) ≤ {j | Secure.loss r a (u j) < Secure.loss r a (u z)}.card
+@Secure.sorted : ∀ {c d a : ℕ} {r : Fin c} {u : Fin d → Wide.Base c}, Secure.Pay r a u ↔ Secure.Sorted r a u
+@Secure.fitLists : ∀ {V : Type} [inst : Fintype V] {c d a : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber →
+      ↑r + a + 1 = c → 4 ≤ ↑r → 2 ≤ a → Secure.Pay r a u → Trio.FitsHere A r u
+@Unified.F1 : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    Relay.Active A (c + 1 + d) →
+      ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber → 3 ≤ ↑r → Tier.First r u → Trio.FitsHere A r u
+@ArmFree.embed : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), ArmFree.Shape T → ContainsSubdigraph D T
+@ArmFree.embedDual : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), ArmFree.Shape (rev T) → ContainsSubdigraph D T
+'BurrP1.Twin.Spine.ArmFree.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.ArmFree.embedDual' depends on axioms: [propext, Classical.choice, Quot.sound]
