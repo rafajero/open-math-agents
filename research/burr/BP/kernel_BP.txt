@@ -1,0 +1,12 @@
+BP
+replaying BPLine
+replaying BPLower
+replaying BPFrozen
+replaying BPRotate
+replaying BPShift
+replaying BPSharp
+replaying BPExact
+replaying BPIsland
+replaying BPAvoid
+replaying BPFinish
+exit 0

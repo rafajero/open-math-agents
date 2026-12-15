@@ -1,0 +1,380 @@
+def BurrP1.Batch.LocalMove.Flexible.Repair : {V : Type} → {k : ℕ} → Digraph V → Digraph (Fin k) → Prop :=
+fun {V} {k} D T =>
+  ∀ (A : Set V) (b : Bool) (m : ℕ) (B C : Set (Fin k)) (f : Fin k → V),
+    B ⊆ C →
+      C ≠ Set.univ →
+        (SimpleGraph.induce C (SimpleGraph.fromRel T.Adj)).Connected →
+          State D T A b m B C f →
+            ∀ p ∈ B,
+              ∀ z ∉ C,
+                arc T b p z →
+                  {y | y ∈ A ∧ arc D b (f p) y} ⊆ f '' C →
+                    ∀ w ∈ C,
+                      ¬(SimpleGraph.fromRel T.Adj).Adj p w →
+                        arc D b (f p) (f w) →
+                          (∃ y ∈ A,
+                              y ∉ f '' C ∧
+                                (∀ i ∈ C, (T.Adj w i → D.Adj y (f i)) ∧ (T.Adj i w → D.Adj (f i) y)) ∧
+                                  (w ∈ B → Ready D A b m y)) ∨
+                            (∃ y ∈ A,
+                                y ∉ f '' C ∧
+                                  (∀ i ∈ C, (T.Adj p i → D.Adj y (f i)) ∧ (T.Adj i p → D.Adj (f i) y)) ∧
+                                    Ready D A b m y ∧
+                                      {u | u ∈ f '' (C \ {p}) ∧ arc D b y u}.ncard < {u | u ∈ A ∧ arc D b y u}.ncard) ∨
+                              ∃ X t,
+                                X.Nonempty ∧
+                                  X.card ≤ 2 * (m + 1 - t) ∧
+                                    (∀ x ∈ X, ∃ g, State D T A b m B C g ∧ g p = x ∧ g '' C = f '' C) ∧
+                                      ∀ x ∈ X, {y | y ∈ f '' C ∧ y ∉ X ∧ arc D b x y}.ncard ≤ t
+def BurrP1.Batch.LocalMove.Escape : {V : Type} → {k : ℕ} → Digraph V → Digraph (Fin k) → Prop :=
+fun {V} {k} D T =>
+  ∀ (A : Set V) (b : Bool) (m : ℕ) (B C : Set (Fin k)) (f : Fin k → V),
+    B ⊆ C →
+      C ≠ Set.univ →
+        (SimpleGraph.induce C (SimpleGraph.fromRel T.Adj)).Connected →
+          State D T A b m B C f →
+            ∀ p ∈ B,
+              ∀ z ∉ C,
+                arc T b p z →
+                  {y | y ∈ A ∧ arc D b (f p) y} ⊆ f '' C →
+                    ∀ w ∈ C,
+                      ¬(SimpleGraph.fromRel T.Adj).Adj p w →
+                        arc D b (f p) (f w) → ∃ g, State D T A b m B C g ∧ g p = f p ∧ f w ∉ g '' C
+def BurrP1.Batch.LocalMove.State : {V : Type} →
+  {k : ℕ} → Digraph V → Digraph (Fin k) → Set V → Bool → ℕ → Set (Fin k) → Set (Fin k) → (Fin k → V) → Prop :=
+fun {V} {k} D T A b m B C f =>
+  Set.InjOn f C ∧ Set.MapsTo f C A ∧ (∀ i ∈ C, ∀ j ∈ C, T.Adj i j → D.Adj (f i) (f j)) ∧ ∀ x ∈ B, Ready D A b m (f x)
+def BurrP1.Batch.LocalMove.Ready : {V : Type} → Digraph V → Set V → Bool → ℕ → V → Prop :=
+fun {V} D A b m x => m < {y | y ∈ A ∧ arc D b x y}.ncard
+def BurrP1.Batch.Group : {k : ℕ} → Digraph (Fin k) → Bool → Set (Fin k) → Set (Fin k) → ℕ → Prop :=
+fun {k} T b B U m =>
+  ∀ z ∈ U,
+    z ∉ B →
+      ∃ p ∈ B,
+        arc T b p z ∧ (∀ x ∈ U, (SimpleGraph.fromRel T.Adj).Adj z x → x = p) ∧ {x | x ∈ U ∧ arc T b p x}.ncard ≤ m + 1
+class _root_.Group.{u} (G : Type u) : Type u
+number of parameters: 1
+parents:
+  Group.toDivInvMonoid : DivInvMonoid G
+fields:
+  Mul.mul : G → G → G
+  Semigroup.mul_assoc : ∀ (a b c : G), a * b * c = a * (b * c)
+  One.one : G
+  MulOneClass.one_mul : ∀ (a : G), 1 * a = a
+  MulOneClass.mul_one : ∀ (a : G), a * 1 = a
+  NPow.npow : ℕ → G → G :=
+    npowRecAuto
+  Monoid.npow_zero : ∀ (x : G), x ^ 0 = 1 := by
+    intros; rfl
+  Monoid.npow_succ : ∀ (n : ℕ) (x : G), x ^ (n + 1) = x ^ n * x := by
+    intros; rfl
+  Inv.inv : G → G
+  Div.div : G → G → G :=
+    DivInvMonoid.div'
+  ZPow.zpow : ℤ → G → G :=
+    zpowRec
+  DivInvMonoid.div_eq_mul_inv : ∀ (a b : G), a / b = a * b⁻¹ := by
+    intros; rfl
+  DivInvMonoid.zpow_zero' : ∀ (a : G), a ^ 0 = 1 := by
+    intros; rfl
+  DivInvMonoid.zpow_succ' : ∀ (n : ℕ) (a : G), a ^ ↑n.succ = a ^ ↑n * a := by
+    intros; rfl
+  DivInvMonoid.zpow_neg' : ∀ (n : ℕ) (a : G), a ^ Int.negSucc n = (a ^ ↑n.succ)⁻¹ := by
+    intros; rfl
+  Group.inv_mul_cancel : ∀ (a : G), a⁻¹ * a = 1
+constructor:
+  Group.mk.{u} {G : Type u} [toDivInvMonoid : DivInvMonoid G] (inv_mul_cancel : ∀ (a : G), a⁻¹ * a = 1) : _root_.Group G
+field notation resolution order:
+  _root_.Group, DivInvMonoid, Monoid, Inv, Div, ZPow, Semigroup, MulOneClass, NPow, MulOne, One, Mul
+def BurrP1.Batch.LocalMove.Distance.line : (k : ℕ) → Digraph (Fin k) :=
+fun k => { Adj := fun i j => ↑i + 1 = ↑j }
+def BurrP1.Batch.LocalMove.Distance.changes : {n : ℕ} → {V : Type} → (Idx n → V) → (Idx n → V) → ℕ :=
+fun {n} {V} f g => {i ∈ Finset.range (n + 3) | ∃ (h : i < n + 4), g ⟨i, h⟩ ≠ f ⟨i, h⟩}.card
+def BurrP1.Batch.LocalMove.Distance.dom : ℕ → ℕ → ℕ → Prop :=
+fun n x y => x < n + 3 ∧ y < n + 3 ∧ (x < y ∧ ¬(x = n ∧ y = n + 2) ∨ x = n + 2 ∧ y = n) ∨ n + 3 ≤ x ∧ y < x
+def BurrP1.Batch.LocalMove.Distance.arena : (n : ℕ) → Digraph (Room n) :=
+fun n => { Adj := fun x y => dom n ↑x ↑y }
+def BurrP1.Batch.LocalMove.Distance.attach : (n : ℕ) → Digraph (Island n) :=
+fun n =>
+  {
+    Adj := fun x y =>
+      match x, y with
+      | Sum.inl i, Sum.inl j => dom n ↑i ↑j
+      | Sum.inl val, Sum.inr val_1 => False
+      | Sum.inr u, Sum.inl j => ↑u = 0 ∧ ↑j = n + 2
+      | Sum.inr u, Sum.inr v => ↑u < ↑v }
+theorem BurrP1.Batch.LocalMove.attach : ∀ {V : Type} {k : ℕ} (D : Digraph V) (T : Digraph (Fin k)) {B U : Set (Fin k)}
+  [Fintype V] {b : Bool} {m c : ℕ},
+  IsOrientedTree T →
+    (∀ (x y : V), D.Adj x y → ¬D.Adj y x) →
+      Escape D T →
+        (SimpleGraph.induce B (SimpleGraph.fromRel T.Adj)).Connected →
+          B ⊆ U → BurrP1.Batch.Group T b B U m → 0 < c → Supply D T B c → Supply D T U (c + (2 * m + 1)) :=
+fun {V} {k} D T {B U} [Fintype V] {b} {m c} ht ori ac conn sub grp hc base A chi =>
+  Exists.casesOn (reserve D b hc A chi) fun W h =>
+    And.casesOn h fun hW right =>
+      And.casesOn right fun cW ready =>
+        Exists.casesOn (base W cW) fun f h =>
+          And.casesOn h fun fi right =>
+            And.casesOn right fun fw fe =>
+              Nonempty.casesOn conn.nonempty fun r =>
+                let h := fun i => if hi : i ∈ B then f ⟨i, hi⟩ else f r;
+                LocalMove.grow D T ht ori ac conn grp (Set.Subset.refl B) sub h
+                  (fun ⦃i⦄ hi ⦃j⦄ hj eq =>
+                    congrArg Subtype.val
+                      (fi
+                        (Eq.mp
+                          (congr
+                            (congrArg Eq
+                              ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hi) x_0 x_1 x_2 x_3)
+                                (Classical.propDecidable (i ∈ B)) V (fun hi => f ⟨i, hi⟩) fun hi => f r))
+                            ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hj) x_0 x_1 x_2 x_3)
+                              (Classical.propDecidable (j ∈ B)) V (fun hi => f ⟨j, hi⟩) fun hi => f r))
+                          eq)))
+                  (fun ⦃i⦄ hi =>
+                    Eq.mpr
+                      (id
+                        (congrArg (Membership.mem A)
+                          ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hi) x_0 x_1 x_2 x_3)
+                            (Classical.propDecidable (i ∈ B)) V (fun hi => f ⟨i, hi⟩) fun hi => f r)))
+                      (hW (fw ⟨i, hi⟩)))
+                  (fun i hi j hj e =>
+                    Eq.mpr
+                      (id
+                        (congr
+                          (congrArg D.Adj
+                            ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hi) x_0 x_1 x_2 x_3)
+                              (Classical.propDecidable (i ∈ B)) V (fun hi => f ⟨i, hi⟩) fun hi => f r))
+                          ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hj) x_0 x_1 x_2 x_3)
+                            (Classical.propDecidable (j ∈ B)) V (fun hi => f ⟨j, hi⟩) fun hi => f r)))
+                      (fe ⟨i, hi⟩ ⟨j, hj⟩ e))
+                  fun i hi =>
+                  Eq.mpr
+                    (id
+                      (congrArg (LT.lt m)
+                        (congrArg Set.ncard
+                          (congrArg Set.ofPred
+                            (funext fun y =>
+                              congrArg (And (y ∈ A))
+                                (congrFun'
+                                  (congrArg (arc D b)
+                                    ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hi) x_0 x_1 x_2 x_3)
+                                      (Classical.propDecidable (i ∈ B)) V (fun hi => f ⟨i, hi⟩) fun hi => f r))
+                                  y))))))
+                    (ready (f ⟨i, hi⟩) (fw ⟨i, hi⟩))
+theorem BurrP1.Batch.attach : ∀ {V : Type} {k : ℕ} (D : Digraph V) (T : Digraph (Fin k)) {B U : Set (Fin k)} [Fintype V]
+  {b : Bool} {m c : ℕ},
+  IsOrientedTree T →
+    (∀ (x y : V), D.Adj x y → ¬D.Adj y x) →
+      (∀ (W : Set V), W.ncard < k → (SimpleGraph.induce W (SimpleGraph.fromRel D.Adj)).IsAcyclic) →
+        (SimpleGraph.induce B (SimpleGraph.fromRel T.Adj)).Connected →
+          B ⊆ U → BurrP1.Batch.Group T b B U m → 0 < c → Supply D T B c → Supply D T U (c + (2 * m + 1)) :=
+fun {V} {k} D T {B U} [Fintype V] {b} {m c} ht ori ac conn sub grp hc base A chi =>
+  Exists.casesOn (reserve D b hc A chi) fun W h =>
+    And.casesOn h fun hW right =>
+      And.casesOn right fun cW ready =>
+        Exists.casesOn (base W cW) fun f h =>
+          And.casesOn h fun fi right =>
+            And.casesOn right fun fw fe =>
+              Nonempty.casesOn conn.nonempty fun r =>
+                let h := fun i => if hi : i ∈ B then f ⟨i, hi⟩ else f r;
+                BurrP1.Batch.grow D T ht ori ac conn grp (Set.Subset.refl B) sub h
+                  (fun ⦃i⦄ hi ⦃j⦄ hj eq =>
+                    congrArg Subtype.val
+                      (fi
+                        (Eq.mp
+                          (congr
+                            (congrArg Eq
+                              ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hi) x_0 x_1 x_2 x_3)
+                                (Classical.propDecidable (i ∈ B)) V (fun hi => f ⟨i, hi⟩) fun hi => f r))
+                            ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hj) x_0 x_1 x_2 x_3)
+                              (Classical.propDecidable (j ∈ B)) V (fun hi => f ⟨j, hi⟩) fun hi => f r))
+                          eq)))
+                  (fun ⦃i⦄ hi =>
+                    Eq.mpr
+                      (id
+                        (congrArg (Membership.mem A)
+                          ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hi) x_0 x_1 x_2 x_3)
+                            (Classical.propDecidable (i ∈ B)) V (fun hi => f ⟨i, hi⟩) fun hi => f r)))
+                      (hW (fw ⟨i, hi⟩)))
+                  (fun i hi j hj e =>
+                    Eq.mpr
+                      (id
+                        (congr
+                          (congrArg D.Adj
+                            ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hi) x_0 x_1 x_2 x_3)
+                              (Classical.propDecidable (i ∈ B)) V (fun hi => f ⟨i, hi⟩) fun hi => f r))
+                          ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hj) x_0 x_1 x_2 x_3)
+                            (Classical.propDecidable (j ∈ B)) V (fun hi => f ⟨j, hi⟩) fun hi => f r)))
+                      (fe ⟨i, hi⟩ ⟨j, hj⟩ e))
+                  fun i hi =>
+                  Eq.mpr
+                    (id
+                      (congrArg (LT.lt m)
+                        (congrArg Set.ncard
+                          (congrArg Set.ofPred
+                            (funext fun y =>
+                              congrArg (And (y ∈ A))
+                                (congrFun'
+                                  (congrArg (arc D b)
+                                    ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => dif_pos hi) x_0 x_1 x_2 x_3)
+                                      (Classical.propDecidable (i ∈ B)) V (fun hi => f ⟨i, hi⟩) fun hi => f r))
+                                  y))))))
+                    (ready (f ⟨i, hi⟩) (fw ⟨i, hi⟩))
+def BurrP1.Batch.LocalMove.Distance.full : {n : ℕ} → {V : Type} → Digraph V → (Idx n → V) → Prop :=
+fun {n} {V} D g => Function.Injective g ∧ ∀ (i j : Fin (n + 4)), (line (n + 4)).Adj i j → D.Adj (g i) (g j)
+def BurrP1.Batch.LocalMove.Distance.Seq : {V : Type} → Digraph V → ℕ → (ℕ → V) → Prop :=
+fun {V} D r f => (∀ i < r, ∀ j < r, f i = f j → i = j) ∧ ∀ (i : ℕ), i + 1 < r → D.Adj (f i) (f (i + 1))
+class _root_.Seq.{u, v} (f : Type u → Type v) : Type (max (u + 1) v)
+number of parameters: 1
+fields:
+  Seq.seq : {α β : Type u} → f (α → β) → (Unit → f α) → f β
+constructor:
+  Seq.mk.{u, v} {f : Type u → Type v} (seq : {α β : Type u} → f (α → β) → (Unit → f α) → f β) : _root_.Seq f
+def BurrP1.Batch.LocalMove.Distance.Tour : {V : Type} → Digraph V → Prop :=
+fun {V} D => (∀ (x y : V), D.Adj x y → ¬D.Adj y x) ∧ ∀ (x y : V), x ≠ y → D.Adj x y ∨ D.Adj y x
+def BurrP1.Batch.LocalMove.Distance.core : (n : ℕ) → Set (Fin (n + 4)) :=
+fun n => seg (n + 4) (n + 3)
+def OMA.S_opg_oriented_trees_in_n_chromatic_digraphs.IsOrientedTree : {W : Type} → Digraph W → Prop :=
+fun {W} T => (∀ (a b : W), T.Adj a b → ¬T.Adj b a) ∧ (SimpleGraph.fromRel T.Adj).IsTree
+def OMA.S_opg_oriented_trees_in_n_chromatic_digraphs.ContainsSubdigraph : {V W : Type} → Digraph V → Digraph W → Prop :=
+fun {V W} D T => ∃ f, Function.Injective f ∧ ∀ (a b : W), T.Adj a b → D.Adj (f a) (f b)
+@connected : ∀ {k r : ℕ}, 0 < r → 0 < k → (SimpleGraph.induce (seg k r) (SimpleGraph.fromRel (line k).Adj)).Connected
+'BurrP1.Batch.LocalMove.Distance.connected' depends on axioms: [propext, Quot.sound]
+@tree : ∀ {k : ℕ}, 0 < k → IsOrientedTree (line k)
+'BurrP1.Batch.LocalMove.Distance.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@stepGroup : ∀ {k r : ℕ}, 0 < r → r < k → BurrP1.Batch.Group (line k) true (seg k r) (seg k (r + 1)) 0
+'BurrP1.Batch.LocalMove.Distance.stepGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@plan : ∀ {k r : ℕ}, 0 < r → r ≤ k → Plan (line k) (seg k r) r
+'BurrP1.Batch.LocalMove.Distance.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tailInside : ∀ {k : ℕ} {V : Type} (D : Digraph V) (S : Set V),
+  (∀ x ∈ S, ∀ (y : V), D.Adj x y → y ∈ S) →
+    ∀ (g : Fin k → V),
+      (∀ (i j : Fin k), (line k).Adj i j → D.Adj (g i) (g j)) →
+        ∀ (i : Fin k), g i ∈ S → ∀ (j : Fin k), ↑i ≤ ↑j → g j ∈ S
+'BurrP1.Batch.LocalMove.Distance.tailInside' depends on axioms: [propext, Quot.sound]
+@tooShort : ∀ {k N : ℕ} (D : Digraph (Fin N)) (g : Fin k → Fin N),
+  Function.Injective g →
+    (∀ (i j : Fin k), (line k).Adj i j → D.Adj (g i) (g j)) →
+      ∀ (i : Fin k), (∀ (x : Fin k), ↑i ≤ ↑x → ↑i ≤ ↑(g x) ∧ ↑(g x) < k - 1) → False
+'BurrP1.Batch.LocalMove.Distance.tooShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+tourn : ∀ (n : ℕ),
+  (∀ (x y : Room n), (arena n).Adj x y → ¬(arena n).Adj y x) ∧
+    ∀ (x y : Room n), x ≠ y → (arena n).Adj x y ∨ (arena n).Adj y x
+'BurrP1.Batch.LocalMove.Distance.tourn' depends on axioms: [propext, Classical.choice, Quot.sound]
+sharpChi : ∀ (n : ℕ), (SimpleGraph.fromRel (arena n).Adj).chromaticNumber = ↑(2 * (n + 4) - 2)
+'BurrP1.Batch.LocalMove.Distance.sharpChi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mustMove : ∀ {n : ℕ} (g : Idx n → Room n),
+  Function.Injective g →
+    (∀ (i j : Fin (n + 4)), (line (n + 4)).Adj i j → (arena n).Adj (g i) (g j)) → ∀ (i : Idx n), ↑i ≤ n → g i ≠ old i
+'BurrP1.Batch.LocalMove.Distance.mustMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+@occupied : ∀ {n : ℕ} (x : Room n), x ∈ old '' core n ↔ ↑x < n + 3
+'BurrP1.Batch.LocalMove.Distance.occupied' depends on axioms: [propext, Quot.sound]
+@oldClosed : ∀ {n : ℕ} (x y : Room n), x ∈ old '' core n → (arena n).Adj x y → y ∈ old '' core n
+'BurrP1.Batch.LocalMove.Distance.oldClosed' depends on axioms: [propext, Quot.sound]
+stock : ∀ (n : ℕ), State (arena n) (line (n + 4)) Set.univ true 0 (core n) (core n) old
+'BurrP1.Batch.LocalMove.Distance.stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+blocked : ∀ (n : ℕ), {y | y ∈ Set.univ ∧ arc (arena n) true (old (parent n)) y} ⊆ old '' core n
+'BurrP1.Batch.LocalMove.Distance.blocked' depends on axioms: [propext, Quot.sound]
+@frozen : ∀ {n : ℕ}, 0 < n → ¬Flexible.Repair (arena n) (line (n + 4))
+'BurrP1.Batch.LocalMove.Distance.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+inBudget : ∀ (n : ℕ),
+  Plan (line (n + 4)) (core n) (n + 3) ∧
+    BurrP1.Batch.Group (line (n + 4)) true (core n) Set.univ 0 ∧
+      Plan (line (n + 4)) Set.univ (n + 4) ∧ n + 4 ≤ 2 * (n + 4) - 2
+'BurrP1.Batch.LocalMove.Distance.inBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rotate : ∀ {V : Type} (D : Digraph V) {r : ℕ},
+  Tour D →
+    ∀ (g : ℕ → V),
+      Distance.Seq D r g →
+        (∃ a b, a + 1 < b ∧ b < r ∧ D.Adj (g b) (g a)) →
+          ∃ a b, a + 1 < b ∧ b < r ∧ D.Adj (g b) (g a) ∧ Distance.Seq D r (move g a b)
+'BurrP1.Batch.LocalMove.Distance.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@enter : ∀ {V : Type} (D : Digraph V) {r : ℕ},
+  Tour D →
+    ∀ (f : ℕ → V), Distance.Seq D r f → ∀ (y : V), (∀ i < r, f i ≠ y) → ∃ s ≤ r, Distance.Seq D (r + 1) (slot f y s)
+'BurrP1.Batch.LocalMove.Distance.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@twoFixed : ∀ {V : Type} (D : Digraph V) {r : ℕ},
+  Tour D →
+    3 ≤ r →
+      ∀ (f : ℕ → V),
+        Distance.Seq D r f →
+          ∀ (y : V),
+            (∀ i < r, f i ≠ y) →
+              (∃ j, j + 2 < r ∧ D.Adj (f (r - 1)) (f j)) →
+                ∃ g, Distance.Seq D (r + 1) g ∧ ∃ u, u + 1 < r ∧ g u = f u ∧ g (u + 1) = f (u + 1)
+'BurrP1.Batch.LocalMove.Distance.twoFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lowerCount : ∀ {n : ℕ} {V : Type} (f g : Idx n → V), (∀ (i : Idx n), ↑i ≤ n → g i ≠ f i) → n + 1 ≤ changes f g
+'BurrP1.Batch.LocalMove.Distance.lowerCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@upperCount : ∀ {n : ℕ} {V : Type} (f g : Idx n → V) (u : ℕ) (small : u + 1 < n + 3),
+  g ⟨u, ⋯⟩ = f ⟨u, ⋯⟩ → g ⟨u + 1, ⋯⟩ = f ⟨u + 1, ⋯⟩ → changes f g ≤ n + 1
+'BurrP1.Batch.LocalMove.Distance.upperCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@preserve : ∀ {n : ℕ} {V : Type} [Fintype V] (D : Digraph V) (g : Idx n → V),
+  full D g →
+    State D (line (n + 4)) Set.univ true 0 (core n) (core n) g ∧
+      ∃ y ∈ Set.univ, arc D true (g (parent n)) y ∧ y ∉ g '' core n
+'BurrP1.Batch.LocalMove.Distance.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@asSeq : ∀ {n : ℕ} {V : Type} (D : Digraph V) (f : Idx n → V),
+  State D (line (n + 4)) Set.univ true 0 (core n) (core n) f →
+    Distance.Seq D (n + 3) fun i => if h : i < n + 4 then f ⟨i, h⟩ else f (last n)
+'BurrP1.Batch.LocalMove.Distance.asSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sharpUpper : ∀ {n : ℕ} {V : Type} [Fintype V] (D : Digraph V),
+  Tour D →
+    ∀ (f : Idx n → V),
+      State D (line (n + 4)) Set.univ true 0 (core n) (core n) f →
+        {y | y ∈ Set.univ ∧ arc D true (f (parent n)) y} ⊆ f '' core n →
+          ∀ y ∉ f '' core n, ∃ g, full D g ∧ changes f g ≤ n + 1
+'BurrP1.Batch.LocalMove.Distance.sharpUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sharpLower : ∀ {n : ℕ} (g : Idx n → Room n), full (arena n) g → n + 1 ≤ changes old g
+'BurrP1.Batch.LocalMove.Distance.sharpLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exactTournament : ∀ (n : ℕ),
+  Tour (arena n) ∧
+    IsOrientedTree (line (n + 4)) ∧
+      (SimpleGraph.fromRel (arena n).Adj).chromaticNumber = ↑(2 * (n + 4) - 2) ∧
+        State (arena n) (line (n + 4)) Set.univ true 0 (core n) (core n) old ∧
+          (∀ (g : Idx n → Room n), full (arena n) g → n + 1 ≤ changes old g) ∧
+            ∃ g, full (arena n) g ∧ changes old g = n + 1
+'BurrP1.Batch.LocalMove.Distance.exactTournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+@failedRoute : ∀ {n : ℕ},
+  0 < n → ¬Flexible.Repair (arena n) (line (n + 4)) ∧ ContainsSubdigraph (arena n) (line (n + 4))
+'BurrP1.Batch.LocalMove.Distance.failedRoute' depends on axioms: [propext, Classical.choice, Quot.sound]
+oriented : ∀ (n : ℕ) (x y : Island n), (Distance.attach n).Adj x y → ¬(Distance.attach n).Adj y x
+'BurrP1.Batch.LocalMove.Distance.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+linked : ∀ (n : ℕ), (SimpleGraph.fromRel (Distance.attach n).Adj).Connected
+'BurrP1.Batch.LocalMove.Distance.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+attachedChi : ∀ (n : ℕ), (SimpleGraph.fromRel (Distance.attach n).Adj).chromaticNumber = ↑(2 * (n + 4) - 2)
+'BurrP1.Batch.LocalMove.Distance.attachedChi' depends on axioms: [propext, Classical.choice, Quot.sound]
+priorState : ∀ (n : ℕ), State (Distance.attach n) (line (n + 4)) Set.univ true 0 (core n) (core n) prior
+'BurrP1.Batch.LocalMove.Distance.priorState' depends on axioms: [propext, Classical.choice, Quot.sound]
+@shut : ∀ {n : ℕ}, ∀ i ≤ n, ∀ x ∈ zone n i, ∀ (y : Island n), (Distance.attach n).Adj x y → y ∈ zone n i
+'BurrP1.Batch.LocalMove.Distance.shut' depends on axioms: [propext, Quot.sound]
+@notStart : ∀ {n : ℕ} (g : Idx n → Island n), full (Distance.attach n) g → ∀ (i : Idx n), ↑i ≤ n → g i ∉ zone n ↑i
+'BurrP1.Batch.LocalMove.Distance.notStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@avoid : ∀ {n : ℕ}, 0 < n → ∀ (g : Idx n → Island n), full (Distance.attach n) g → ∀ (i : Idx n), ∃ v, g i = Sum.inr v
+'BurrP1.Batch.LocalMove.Distance.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@countAll : ∀ {n : ℕ} {V : Type} (f g : Idx n → V), (∀ i ∈ core n, g i ≠ f i) → changes f g = n + 3
+'BurrP1.Batch.LocalMove.Distance.countAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+@allChanged : ∀ {n : ℕ}, 0 < n → ∀ (g : Idx n → Island n), full (Distance.attach n) g → changes prior g = n + 3
+'BurrP1.Batch.LocalMove.Distance.allChanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+outside : ∀ (n : ℕ), ∃ g, full (Distance.attach n) g
+'BurrP1.Batch.LocalMove.Distance.outside' depends on axioms: [propext, Quot.sound]
+@finishPath : ∀ {n : ℕ} {V : Type} (D : Digraph V) (f : Idx n → V),
+  State D (line (n + 4)) Set.univ true 0 (core n) (core n) f →
+    ∀ y ∉ f '' core n, D.Adj (f (parent n)) y → ∃ g, full D g ∧ ∀ i ∈ core n, g i = f i
+'BurrP1.Batch.LocalMove.Distance.finishPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+@trapped : ∀ {n : ℕ}, ∀ i ∈ core n, ∀ (x : Island n), (Distance.attach n).Adj (prior i) x → x ∈ prior '' core n
+'BurrP1.Batch.LocalMove.Distance.trapped' depends on axioms: [propext, Quot.sound]
+@noEscape : ∀ {n : ℕ}, 0 < n → ¬Escape (Distance.attach n) (line (n + 4))
+'BurrP1.Batch.LocalMove.Distance.noEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@noMove : ∀ {n : ℕ}, 0 < n → ¬CanMove (arena n) (line (n + 4))
+'BurrP1.Batch.LocalMove.Distance.noMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exactConnected : ∀ {n : ℕ},
+  0 < n →
+    (∀ (x y : Island n), (Distance.attach n).Adj x y → ¬(Distance.attach n).Adj y x) ∧
+      (SimpleGraph.fromRel (Distance.attach n).Adj).Connected ∧
+        (SimpleGraph.fromRel (Distance.attach n).Adj).chromaticNumber = ↑(2 * (n + 4) - 2) ∧
+          State (Distance.attach n) (line (n + 4)) Set.univ true 0 (core n) (core n) prior ∧
+            (∃ g, full (Distance.attach n) g) ∧
+              (∀ (g : Idx n → Island n), full (Distance.attach n) g → changes prior g = n + 3) ∧
+                ¬Escape (Distance.attach n) (line (n + 4))
+'BurrP1.Batch.LocalMove.Distance.exactConnected' depends on axioms: [propext, Classical.choice, Quot.sound]

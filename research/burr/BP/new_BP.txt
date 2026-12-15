@@ -1,0 +1,10 @@
+BPLine
+BPLower
+BPFrozen
+BPRotate
+BPShift
+BPSharp
+BPExact
+BPIsland
+BPAvoid
+BPFinish
