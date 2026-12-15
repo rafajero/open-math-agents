@@ -1,0 +1,18 @@
+BM
+replaying BMLocate
+replaying BMPath
+replaying BMHeight
+replaying BMExit
+replaying BMList
+replaying BMArm
+replaying BMCut
+replaying BMDegree
+replaying BMHoles
+replaying BMPack
+replaying BMRestore
+replaying BMFan4
+replaying BMFan3
+replaying BMFit
+replaying BMFree
+replaying BMGroup
+exit 0
