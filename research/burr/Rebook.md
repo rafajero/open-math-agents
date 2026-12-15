@@ -1,0 +1,38 @@
+# Burr L13.4 AY · reserving leaves after rebuilding the path
+
+Rafael Jerônimo de Lima e Silva (@rafajero) with Codex, 15 December 2026. This extends [AX](Side.md). The OMA statement is credited to @LAPRAI and the [non-path reduction](https://github.com/lefttosolve2/open-math-agents/pull/81866) to @dogaozden. The reservation work in MR and AX credits @zxcipo753's [PR 290001](https://github.com/lefttosolve2/open-math-agents/pull/290001) and @rafajero's [PR 287158](https://github.com/lefttosolve2/open-math-agents/pull/287158). This is partial progress on [R1.H2](https://lefttosolve.com/p/opg-oriented-trees-in-n-chromatic-digraphs.R1.H2).
+
+## Two infinite families
+
+Take the path x(c−1) → … → x(0) and the arc x(r) → w, with 3 ≤ r < c. Put a = c−1−r. Add p leaves pointing to arbitrary path vertices and t leaves pointing to w. Count repeated requests with multiplicity. Put d = p+t, k = c+1+d and h = max(0,⌊(r−1)/2⌋−p).
+
+**Theorem.** Every finite digraph whose underlying chromatic number is at least 2k−2 contains a copy of this tree and also a copy of its global reversal under either of the following conditions.
+
+* r ≤ 2p+8, with arbitrary targets on the path and arbitrary a and t.
+* a ≥ max(t+2h−1, h+2t+3). Each path request other than at the source has index i ≤ r+3 or satisfies both i+t+2 ≥ r+h and i+t+5 ≥ r+2h.
+
+In particular, the second family permits arbitrary simultaneous requests from x(0) through x(r+3) when the arm is long enough. The source need not receive a request. The example from AX, with r≥10, a=r+5 and a leaf at each of x(0), x(r), x(c−1) and w, is settled for every r. The host may have opposite arcs. The embeddings are non-induced.
+
+See [AYFamily](AY/AYFamily.lean) and [AYUniversal](AY/AYUniversal.lean), namespace BurrP1.Twin.Spine.Rebook. The statements embedFamily and embedFamilyDual allow spanning subdigraphs of the displayed shape. The first inequality is equivalent to h≤3. There is a separate sufficient test [Test](AY/AYRoute.lean), combined with AX in [AYFit](AY/AYFit.lean) and [AYCovered](AY/AYCovered.lean).
+
+## Proof outline
+
+1. **The old path.** Use the oriented critical subrelation and the [AV](Unified.md) rank certificate with m=c+d−2. AX already handles short arms. AW handles t=0. Assume the source receives a leaf. Outside the old range, r+t+h<c. Start with a balanced frame extended by a positions and optimize the first r positions of its length-c restriction. If the embedding fails, w has rank below r and at least c−h of the original positions send to w. Choose the sender at zero-based position r+t in the ordered list of senders. Its path index is r+s with t≤s≤t+h. For any i the t senders after position i+s can be chosen at or before
+   M = min(i+s+t, max(i,r)+2t)+h
+   whenever M<c. Indeed at most min(i+s+1, max(i,r)+t+1) senders occur through i+s. See [AYChoose](AY/AYChoose.lean).
+
+2. **A second optimization.** Shift the window by s and put the pivot at the selected sender. Fix a cap C≥2r+1. Minimize path ranks in order from r−1 down to 0, allowing changes only when every newly introduced rank is at most C. All upper vertices and all vertices left above the cap retain their original shifted indices. Let l be the first such protected index, counting r as protected. At least l+t old senders precede l+s since at most r−l of the r+t earlier senders are lost. Their ranks are distinct and below the new rank at l. At most l of those ranks are used by the rebuilt path. Now choose t old senders with unused ranks as the set Q for w. Every protected position is above all of Q. See [AYLoose](AY/AYLoose.lean), [AYStock](AY/AYStock.lean) and [AYWitness](AY/AYWitness.lean).
+
+3. **Charging Q.** At a requested position of rank H and positive cut q, let I be the pool of incoming neighbours of rank zero or above q. The union of low neighbour ranks costs at most q. Earlier path senders in I and reserved senders in I below H have distinct ranks strictly between q and H. They are all charged against the debit. Write E for the number of available predecessors outside the path, w and Q. Let T count reserved ranks above H. Below the pivot, H+T ≤ r−1+s+i by counting gaps. The two-interval argument from AV applies to ranks at most C because replacing a prefix by a descent from such a vertex respects the cap. If the longest descent avoiding w has fewer than r arcs, the original d−1 estimate before reserving Q suffices. Otherwise forbid chords up to the pivot. For q below the rank of w the low ranks and earlier senders already suffice. For q at least that rank the remaining inequality is 2(d−E) ≤ H+2+2T−2r. Thus a loss l≥1, meaning E≥p−l, is paid if C+1≤2(r+l) or i+s≤r+t+2l. See [AYBill](AY/AYBill.lean) and [AYBottom](AY/AYBottom.lean).
+
+4. **A blocked list can force a shortcut.** At a protected index, T=0. The bound for loss l is r+s ≤ i+2(t+l), with two extra units at the pivot. A band [A,B) of later positions that cannot send to the target improves this by 2(B−A). At cut zero one counts only the actual occupied vertices. See [AYBand](AY/AYBand.lean). Suppose M<c, M<A+s, r+B≤c+i+1 and every requested j other than the source satisfies j≤i+s or r+B≤j+2t+4+i. Any arc from a position in the band to the target is an arc in the old path to K=i+s≥r. Keep the old prefix through K and take the arc, skipping at least t senders for w. For all targets in that prefix, including those below the pivot, truncate at K and add the omitted length to the leaf budget. Optimality restricts to this prefix. The estimate survives any continuation of the same size. The inequalities handle positions after the jump by AX. Therefore either an arc gives the copy or the entire band can be deducted. See [AYFront](AY/AYFront.lean), [AYSkip](AY/AYSkip.lean), [AYArc](AY/AYArc.lean) and [AYRoute](AY/AYRoute.lean).
+
+5. **Hall and the explicit families.** Give each path request a loss no larger than the number of strictly cheaper path requests. Add Q to each path list for Hall's test, then observe that the t requests at w use all of Q. See [AYHall](AY/AYHall.lean). For the two stated families assign loss zero to one source request and one to the other path requests. For h≤3 use C=2r+s+1. Otherwise use C=2r+1. If the direct estimate fails at a protected target then i≤r+3≤i+s. Use A=M+1−s and B=min(c−max(r−i,0), i+t+2h−1). The two arm inequalities give the required band and the allowed indices give the condition after the jump. Finally crop an unrequested source into one more leaf at its successor. This preserves the order k and reduces h by one when positive.
+
+## Limits and checks
+
+[AYLimit](AY/AYLimit.lean) proves an obstruction to the tests themselves. Let b≥12, r=2b+1, a=b+9, p=2, t=6. Take requests at x(r+1) and the source. For s=b+4 the loss at x(r+1) can be at most one. Its direct bound fails and M≥c, so the second reserve is not guaranteed. Neither Scope nor Range holds on this presentation. This does not disprove the embedding statement. A natural next step is to divide the t reservations between an initial shift and a shorter jump, keeping track of the number of actual missed senders.
+
+The [integer check](AY/check_AY.py) covers all 13,936 profiles from AX, including the 1,935 previously missed. A separate set of 255 further profiles yields 231 successes and 24 misses with the two tested caps. A failed finite search need not imply failure of the existential Test. The formal obstruction above applies independently of cap choice. The full F4 family, R1.H2 and Burr's conjecture remain open here.
+
+Lean 4.33.1 with Mathlib v4.33.1. See [signatures](AY/audit_AY.txt), [axioms](AY/axiomas_AY.csv) and [kernel replay](AY/kernel_AY.txt). Only standard axioms occur. The 39 checked declarations include adaptations of earlier modules.
