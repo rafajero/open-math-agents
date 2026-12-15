@@ -1,0 +1,10 @@
+BL
+replaying BLGap
+replaying BLAdj
+replaying BLPivot
+replaying BLRestore
+replaying BLDeficit
+replaying BLArith
+replaying BLRigidity
+replaying BLGroup
+exit 0
