@@ -1,0 +1,82 @@
+def BurrP1.Twin.Spine.Wide.Edge : {c d : ℕ} →
+  Fin c → (Fin d → Wide.Base c) → Wide.Base c ⊕ Fin d → Wide.Base c ⊕ Fin d → Prop :=
+fun {c d} r u x x_1 =>
+  match x, x_1 with
+  | Sum.inl x, Sum.inl y => Wide.Link r x y
+  | Sum.inr z, Sum.inl i => u z = i
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Wide.Link : {c : ℕ} → Fin c → Wide.Base c → Wide.Base c → Prop :=
+fun {c} r x x_1 =>
+  match x, x_1 with
+  | Sum.inl j, Sum.inl i => ↑i + 1 = ↑j
+  | Sum.inl j, Sum.inr val => j = r
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Tier.tips : {c d : ℕ} → (Fin d → Wide.Base c) → Finset (Fin d) :=
+fun {c d} u => {z | u z = Sum.inr ()}
+def BurrP1.Twin.Spine.Rebate.loss : {c : ℕ} → Fin c → ℕ → Wide.Base c → ℕ :=
+fun {c} r a => Sum.elim (fun i => if ↑i < ↑r then (↑i - 1 + 4 - ↑r) / 2 else (↑r + 2 * a - (2 * ↑i + 1)) / 2) fun x => 1
+def BurrP1.Twin.Spine.Rebate.Near : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  ∀ (z : Fin d) (i : Fin c), u z = Sum.inl i → ↑r ≤ ↑i → 2 * (c - 1 - ↑i) ≤ ↑r + 2 * (Tier.tips u).card + 4
+def BurrP1.Twin.Spine.Retry.Restart : {V : Type} →
+  {c n : ℕ} → (V → V → Prop) → (Fin n → V) → Finset (Fin c) → Fin c → ℕ → ℕ → ℕ → Fin n → Prop :=
+fun {V} {c n} A P S r t h L x =>
+  ↑r ≤ ↑x ∧
+    ↑x + 1 < c ∧
+      ∃ y,
+        ↑x < ↑y ∧
+          ↑y ≤ ↑x + 1 + t + h + L ∧
+            A (P y) (P x) ∧
+              (∃ T, T.card = t ∧ ∀ j ∈ T, j ∈ S ∧ ↑x < ↑j ∧ ↑j < ↑y) ∧
+                ∀ (i : Fin c), ↑x < ↑i → Retry.upto S (↑i + (↑y - ↑x - 1)) ≤ ↑i + 1 + t + L
+def BurrP1.Twin.Spine.Retry.Window : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → ℕ → ℕ → ℕ → Prop :=
+fun {c d} r u t h L =>
+  ↑r + 2 * t + h + L < c ∧ ∀ (z : Fin d) (i : Fin c), u z = Sum.inl i → ↑r + h + L ≤ ↑i + t + 2 ∨ ↑i + 2 * t + h + L < c
+def BurrP1.Twin.Spine.Retry.Lane : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have h := (↑r - 1) / 2 - (d - t);
+  h ≤ 3 ∨ Retry.Window r u t h (h - 3)
+def BurrP1.Twin.Spine.Retry.Long : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have h := (↑r - 1) / 2 - (d - t);
+  have a := c - 1 - ↑r;
+  h ≤ 3 ∨ 2 * t + 2 * h ≤ a + 3 ∧ t + 4 * h ≤ a + 9
+def BurrP1.Twin.Spine.Retry.Covered : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Rebook.Scope r u ∨ Rebook.Range r u ∨ Rebate.Near r u ∨ Rebate.Sorted r (c - ↑r - 1) u ∨ Retry.Lane r u
+def BurrP1.Twin.Spine.Retry.Family : {k : ℕ} → Digraph (Fin k) → Prop :=
+fun {k} T => ∃ c d e u r, (3 ≤ ↑r ∧ Retry.Covered r u) ∧ ∀ (x y : Fin k), T.Adj x y → Wide.Edge r u (e x) (e y)
+def OMA.S_opg_oriented_trees_in_n_chromatic_digraphs.ContainsSubdigraph : {V W : Type} → Digraph V → Digraph W → Prop :=
+fun {V W} D T => ∃ f, Function.Injective f ∧ ∀ (a b : W), T.Adj a b → D.Adj (f a) (f b)
+@Rebate.border : ∀ {c d : ℕ} {r : Fin c} {u : Fin d → Wide.Base c} {b : ℕ},
+  ↑r = 2 * b + 1 → c = ↑r + b + 4 + (Tier.tips u).card → (∀ (z : Fin d), u z ≠ Sum.inl r) → Rebate.Near r u
+@Retry.second : ∀ {c : ℕ} {r : Fin c} {b : ℕ},
+  ↑r = 2 * b + 1 →
+    c = ↑r + ↑r + 6 →
+      ∀ (u : Fin 4 → Wide.Base c),
+        (Tier.tips u).card = 1 →
+          (∀ (z : Fin 4) (i : Fin c), u z = Sum.inl i → ↑i + 1 < c → ↑i ≤ ↑r + 7) → Retry.Lane r u
+@Retry.longFit : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber → 3 ≤ ↑r → Retry.Long r u → Trio.FitsHere A r u
+@Retry.embed : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Retry.Family T → ContainsSubdigraph D T
+@Retry.embedDual : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Retry.Family (rev T) → ContainsSubdigraph D T
+@Retry.outside : ∀ {b c : ℕ},
+  13 ≤ b →
+    ∀ (r i : Fin c),
+      ↑r = 2 * b + 1 →
+        c = ↑r + b + 10 →
+          ↑i = ↑r →
+            ∀ (u : Fin 8 → Wide.Base c), (Tier.tips u).card = 6 → ∀ (z : Fin 8), u z = Sum.inl i → ¬Retry.Covered r u
+'BurrP1.Twin.Spine.Retry.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Retry.embedDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Retry.longFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Retry.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
