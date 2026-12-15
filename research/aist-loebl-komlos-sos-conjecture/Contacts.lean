@@ -287,6 +287,35 @@ theorem find_part_matching {ι : Type*} (I : Finset ι) (nonempty : I.Nonempty)
     (neighbors x xh) (real x xh) (unique i hi x xu) (covered i hi x hx)
     (j i) k (t i) (bSmall i hi) (high x xh) (inactive i hi x xu) (threshold i hi)⟩
 
+omit [DecidableRel inc] in
+/-- Use a direct edge whenever one exists. The shared low vertices
+needed for the other matched pairs can be chosen without repetition. -/
+theorem matching_witnesses (U V L : Finset (Fin n)) (M : Finset (Fin n × Fin n))
+    (matching : IsMatching (contact G inc L) U V M)
+    (unique : ∀ x ∈ U, ∀ y ∈ L, inc x y → ∀ z ∈ U, inc z y → z = x) :
+    ∃ witness : M → Option (Fin n),
+      (∀ e : M, match witness e with
+        | none => G.Adj e.val.1 e.val.2
+        | some y => ¬ G.Adj e.val.1 e.val.2 ∧ y ∈ L ∧ inc e.val.1 y ∧ inc e.val.2 y) ∧
+      ∀ (e f : M) (y : Fin n), witness e = some y → witness f = some y → e = f := by
+  have possible (e : M) : ∃ c : Option (Fin n), match c with
+      | none => G.Adj e.val.1 e.val.2
+      | some y => ¬ G.Adj e.val.1 e.val.2 ∧ y ∈ L ∧ inc e.val.1 y ∧ inc e.val.2 y := by
+    by_cases direct : G.Adj e.val.1 e.val.2
+    · exact ⟨none,direct⟩
+    obtain ⟨y,yl,ey,fy⟩ := (matching.1 e e.property).2.2.resolve_left direct
+    exact ⟨some y,direct,yl,ey,fy⟩
+  choose witness valid using possible
+  refine ⟨witness,valid,?_⟩
+  intro e f y he hf
+  have ep := valid e
+  have fp := valid f
+  rw [he] at ep
+  rw [hf] at fp
+  have roots := unique e.val.1 (matching.1 e e.property).1 y ep.2.1 ep.2.2.1
+    f.val.1 (matching.1 f f.property).1 fp.2.2.1
+  exact Subtype.ext (matching.2.1 f.property e.property roots).symm
+
 end Graph
 
 end LKS.Contacts
