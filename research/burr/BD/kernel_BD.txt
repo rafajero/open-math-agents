@@ -1,0 +1,14 @@
+BD
+replaying BDEnroll
+replaying BDRank
+replaying BDPaint
+replaying BDPair
+replaying BDBalance
+replaying BDStock
+replaying BDTail
+replaying BDLocate
+replaying BDCross
+replaying BDFocus
+replaying BDFull
+replaying BDPivot
+exit 0
