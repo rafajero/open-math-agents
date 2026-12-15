@@ -1,0 +1,143 @@
+def BurrP1.Twin.Spine.Wide.Edge : {c d : ℕ} →
+  Fin c → (Fin d → Wide.Base c) → Wide.Base c ⊕ Fin d → Wide.Base c ⊕ Fin d → Prop :=
+fun {c d} r u x x_1 =>
+  match x, x_1 with
+  | Sum.inl x, Sum.inl y => Wide.Link r x y
+  | Sum.inr z, Sum.inl i => u z = i
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Wide.Link : {c : ℕ} → Fin c → Wide.Base c → Wide.Base c → Prop :=
+fun {c} r x x_1 =>
+  match x, x_1 with
+  | Sum.inl j, Sum.inl i => ↑i + 1 = ↑j
+  | Sum.inl j, Sum.inr val => j = r
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Tier.tips : {c d : ℕ} → (Fin d → Wide.Base c) → Finset (Fin d) :=
+fun {c d} u => {z | u z = Sum.inr ()}
+def BurrP1.Twin.Spine.Cross.Single : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} i u => ∀ (z : Fin d) (j : Fin c), u z = Sum.inl j → ↑j + 1 < c → j = i
+def BurrP1.Twin.Spine.Cross.Focus : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have h := (↑r - 1) / 2 - (d - t);
+  ∃ i, Cross.Single i u ∧ (↑i < ↑r ∨ 2 * (c - 1 - ↑i) ≤ ↑r + 2 * t + 4 ∨ 3 * (↑i + h + 1) + 4 * t ≤ 3 * c)
+def BurrP1.Twin.Spine.Cross.Fans : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have h := (↑r - 1) / 2 - (d - t);
+  ∀ (s : ℕ),
+    t ≤ s →
+      s ≤ t + h →
+        ∀ (z : Fin d) (i : Fin c),
+          u z = Sum.inl i → ↑r ≤ ↑i ∨ ↑r + 3 ≤ ↑i + s → ↑r + s ≤ ↑i + 2 * (t + 1) ∨ Cross.Pair r i u s t h
+def BurrP1.Twin.Spine.Cross.Scope : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Cross.Covered r u ∨ (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) ∧ Cross.Fans r u
+def OMA.S_opg_oriented_trees_in_n_chromatic_digraphs.ContainsSubdigraph : {V W : Type} → Digraph V → Digraph W → Prop :=
+fun {V W} D T => ∃ f, Function.Injective f ∧ ∀ (a b : W), T.Adj a b → D.Adj (f a) (f b)
+def BurrP1.Twin.Spine.Detour.Within : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} i u =>
+  have t := (Tier.tips u).card;
+  c - 1 - ↑i + 8 * d ≤ 16 * t + 24 ∧ ((¬∃ z j, u z = Sum.inl j ∧ ↑j + 1 = c) → c - 1 - ↑i + 8 * d + 7 ≤ 16 * t + 24)
+def BurrP1.Twin.Spine.Detour.One : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have h := (↑r - 1) / 2 - (d - t);
+  ∃ i,
+    Cross.Single i u ∧
+      (↑i < ↑r ∨ 2 * (c - 1 - ↑i) ≤ ↑r + 2 * t + 4 ∨ 4 * (↑i + h + 1) + 5 * t ≤ 4 * c ∧ Detour.Within i u)
+def BurrP1.Twin.Spine.Detour.Scope : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Cross.Scope r u ∨ Detour.One r u
+def BurrP1.Twin.Spine.Detour.Group : {k : ℕ} → Digraph (Fin k) → Prop :=
+fun {k} T => ∃ c d e u r, (3 ≤ ↑r ∧ Detour.Scope r u) ∧ ∀ (x y : Fin k), T.Adj x y → Wide.Edge r u (e x) (e y)
+@Detour.openings : ∀ {V : Type} {c d t n : ℕ} {A : V → V → Prop} {i : Fin c} {s : ℕ} (P : Fin n → V),
+  Function.Injective P →
+    ∀ (x j : Fin n),
+      ↑x + 1 = ↑j →
+        ↑x + 1 < c →
+          ↑x = ↑i + s →
+            A (P j) (P x) →
+              ∀ (gain : ℕ),
+                (∃ U,
+                    (∀ a ∈ U, A a (P x)) ∧
+                      ∀ (y : Fin n),
+                        ↑x < ↑y →
+                          ↑y ≤ c →
+                            A (P y) (P x) →
+                              2 * (c - 1 - ↑x + d + gain) + s ≤ 2 * U.card + 1 ∧
+                                ∃ D,
+                                  D.card + t + 1 < d ∧
+                                    ∀ v ∈ U, v ∈ D ∨ ∃ l, ↑y ≤ ↑l ∧ ↑l < ↑y + (c - 1 - ↑i) ∧ P l = v) →
+                  ∃ Y,
+                    (∀ y ∈ Y, c < ↑y ∧ ↑y < c + s ∧ A (P y) (P x)) ∧ c - 1 - ↑x + 2 * t + 3 + s / 2 + gain ≤ Y.card + d
+@Detour.fourGaps : ∀ {n : ℕ} (Y : Finset (Fin n)) (N : ℕ),
+  3 * N < Y.card → ∃ a b e z, a ∈ Y ∧ b ∈ Y ∧ e ∈ Y ∧ z ∈ Y ∧ ↑a + N ≤ ↑b ∧ ↑b + N ≤ ↑e ∧ ↑e + N ≤ ↑z
+@Detour.four : ∀ {c n s : ℕ} (Y : Finset (Fin n)) (N R : ℕ),
+  (∀ y ∈ Y, c < ↑y ∧ ↑y < c + s) →
+    N + R + s / 2 ≤ Y.card →
+      2 * N < R + s / 2 ∨ N + s ≤ 8 * R →
+        0 < N → ∃ a b e z, a ∈ Y ∧ b ∈ Y ∧ e ∈ Y ∧ z ∈ Y ∧ ↑a + N ≤ ↑b ∧ ↑b + N ≤ ↑e ∧ ↑e + N ≤ ↑z
+@Detour.quadruple : ∀ {V : Type} [inst : Fintype V] {c d t : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A]
+  {r i : Fin c} {u : Fin d → Wide.Base c} {h : ℕ},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber →
+      4 ≤ ↑r →
+        (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) →
+          (Tier.tips u).card = t →
+            t < d →
+              h = (↑r - 1) / 2 - (d - t) →
+                1 ≤ h →
+                  Cross.Single i u →
+                    ↑r ≤ ↑i →
+                      d ≤ 2 * t + 2 →
+                        ↑i + t + h + 1 < c →
+                          4 * (↑i + h + 1) + 5 * t ≤ 4 * c → c - 1 - ↑i + 8 * d ≤ 16 * t + 24 → Trio.FitsHere A r u
+@Detour.occupied : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber →
+      3 ≤ ↑r → (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) → Detour.One r u → Trio.FitsHere A r u
+@Detour.single : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber → 3 ≤ ↑r → Detour.One r u → Trio.FitsHere A r u
+@Detour.bounded : ∀ {c d : ℕ} {r i : Fin c} {u : Fin d → Wide.Base c},
+  Cross.Single i u → (Tier.tips u).card ≤ 4 * (d - (Tier.tips u).card) + 12 → Detour.Within i u → Detour.Scope r u
+@Detour.combined : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber → 3 ≤ ↑r → Detour.Scope r u → Trio.FitsHere A r u
+@Detour.contain : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Detour.Group T → ContainsSubdigraph D T
+@Detour.containDual : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Detour.Group (rev T) → ContainsSubdigraph D T
+@Detour.through : ∀ {b c : ℕ},
+  b ≤ 117 →
+    ∀ (r i : Fin c),
+      ↑r = 2 * b + 1 →
+        c = ↑r + b + 20 →
+          ↑i = ↑r →
+            ∀ (u : Fin 18 → Wide.Base c),
+              (Tier.tips u).card = 16 →
+                ∀ (z : Fin 18), u z = Sum.inl i → (∃ y j, u y = Sum.inl j ∧ ↑j + 1 = c) → Detour.Scope r u
+@Detour.beyond : ∀ {b c : ℕ},
+  118 ≤ b →
+    ∀ (r i : Fin c),
+      ↑r = 2 * b + 1 →
+        c = ↑r + b + 20 →
+          ↑i = ↑r →
+            ∀ (u : Fin 18 → Wide.Base c), (Tier.tips u).card = 16 → ∀ (z : Fin 18), u z = Sum.inl i → ¬Detour.Scope r u
+'BurrP1.Twin.Spine.Detour.openings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.fourGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.quadruple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.contain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.containDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Detour.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]

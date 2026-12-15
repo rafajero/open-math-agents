@@ -1,0 +1,13 @@
+módulo,teorema,axiomas
+BBWidth.lean,BurrP1.Twin.Spine.Detour.openings,"[propext, Classical.choice, Quot.sound]"
+BBWidth.lean,BurrP1.Twin.Spine.Detour.fourGaps,"[propext, Classical.choice, Quot.sound]"
+BBWidth.lean,BurrP1.Twin.Spine.Detour.four,"[propext, Classical.choice, Quot.sound]"
+BBFour.lean,BurrP1.Twin.Spine.Detour.quadruple,"[propext, Classical.choice, Quot.sound]"
+BBSingle.lean,BurrP1.Twin.Spine.Detour.occupied,"[propext, Classical.choice, Quot.sound]"
+BBSingle.lean,BurrP1.Twin.Spine.Detour.single,"[propext, Classical.choice, Quot.sound]"
+BBSingle.lean,BurrP1.Twin.Spine.Detour.bounded,"[propext, Classical.choice, Quot.sound]"
+BBSingle.lean,BurrP1.Twin.Spine.Detour.combined,"[propext, Classical.choice, Quot.sound]"
+BBGroup.lean,BurrP1.Twin.Spine.Detour.contain,"[propext, Classical.choice, Quot.sound]"
+BBGroup.lean,BurrP1.Twin.Spine.Detour.containDual,"[propext, Classical.choice, Quot.sound]"
+BBLimit.lean,BurrP1.Twin.Spine.Detour.through,"[propext, Classical.choice, Quot.sound]"
+BBLimit.lean,BurrP1.Twin.Spine.Detour.beyond,"[propext, Classical.choice, Quot.sound]"
