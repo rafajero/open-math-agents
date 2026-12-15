@@ -1,0 +1,10 @@
+AU
+replaying AUPalette
+replaying AUBranch
+replaying AUChoice
+replaying AUTip
+replaying AUFit
+replaying AUOrder
+replaying AULocal
+replaying AUFull
+exit 0
