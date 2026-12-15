@@ -1,0 +1,11 @@
+# Burr L13.4 BG · Reserving two later predecessors
+
+Rafael Jerônimo de Lima e Silva (@rafajero) with Codex, 15 December 2026. Partial progress in [R1.H2](https://lefttosolve.com/p/opg-oriented-trees-in-n-chromatic-digraphs.R1.H2), continuing [BF](Source.md) with the same credits. OMA by @LAPRAI, [R1](https://github.com/lefttosolve2/open-math-agents/pull/81866) by @dogaozden.
+
+Take x(c−1) → … → x(0), x(r) → w, one leaf pointing to each of x(r) and x(c−1) and t to w. Let G≥6, 3G+1≤t≤3G+6, r=2b+1, b≥3 and c+2=r+b+t+G. Put B=14t+16G+25. For k=c+3+t and any finite digraph of underlying chromatic number at least 2k−2, the tree and its reversal embed if b<B or b=B+1 or b=B+2. The equivalence in [sixIff](BG/BGJoin.lean) concerns only Late.Range. [Embedding and reversal](BG/BGGroup.lean) are sufficient conclusions.
+
+Suppose embedding fails. The pivot at index j=r+s has r+t earlier emitters to w. Choose an [earlier pivot](BG/BGChoice.lean) with r+t−2 earlier emitters. Keep t−2 in the discarded prefix. For a jump starting after j, two more emitters have been skipped. For a jump starting at or before j, two emitters from j+c−1−r onwards would do. The latter possibility is excluded by [lateScarce](BG/BGReserve.lean) and [crowded](BG/BGEarly.lean). Three disjoint intervals would each consume at least G+2 external emitters, contradicting the strict bound below t. Thus a jump into j cannot start in the last G−1 positions before c+s. Such a jump would have to consume G external emitters, including at least two in that forbidden tail. See [avoid](BG/BGTail.lean).
+
+For N=b+t+G−3−s and W=t+3+⌊s/2⌋ this strengthens the jump inequality to s<N+W+2t+G+1. The complementary test uses four windows. See [positive range](BG/BGSix.lean) and [exclusion](BG/BGExclude.lean). In the excluded case s=⌊(2b+8t+4G+3)/3⌋ obstructs both tests. These are not counterexamples to embedding. Unrestricted F4 is open here.
+
+[14 declarations](BG/axiomas_BG.csv), [signatures](BG/audit_BG.txt), [kernel replay](BG/kernel_BG.txt). Lean and Mathlib 4.33.1, standard axioms only. [Arithmetic tests](BG/check_BG.py) recover 101 of the 170 outstanding BF pairs at G=6, preserving the previous positives. We checked 462 further boundary points with G=7 through 17.
