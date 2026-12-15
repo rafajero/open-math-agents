@@ -1,0 +1,58 @@
+import AXFull
+namespace BurrP1.Twin.Spine.Side
+open Finset SimpleGraph Wide Notch Tier Unified
+open OMA.S_opg_oriented_trees_in_n_chromatic_digraphs
+open scoped Classical
+variable {V : Type} [Fintype V] {c d k m t n a L q : ℕ}
+variable {A : V → V → Prop} [DecidableRel A] {f : V → ℕ} {w : V}
+variable {r i : Fin c} {u : Fin d → Wide.Base c} {p : Fin c → V}
+set_option maxHeartbeats 3000000
+variable {s : ℕ} {R : Fin n} {P : Fin n → V} {g : Fin c → V}
+/-- Positive cuts charge the entire longer path. At cut zero only
+    the booked vertices and actual copy are unavailable. -/
+theorem bookedSlots (ori : ∀ x y,A x y → ¬ A y x) (full : Unified.Full A m f)
+    (bd : c+d=m+2) (b : Frame A f R P w) (len : n=c+s) (hr : 1≤R.val)
+    (j : Fin n) (idx : j.val=i.val+s) (gi : Function.Injective g)
+    (path : ∀ i j : Fin c, i.val+1=j.val → A (g j) (g i))
+    (eq : g i=P j) (B : Finset V) (sub : univ.image g ⊆ B)
+    (bound : B ⊆ insert w (univ.image P)) (size : B.card≤c+1+t)
+    (loss : ℕ) (nz : i.val=0 → 1≤loss)
+    (cost : R.val+s ≤ i.val+2*(t+loss)) :
+    d ≤ (inc A univ (g i) \ B).card + t + loss := by
+  obtain ⟨q,cut,cert⟩ := full _ (b.pos j)
+  by_cases pos : 0<q
+  · have ct := ArmFree.poolCount ori b j q
+    have := ArmFree.ranks b cut
+    have := discount b j q
+    have := b.cap j
+    have := cert.2 pos
+    rw [eq]
+    have le : (inc A univ (P j) \ insert w (univ.image P)).card ≤
+        (inc A univ (P j) \ B).card := card_le_card (sdiff_subset_sdiff Subset.rfl bound)
+    split at ct <;> omega
+  let I := inc A univ (g i)
+  have le : (inc A (pool f q) (P j)).card ≤ I.card := by
+    unfold I;rw [eq];exact card_le_card (filter_subset_filter _ (subset_univ _))
+  have := cert.1.1.1
+  have hit (v : Fin c) : g v∈B := sub (mem_image_of_mem _ (mem_univ _))
+  have er := card_erase_add_one (hit i)
+  have ct := card_sdiff_add_card_inter I B
+  have safe : I ∩ B ⊆ B.erase (g i) := by
+    intro x h
+    obtain ⟨a,z⟩ := mem_inter.mp h
+    exact mem_erase.mpr ⟨by rintro rfl;have e := (mem_filter.mp a).2;exact ori _ _ e e,z⟩
+  have := card_le_card safe
+  change d≤(I \ B).card+t+loss
+  by_cases z : i.val=0
+  · have := nz z;omega
+  let l : Fin c := ⟨i.val-1,by omega⟩
+  have lv : l.val+1=i.val := by dsimp [l];omega
+  have := card_erase_add_one (show g l∈B.erase (g i) from
+    mem_erase.mpr ⟨fun e => by have := gi e;omega,hit l⟩)
+  have h : I ∩ B ⊆ (B.erase (g i)).erase (g l) := by
+    intro x hx
+    exact mem_erase.mpr ⟨by rintro rfl;exact ori _ _ (mem_filter.mp (mem_inter.mp hx).1).2 (path l i lv),safe hx⟩
+  have := card_le_card h
+  omega
+#print axioms bookedSlots
+end BurrP1.Twin.Spine.Side

@@ -1,0 +1,60 @@
+def BurrP1.Twin.Spine.Wide.Edge : {c d : ℕ} →
+  Fin c → (Fin d → Wide.Base c) → Wide.Base c ⊕ Fin d → Wide.Base c ⊕ Fin d → Prop :=
+fun {c d} r u x x_1 =>
+  match x, x_1 with
+  | Sum.inl x, Sum.inl y => Wide.Link r x y
+  | Sum.inr z, Sum.inl i => u z = i
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Wide.Link : {c : ℕ} → Fin c → Wide.Base c → Wide.Base c → Prop :=
+fun {c} r x x_1 =>
+  match x, x_1 with
+  | Sum.inl j, Sum.inl i => ↑i + 1 = ↑j
+  | Sum.inl j, Sum.inr val => j = r
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Tier.tips : {c d : ℕ} → (Fin d → Wide.Base c) → Finset (Fin d) :=
+fun {c d} u => {z | u z = Sum.inr ()}
+def BurrP1.Twin.Spine.Side.Range : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => ↑r ≤ 2 * (d - (Tier.tips u).card) + 3 ∨ 2 * (c - ↑r - 1) ≤ ↑r + 2 * (Tier.tips u).card + 4
+def BurrP1.Twin.Spine.Side.Spread : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  ∀ (z : Fin d) (i : Fin c),
+    u z = Sum.inl i → ↑r + ((↑r - 1) / 2 - (d - (Tier.tips u).card)) ≤ ↑i + (Tier.tips u).card + 2
+def BurrP1.Twin.Spine.Side.Region : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Side.Range r u ∨ Side.Spread r u
+def BurrP1.Twin.Spine.Side.Bridge : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have h := (↑r - 1) / 2 - (d - t);
+  ∀ (z : Fin d) (i : Fin c),
+    u z = Sum.inl i →
+      ↑i + 1 < c →
+        ↑r + h ≤ ↑i + t + 2 ∨
+          ↑r ≤ ↑i ∧
+            ↑i + 2 * t + h < c ∧
+              ∀ (y : Fin d) (j : Fin c),
+                u y = Sum.inl j → ↑j + 1 < c → ↑r ≤ ↑j ∧ (↑j ≤ ↑i + t ∨ ↑r + c ≤ ↑i + ↑j + 2 * t + 3)
+def BurrP1.Twin.Spine.Side.Cluster : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have p := d - t;
+  ∀ (z : Fin d) (i : Fin c),
+    u z = Sum.inl i →
+      ↑i + 1 < c → ↑r ≤ ↑i ∧ ∀ (y : Fin d) (j : Fin c), u y = Sum.inl j → ↑j + 1 < c → ↑j ≤ ↑i + t ∧ ↑j + t ≤ ↑i + p + 2
+def BurrP1.Twin.Spine.Side.Coverage : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  Side.Region r u ∨
+    (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) ∧ (Side.Bridge r u ∨ Side.Cluster r u ∨ Secure.Sorted r (c - ↑r - 1) u)
+def BurrP1.Twin.Spine.Side.CoveredShape : {k : ℕ} → Digraph (Fin k) → Prop :=
+fun {k} T => ∃ c d e u r, (3 ≤ ↑r ∧ Side.Coverage r u) ∧ ∀ (x y : Fin k), T.Adj x y → Wide.Edge r u (e x) (e y)
+def OMA.S_opg_oriented_trees_in_n_chromatic_digraphs.ContainsSubdigraph : {V W : Type} → Digraph V → Digraph W → Prop :=
+fun {V W} D T => ∃ f, Function.Injective f ∧ ∀ (a b : W), T.Adj a b → D.Adj (f a) (f b)
+@Side.embedCovered : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Side.CoveredShape T → ContainsSubdigraph D T
+@Side.embedCoveredDual : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Side.CoveredShape (rev T) → ContainsSubdigraph D T
+'BurrP1.Twin.Spine.Side.embedCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurrP1.Twin.Spine.Side.embedCoveredDual' depends on axioms: [propext, Classical.choice, Quot.sound]
