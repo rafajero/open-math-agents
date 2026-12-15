@@ -1,0 +1,7 @@
+BHPrice
+BHFit
+BHMany
+BHExclude
+BHJoin
+BHFree
+BHGroup

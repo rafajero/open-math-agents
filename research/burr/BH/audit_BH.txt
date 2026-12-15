@@ -1,0 +1,203 @@
+def BurrP1.Twin.Spine.Wide.Edge : {c d : ℕ} →
+  Fin c → (Fin d → Wide.Base c) → Wide.Base c ⊕ Fin d → Wide.Base c ⊕ Fin d → Prop :=
+fun {c d} r u x x_1 =>
+  match x, x_1 with
+  | Sum.inl x, Sum.inl y => Wide.Link r x y
+  | Sum.inr z, Sum.inl i => u z = i
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Wide.Link : {c : ℕ} → Fin c → Wide.Base c → Wide.Base c → Prop :=
+fun {c} r x x_1 =>
+  match x, x_1 with
+  | Sum.inl j, Sum.inl i => ↑i + 1 = ↑j
+  | Sum.inl j, Sum.inr val => j = r
+  | x, x_2 => False
+def BurrP1.Twin.Spine.Tier.tips : {c d : ℕ} → (Fin d → Wide.Base c) → Finset (Fin d) :=
+fun {c d} u => {z | u z = Sum.inr ()}
+def OMA.S_opg_oriented_trees_in_n_chromatic_digraphs.ContainsSubdigraph : {V W : Type} → Digraph V → Digraph W → Prop :=
+fun {V W} D T => ∃ f, Function.Injective f ∧ ∀ (a b : W), T.Adj a b → D.Adj (f a) (f b)
+def BurrP1.Twin.Spine.Cross.Single : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} i u => ∀ (z : Fin d) (j : Fin c), u z = Sum.inl j → ↑j + 1 < c → j = i
+def BurrP1.Twin.Spine.PairStage.Bill : {V : Type} →
+  [Fintype V] → (A : V → V → Prop) → [DecidableRel A] → ℕ → (V → ℕ) → V → ℕ → ℕ → Prop :=
+fun {V} [Fintype V] A [DecidableRel A] m f x q δ =>
+  Unified.Bill A m f x q δ ∧ 2 * m + 2 ≤ 2 * (BurrP1.Twin.inc A (pool f q) x).card + q
+def BurrP1.Twin.Spine.PairStage.Good : {V : Type} → (V → V → Prop) → (V → ℕ) → Prop :=
+fun {V} A f => ∀ (x : V), 1 < f x → PairStage.Need A f x (f x - 1)
+def BurrP1.Twin.Spine.DualRank.Focus : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  ∃ i, Cross.Single i u ∧ (↑i < ↑r ∨ 2 * (c - 1 - ↑i) ≤ ↑r + 2 * t + 4 ∨ 3 * (↑i + (↑r / 2 - (d - t))) + 4 * t ≤ 3 * c)
+def BurrP1.Twin.Spine.DualRank.Covered : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Packing.Scope r u ∨ DualRank.Focus r u
+def BurrP1.Twin.Spine.DualRank.Family : {k : ℕ} → Digraph (Fin k) → Prop :=
+fun {k} T => ∃ c d e u r, (3 ≤ ↑r ∧ DualRank.Covered r u) ∧ ∀ (x y : Fin k), T.Adj x y → Wide.Edge r u (e x) (e y)
+def BurrP1.Twin.Spine.Many.Extra : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → ℕ → ℕ → ℕ → Prop :=
+fun {c d} r u s t h' =>
+  have δ := c - 1 - (↑r + s) + 2 * t + 2;
+  ∃ h K l prices,
+    1 ≤ l ∧
+      Cross.Single r u ∧
+        2 ≤ t ∧
+          d ≤ 2 * (t - 2) + 2 ∧
+            h + 3 + (d - t) = ↑r / 2 ∧
+              3 * (↑r + h + 2) + 4 * t ≤ 3 * c + 3 ∧
+                ↑r + (h + 2) + 2 + (t + K) ≤ c ∧
+                  ↑r + s + 1 < c ∧
+                    2 * t + 2 + K < s ∧
+                      Packing.Order r r u s t h' l δ prices ∧ s + (d - t - l - 1) < Packing.count r r s t l + δ + K
+def BurrP1.Twin.Spine.Many.Range : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  have t := (Tier.tips u).card;
+  have h' := ↑r / 2 - (d - t) - 1;
+  ↑r + (t + h') < c ∧
+    ∀ (s : ℕ), t ≤ s → s ≤ t + h' → Packing.Direct r u s t h' ∨ Packing.PlusLast r u s t h' ∨ Many.Extra r u s t h'
+def BurrP1.Twin.Spine.Many.Scope : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Late.Scope r u ∨ (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) ∧ DualRank.Upper r u ∧ Many.Range r u
+def BurrP1.Twin.Spine.Many.Free : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u =>
+  ∃ b t G p,
+    d = t + p ∧
+      (Tier.tips u).card = t ∧
+        6 ≤ G ∧
+          p + 4 ≤ b ∧
+            3 * G + 1 ≤ t ∧
+              t ≤ 3 * G + 6 ∧
+                p + 3 ≤ t ∧
+                  ↑r / 2 = b ∧
+                    c + p = ↑r + b + t + G ∧
+                      1 ≤ p ∧
+                        (∀ (z : Fin d) (j : Fin c), u z = Sum.inl j → j = r) ∧
+                          (t ≤ 3 * p + 15 ∨
+                            b + 7 * p ≤ 14 * t + 16 * G + 31 ∨
+                              b + 7 * p = 14 * t + 16 * G + 33 ∨ b + 7 * p = 14 * t + 16 * G + 34)
+def BurrP1.Twin.Spine.Many.Covered : {c d : ℕ} → Fin c → (Fin d → Wide.Base c) → Prop :=
+fun {c d} r u => Many.Scope r u ∨ Many.Free r u
+def BurrP1.Twin.Spine.Many.Group : {k : ℕ} → Digraph (Fin k) → Prop :=
+fun {k} T => ∃ c d e u r, (3 ≤ ↑r ∧ Many.Covered r u) ∧ ∀ (x y : Fin k), T.Adj x y → Wide.Edge r u (e x) (e y)
+@Packing.splitPrice : ∀ {c d t q : ℕ} (r : Fin c) (u : Fin d → Wide.Base c),
+  (Tier.tips u).card = t →
+    Cross.Single r u →
+      ↑r + 1 < c →
+        (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) →
+          ArcBand.copies u r + q = d - t →
+            1 ≤ q →
+              q < d - t →
+                ∃ l,
+                  Packing.Prices u l ∧
+                    (∀ (z : Fin d), u z = Sum.inl r → l z = q) ∧
+                      ∀ (v : Fin d → ℕ), Packing.Prices u v → ∃ z, u z = Sum.inl r ∧ v z ≤ q
+'BurrP1.Twin.Spine.Packing.splitPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.occupied : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber →
+      3 ≤ ↑r → (∃ z i, u z = Sum.inl i ∧ ↑i + 1 = c) → DualRank.Upper r u → Many.Range r u → Trio.FitsHere A r u
+'BurrP1.Twin.Spine.Many.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.combined : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber → 3 ≤ ↑r → Many.Scope r u → Trio.FitsHere A r u
+'BurrP1.Twin.Spine.Many.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.many : ∀ {b c t G p q : ℕ},
+  6 ≤ G →
+    p + 3 ≤ b →
+      3 * G + 1 ≤ t →
+        t ≤ 3 * G + 6 →
+          p + 2 ≤ t →
+            ∀ (r : Fin c),
+              ↑r / 2 = b →
+                c + p = ↑r + b + t + G →
+                  ∀ (u : Fin (t + p) → Wide.Base c),
+                    (Tier.tips u).card = t →
+                      Cross.Single r u →
+                        (∃ y j, u y = Sum.inl j ∧ ↑j + 1 = c) →
+                          ArcBand.copies u r + q = p →
+                            1 ≤ q →
+                              q < p →
+                                b + 7 * p ≤ 14 * t + 16 * G + 16 * q + 22 ∨
+                                    b + 7 * p = 14 * t + 16 * G + 16 * q + 24 ∨
+                                      b + 7 * p = 14 * t + 16 * G + 16 * q + 25 →
+                                  DualRank.Upper r u ∧ Many.Range r u
+'BurrP1.Twin.Spine.Packing.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Packing.outMany : ∀ {b c t G p q : ℕ},
+  6 ≤ G →
+    p + 3 ≤ b →
+      3 * G + 1 ≤ t →
+        t ≤ 3 * G + 6 →
+          p + 2 ≤ t →
+            ∀ (r : Fin c),
+              ↑r / 2 = b →
+                c + p = ↑r + b + t + G →
+                  ∀ (u : Fin (t + p) → Wide.Base c),
+                    (Tier.tips u).card = t →
+                      Cross.Single r u →
+                        (∃ y j, u y = Sum.inl j ∧ ↑j + 1 = c) →
+                          ArcBand.copies u r + q = p →
+                            1 ≤ q →
+                              q < p →
+                                b + 7 * p = 14 * t + 16 * G + 16 * q + 23 ∨ 14 * t + 16 * G + 16 * q + 26 ≤ b + 7 * p →
+                                  ¬Many.Range r u
+'BurrP1.Twin.Spine.Packing.outMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.rangeIff : ∀ {b c t G p q : ℕ},
+  6 ≤ G →
+    p + 3 ≤ b →
+      3 * G + 1 ≤ t →
+        t ≤ 3 * G + 6 →
+          p + 2 ≤ t →
+            ∀ (r : Fin c),
+              ↑r / 2 = b →
+                c + p = ↑r + b + t + G →
+                  ∀ (u : Fin (t + p) → Wide.Base c),
+                    (Tier.tips u).card = t →
+                      Cross.Single r u →
+                        (∃ y j, u y = Sum.inl j ∧ ↑j + 1 = c) →
+                          ArcBand.copies u r + q = p →
+                            1 ≤ q →
+                              q < p →
+                                (Many.Range r u ↔
+                                  b + 7 * p ≤ 14 * t + 16 * G + 16 * q + 22 ∨
+                                    b + 7 * p = 14 * t + 16 * G + 16 * q + 24 ∨
+                                      b + 7 * p = 14 * t + 16 * G + 16 * q + 25)
+'BurrP1.Twin.Spine.Many.rangeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.included : ∀ {b c t G p q : ℕ},
+  6 ≤ G →
+    p + 3 ≤ b →
+      3 * G + 1 ≤ t →
+        t ≤ 3 * G + 6 →
+          p + 2 ≤ t →
+            ∀ (r : Fin c),
+              ↑r / 2 = b →
+                c + p = ↑r + b + t + G →
+                  ∀ (u : Fin (t + p) → Wide.Base c),
+                    (Tier.tips u).card = t →
+                      Cross.Single r u →
+                        (∃ y j, u y = Sum.inl j ∧ ↑j + 1 = c) →
+                          ArcBand.copies u r + q = p →
+                            1 ≤ q →
+                              q < p →
+                                t ≤ 3 * p + 9 + 3 * q ∨
+                                    b + 7 * p ≤ 14 * t + 16 * G + 16 * q + 22 ∨
+                                      b + 7 * p = 14 * t + 16 * G + 16 * q + 24 ∨
+                                        b + 7 * p = 14 * t + 16 * G + 16 * q + 25 →
+                                  Many.Scope r u
+'BurrP1.Twin.Spine.Many.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.free : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber → 3 ≤ ↑r → Many.Free r u → Trio.FitsHere A r u
+'BurrP1.Twin.Spine.Many.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.cover : ∀ {V : Type} [inst : Fintype V] {c d : ℕ} {A : V → V → Prop} [inst_1 : DecidableRel A] {r : Fin c}
+  {u : Fin d → Wide.Base c},
+  (∀ (x y : V), A x y → ¬A y x) →
+    ↑(2 * (c + d)) ≤ (SimpleGraph.fromRel A).chromaticNumber → 3 ≤ ↑r → Many.Covered r u → Trio.FitsHere A r u
+'BurrP1.Twin.Spine.Many.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.contain : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Many.Group T → ContainsSubdigraph D T
+'BurrP1.Twin.Spine.Many.contain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.containDual : ∀ {V : Type} [Fintype V] {k : ℕ} (D : Digraph V),
+  2 ≤ k →
+    ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+      ∀ (T : Digraph (Fin k)), Many.Group (rev T) → ContainsSubdigraph D T
+'BurrP1.Twin.Spine.Many.containDual' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+módulo,teorema,axiomas
+BHPrice.lean,BurrP1.Twin.Spine.Packing.splitPrice,"[propext, Classical.choice, Quot.sound]"
+BHFit.lean,BurrP1.Twin.Spine.Many.occupied,"[propext, Classical.choice, Quot.sound]"
+BHFit.lean,BurrP1.Twin.Spine.Many.combined,"[propext, Classical.choice, Quot.sound]"
+BHMany.lean,BurrP1.Twin.Spine.Packing.many,"[propext, Classical.choice, Quot.sound]"
+BHExclude.lean,BurrP1.Twin.Spine.Packing.outMany,"[propext, Classical.choice, Quot.sound]"
+BHJoin.lean,BurrP1.Twin.Spine.Many.rangeIff,"[propext, Classical.choice, Quot.sound]"
+BHJoin.lean,BurrP1.Twin.Spine.Many.included,"[propext, Classical.choice, Quot.sound]"
+BHFree.lean,BurrP1.Twin.Spine.Many.free,"[propext, Classical.choice, Quot.sound]"
+BHFree.lean,BurrP1.Twin.Spine.Many.cover,"[propext, Classical.choice, Quot.sound]"
+BHGroup.lean,BurrP1.Twin.Spine.Many.contain,"[propext, Classical.choice, Quot.sound]"
+BHGroup.lean,BurrP1.Twin.Spine.Many.containDual,"[propext, Classical.choice, Quot.sound]"

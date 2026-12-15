@@ -1,0 +1,9 @@
+BH
+replaying BHPrice
+replaying BHFit
+replaying BHMany
+replaying BHExclude
+replaying BHJoin
+replaying BHFree
+replaying BHGroup
+exit 0
