@@ -1,0 +1,238 @@
+structure BurrP1.Batch.LocalMove.Replant.Start {V : Type} (D : Digraph V) (A : Set V) (p q w s : V) : Prop
+number of parameters: 7
+fields:
+  BurrP1.Batch.LocalMove.Replant.Start.old : [p, q, w, s].Nodup
+  BurrP1.Batch.LocalMove.Replant.Start.ip : p ∈ A
+  BurrP1.Batch.LocalMove.Replant.Start.iq : q ∈ A
+  BurrP1.Batch.LocalMove.Replant.Start.iw : w ∈ A
+  BurrP1.Batch.LocalMove.Replant.Start.is : s ∈ A
+  BurrP1.Batch.LocalMove.Replant.Start.rp : Ready D A true 1 p
+  BurrP1.Batch.LocalMove.Replant.Start.rq : Ready D A true 1 q
+  BurrP1.Batch.LocalMove.Replant.Start.rw : Ready D A true 1 w
+  BurrP1.Batch.LocalMove.Replant.Start.rs : Ready D A true 1 s
+  BurrP1.Batch.LocalMove.Replant.Start.pq : D.Adj p q
+  BurrP1.Batch.LocalMove.Replant.Start.pw : D.Adj p w
+  BurrP1.Batch.LocalMove.Replant.Start.wq : D.Adj w q
+  BurrP1.Batch.LocalMove.Replant.Start.ws : D.Adj w s
+constructor:
+  BurrP1.Batch.LocalMove.Replant.Start.mk {V : Type} {D : Digraph V} {A : Set V} {p q w s : V}
+    (old : [p, q, w, s].Nodup) (ip : p ∈ A) (iq : q ∈ A) (iw : w ∈ A) (is : s ∈ A) (rp : Ready D A true 1 p)
+    (rq : Ready D A true 1 q) (rw : Ready D A true 1 w) (rs : Ready D A true 1 s) (pq : D.Adj p q) (pw : D.Adj p w)
+    (wq : D.Adj w q) (ws : D.Adj w s) : Start D A p q w s
+def BurrP1.Batch.LocalMove.Replant.Complete : {V : Type} → Digraph V → Set V → Prop :=
+fun {V} D A => ∀ x ∈ A, ∀ y ∈ A, x ≠ y → D.Adj x y ∨ D.Adj y x
+def BurrP1.Batch.LocalMove.Replant.Fixed : {V : Type} → Digraph V → Set V → V → Prop :=
+fun {V} D A p => ∃ b c d z, Fits D A p b c d z
+def BurrP1.Batch.LocalMove.Replant.Key : {V : Type} → Digraph V → Set V → V → V → V → Prop :=
+fun {V} D A p q w => (∃ x ∈ side A p q w, D.Adj p x) ∨ ∃ x ∈ Winners D (eligible D A p q w), D.Adj x q ∨ D.Adj x w
+def BurrP1.Batch.LocalMove.Replant.side : {V : Type} → Set V → V → V → V → Set V :=
+fun {V} A p q w => {x | x ∈ A ∧ x ≠ p ∧ x ≠ q ∧ x ≠ w}
+def BurrP1.Batch.LocalMove.Replant.eligible : {V : Type} → Digraph V → Set V → V → V → V → Set V :=
+fun {V} D A p q w => {x | x ∈ side A p q w ∧ Ready D A true 1 x}
+def BurrP1.Batch.LocalMove.Fits : {V : Type} → Digraph V → Set V → V → V → V → V → V → Prop :=
+fun {V} D A p q w s z =>
+  [p, q, w, s, z].Nodup ∧
+    p ∈ A ∧
+      q ∈ A ∧
+        w ∈ A ∧
+          s ∈ A ∧
+            z ∈ A ∧
+              D.Adj p z ∧
+                D.Adj p q ∧
+                  D.Adj w q ∧
+                    D.Adj w s ∧ Ready D A true 1 p ∧ Ready D A true 1 q ∧ Ready D A true 1 w ∧ Ready D A true 1 s
+def BurrP1.Batch.LocalMove.Replant.sixRel : ℕ → ℕ → Prop :=
+fun i j =>
+  i = 0 ∧ (j = 1 ∨ j = 2) ∨
+    i = 1 ∧ (j = 3 ∨ j = 5) ∨
+      i = 2 ∧ (j = 1 ∨ j = 3 ∨ j = 5) ∨
+        i = 3 ∧ (j = 0 ∨ j = 4 ∨ j = 5) ∨ i = 4 ∧ (j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 5) ∨ i = 5 ∧ j = 0
+def BurrP1.Batch.LocalMove.Replant.path : (n : ℕ) → Digraph (Node n) :=
+fun n => { Adj := fun i j => twig n ↑i ↑j }
+def BurrP1.Batch.LocalMove.Replant.twig : ℕ → ℕ → ℕ → Prop :=
+fun n i j => i = 0 ∧ (j = 1 ∨ j = n + 4) ∨ i = 2 ∧ (j = 1 ∨ j = 3) ∨ 4 ≤ i ∧ i < n + 4 ∧ j + 1 = i
+def BurrP1.Batch.LocalMove.Replant.limb : (n : ℕ) → Set (Node n) :=
+fun n => {i | 1 ≤ ↑i ∧ ↑i < n + 4}
+def BurrP1.Batch.LocalMove.Replant.core : (n : ℕ) → Set (Fin (n + 5)) :=
+fun n => Distance.seg (n + 5) (n + 4)
+def BurrP1.Batch.LocalMove.Replant.beats : ℕ → ℕ → Prop :=
+fun x y =>
+  x = 0 ∧ (y = 1 ∨ y = 2) ∨
+    x = 1 ∧ 4 ≤ y ∨ x = 2 ∧ (y = 1 ∨ 3 ≤ y) ∨ x = 3 ∧ (y = 0 ∨ y = 1) ∨ 4 ≤ x ∧ (y = 0 ∨ 3 ≤ y ∧ y < x)
+def BurrP1.Batch.LocalMove.Replant.Full : {n : ℕ} → (Node n → Room n) → Prop :=
+fun {n} g => Function.Injective g ∧ ∀ (i j : Node n), (path n).Adj i j → (arena n).Adj (g i) (g j)
+def BurrP1.Batch.LocalMove.Replant.nxt : ℕ → ℕ → ℕ :=
+fun n i => if i = 0 then 1 else if i = 1 then n + 4 else if i = n + 4 then n + 5 else i
+def BurrP1.Batch.LocalMove.Escape : {V : Type} → {k : ℕ} → Digraph V → Digraph (Fin k) → Prop :=
+fun {V} {k} D T =>
+  ∀ (A : Set V) (b : Bool) (m : ℕ) (B C : Set (Fin k)) (f : Fin k → V),
+    B ⊆ C →
+      C ≠ Set.univ →
+        (SimpleGraph.induce C (SimpleGraph.fromRel T.Adj)).Connected →
+          State D T A b m B C f →
+            ∀ p ∈ B,
+              ∀ z ∉ C,
+                arc T b p z →
+                  {y | y ∈ A ∧ arc D b (f p) y} ⊆ f '' C →
+                    ∀ w ∈ C,
+                      ¬(SimpleGraph.fromRel T.Adj).Adj p w →
+                        arc D b (f p) (f w) → ∃ g, State D T A b m B C g ∧ g p = f p ∧ f w ∉ g '' C
+def BurrP1.Batch.LocalMove.State : {V : Type} →
+  {k : ℕ} → Digraph V → Digraph (Fin k) → Set V → Bool → ℕ → Set (Fin k) → Set (Fin k) → (Fin k → V) → Prop :=
+fun {V} {k} D T A b m B C f =>
+  Set.InjOn f C ∧ Set.MapsTo f C A ∧ (∀ i ∈ C, ∀ j ∈ C, T.Adj i j → D.Adj (f i) (f j)) ∧ ∀ x ∈ B, Ready D A b m (f x)
+def BurrP1.Batch.Group : {k : ℕ} → Digraph (Fin k) → Bool → Set (Fin k) → Set (Fin k) → ℕ → Prop :=
+fun {k} T b B U m =>
+  ∀ z ∈ U,
+    z ∉ B →
+      ∃ p ∈ B,
+        arc T b p z ∧ (∀ x ∈ U, (SimpleGraph.fromRel T.Adj).Adj z x → x = p) ∧ {x | x ∈ U ∧ arc T b p x}.ncard ≤ m + 1
+class _root_.Group.{u} (G : Type u) : Type u
+number of parameters: 1
+parents:
+  Group.toDivInvMonoid : DivInvMonoid G
+fields:
+  Mul.mul : G → G → G
+  Semigroup.mul_assoc : ∀ (a b c : G), a * b * c = a * (b * c)
+  One.one : G
+  MulOneClass.one_mul : ∀ (a : G), 1 * a = a
+  MulOneClass.mul_one : ∀ (a : G), a * 1 = a
+  NPow.npow : ℕ → G → G :=
+    npowRecAuto
+  Monoid.npow_zero : ∀ (x : G), x ^ 0 = 1 := by
+    intros; rfl
+  Monoid.npow_succ : ∀ (n : ℕ) (x : G), x ^ (n + 1) = x ^ n * x := by
+    intros; rfl
+  Inv.inv : G → G
+  Div.div : G → G → G :=
+    DivInvMonoid.div'
+  ZPow.zpow : ℤ → G → G :=
+    zpowRec
+  DivInvMonoid.div_eq_mul_inv : ∀ (a b : G), a / b = a * b⁻¹ := by
+    intros; rfl
+  DivInvMonoid.zpow_zero' : ∀ (a : G), a ^ 0 = 1 := by
+    intros; rfl
+  DivInvMonoid.zpow_succ' : ∀ (n : ℕ) (a : G), a ^ ↑n.succ = a ^ ↑n * a := by
+    intros; rfl
+  DivInvMonoid.zpow_neg' : ∀ (n : ℕ) (a : G), a ^ Int.negSucc n = (a ^ ↑n.succ)⁻¹ := by
+    intros; rfl
+  Group.inv_mul_cancel : ∀ (a : G), a⁻¹ * a = 1
+constructor:
+  Group.mk.{u} {G : Type u} [toDivInvMonoid : DivInvMonoid G] (inv_mul_cancel : ∀ (a : G), a⁻¹ * a = 1) : _root_.Group G
+field notation resolution order:
+  _root_.Group, DivInvMonoid, Monoid, Inv, Div, ZPow, Semigroup, MulOneClass, NPow, MulOne, One, Mul
+def BurrP1.Batch.LocalMove.Ready : {V : Type} → Digraph V → Set V → Bool → ℕ → V → Prop :=
+fun {V} D A b m x => m < {y | y ∈ A ∧ arc D b x y}.ncard
+@ready : ∀ {V : Type} (D : Digraph V) (A : Set V) [Fintype V] {x y z : V},
+  y ∈ A → z ∈ A → y ≠ z → D.Adj x y → D.Adj x z → Ready D A true 1 x
+'BurrP1.Batch.LocalMove.Replant.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+@necessity : ∀ {V : Type} (D : Digraph V) (A : Set V) (p q w : V), Fixed D A p → Key D A p q w
+'BurrP1.Batch.LocalMove.Replant.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@witness : ∀ {V : Type} (D : Digraph V) (A : Set V) (p q w s : V),
+  Start D A p q w s → ∀ {x : V}, x ∈ Winners D (eligible D A p q w) → D.Adj x q ∨ D.Adj x w → Fixed D A p
+'BurrP1.Batch.LocalMove.Replant.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@third : ∀ {V : Type} (D : Digraph V) (A : Set V) (p q w s : V) [Fintype V],
+  Start D A p q w s → Complete D A → 4 ≤ (side A p q w).ncard → (∃ x ∈ side A p q w, D.Adj p x) → Fixed D A p
+'BurrP1.Batch.LocalMove.Replant.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fixedIff : ∀ {V : Type} (D : Digraph V) (A : Set V) (p q w s : V) [Fintype V],
+  Start D A p q w s → Complete D A → 4 ≤ (side A p q w).ncard → (Fixed D A p ↔ Key D A p q w)
+'BurrP1.Batch.LocalMove.Replant.fixedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@choice : ∀ {V : Type} (D : Digraph V) (A : Set V) (p q w s : V) [Fintype V],
+  Start D A p q w s → Complete D A → 4 ≤ (side A p q w).ncard → Fixed D A p ∨ Fixed D A q
+'BurrP1.Batch.LocalMove.Replant.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@seven : ∀ {V : Type} (D : Digraph V) (A : Set V) (p q w s : V) [Fintype V],
+  Start D A p q w s → Complete D A → 7 ≤ A.ncard → Fixed D A p ∨ Fixed D A q
+'BurrP1.Batch.LocalMove.Replant.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+startSix : Start six Set.univ 0 1 2 3 ∧
+  Complete six Set.univ ∧ (∀ (x y : Fin 6), six.Adj x y → ¬six.Adj y x) ∧ ∀ (i : Fin 6), 3 ≤ ↑i → six.Adj i 0
+'BurrP1.Batch.LocalMove.Replant.startSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@noSix : ∀ {a : Fin 6}, a = 0 ∨ a = 1 → ¬Fixed six Set.univ a
+'BurrP1.Batch.LocalMove.Replant.noSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@interval : ∀ {n : ℕ} (S : Set (Node n)),
+  ∀ b ≤ 1,
+    (∀ (i : Node n), b ≤ ↑i → ↑i < n + 4 → i ∈ S) →
+      (∀ i ∈ S, b ≤ ↑i) → (pend n ∈ S → b = 0) → (SimpleGraph.induce S (SimpleGraph.fromRel (path n).Adj)).Connected
+'BurrP1.Batch.LocalMove.Replant.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+connected : ∀ (n : ℕ),
+  (SimpleGraph.induce (core n) (SimpleGraph.fromRel (path n).Adj)).Connected ∧
+    (SimpleGraph.induce (limb n) (SimpleGraph.fromRel (path n).Adj)).Connected ∧ core n \ limb n = {root n}
+'BurrP1.Batch.LocalMove.Replant.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+oriented : ∀ (n : ℕ), IsOrientedTree (path n)
+'BurrP1.Batch.LocalMove.Replant.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+batch : ∀ (n : ℕ), BurrP1.Batch.Group (path n) true (core n) Set.univ 1
+'BurrP1.Batch.LocalMove.Replant.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+tournament : ∀ (n : ℕ), (∀ (x y : Room n), (arena n).Adj x y → ¬(arena n).Adj y x) ∧ Complete (arena n) Set.univ
+'BurrP1.Batch.LocalMove.Replant.tournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+chromatic : ∀ (n : ℕ), (SimpleGraph.fromRel (arena n).Adj).chromaticNumber = ↑(2 * (n + 5) - 2)
+'BurrP1.Batch.LocalMove.Replant.chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@quota : ∀ {n : ℕ} (i : Room n), Ready (arena n) Set.univ true 1 i
+'BurrP1.Batch.LocalMove.Replant.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+initial : ∀ (n : ℕ), State (arena n) (path n) Set.univ true 1 (core n) (core n) old
+'BurrP1.Batch.LocalMove.Replant.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+blocked : ∀ (n : ℕ),
+  {y | y ∈ Set.univ ∧ arc (arena n) true (old (root n)) y} ⊆ old '' core n ∧
+    ¬(SimpleGraph.fromRel (path n).Adj).Adj (root n) (two n) ∧ arc (arena n) true (old (root n)) (old (two n))
+'BurrP1.Batch.LocalMove.Replant.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+alternate : ∀ (n : ℕ), Full alt ∧ ∀ i ∈ core n, alt i ≠ old i ↔ i = root n ∨ i = one n
+'BurrP1.Batch.LocalMove.Replant.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@forced : ∀ {a b c : ℕ}, beats 0 a → beats b a → beats b c → a ≠ 0 → b ≠ 0 → c ≠ 0 → a ≠ b → a ≠ c → a = 1 ∧ b = 2
+'BurrP1.Batch.LocalMove.Replant.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@saturated : ∀ {n : ℕ} (g : Node n → Room n),
+  Set.InjOn g (core n) →
+    (∀ i ∈ core n, ∀ j ∈ core n, (path n).Adj i j → (arena n).Adj (g i) (g j)) →
+      g (root n) = old (root n) → g (one n) = old (one n) ∧ g (two n) = old (two n)
+'BurrP1.Batch.LocalMove.Replant.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mustChange : ∀ {n : ℕ} (g : Node n → Room n),
+  Full g → g (root n) ≠ old (root n) ∧ (g (one n) ≠ old (one n) ∨ g (two n) ≠ old (two n) ∨ g (three n) ≠ old (three n))
+'BurrP1.Batch.LocalMove.Replant.mustChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+noEscape : ∀ (n : ℕ), ¬Escape (arena n) (path n)
+'BurrP1.Batch.LocalMove.Replant.noEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@shortage : ∀ {V : Type} {m : ℕ} [Fintype V] (D : Digraph V) {A F : Set V} {b : Bool} {p : V},
+  (∀ (x y : V), D.Adj x y → ¬D.Adj y x) →
+    Complete D F →
+      F ⊆ A → p ∈ A → p ∉ F → (∀ x ∈ F, arc D b x p) → (F \ {x | x ∈ F ∧ Ready D A b m x}).ncard ≤ 2 * m - 1
+'BurrP1.Batch.LocalMove.Replant.shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+@supply : ∀ {V : Type} {m : ℕ} [Fintype V] (D : Digraph V) {A F : Set V} {b : Bool} {p : V} {r : ℕ},
+  0 < r →
+    (∀ (x y : V), D.Adj x y → ¬D.Adj y x) →
+      Complete D F →
+        F ⊆ A →
+          p ∈ A →
+            p ∉ F →
+              (∀ x ∈ F, arc D b x p) →
+                max 1 (2 * r - 2) + (2 * m - 1) ≤ F.ncard → BurrP1.universalAt D {x | x ∈ F ∧ Ready D A b m x} r
+'BurrP1.Batch.LocalMove.Replant.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@replant : ∀ {V : Type} {k m : ℕ} [Fintype V] (D : Digraph V) (T : Digraph (Fin k)),
+  IsOrientedTree T →
+    ∀ {A F : Set V} {b : Bool} {B C R : Set (Fin k)} {f : Fin k → V},
+      State D T A b m B C f →
+        ∀ {p w : Fin k},
+          p ∈ C \ R →
+            R ⊆ C →
+              w ∈ R →
+                (∀ i ∈ R, ∀ j ∈ C \ R, (T.Adj i j → j = p ∧ b = true) ∧ (T.Adj j i → j = p ∧ b = false)) →
+                  (∀ (x y : V), D.Adj x y → ¬D.Adj y x) →
+                    Complete D F →
+                      F ⊆ A →
+                        (∀ x ∈ F, x ∉ f '' C) →
+                          (∀ x ∈ F, arc D b x (f p)) →
+                            max 1 (2 * R.ncard - 2) + (2 * m - 1) ≤ F.ncard →
+                              ∃ l, State D T A b m B C l ∧ Set.EqOn l f (C \ R) ∧ f w ∉ l '' C
+'BurrP1.Batch.LocalMove.Replant.replant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@replantBlocked : ∀ {V : Type} {k m : ℕ} [Fintype V] (D : Digraph V) (T : Digraph (Fin k)),
+  IsOrientedTree T →
+    ∀ {A F : Set V} {b : Bool} {B C R : Set (Fin k)} {f : Fin k → V},
+      State D T A b m B C f →
+        ∀ {p w : Fin k},
+          p ∈ C \ R →
+            R ⊆ C →
+              w ∈ R →
+                (∀ i ∈ R, ∀ j ∈ C \ R, (T.Adj i j → j = p ∧ b = true) ∧ (T.Adj j i → j = p ∧ b = false)) →
+                  (∀ (x y : V), D.Adj x y → ¬D.Adj y x) →
+                    Complete D A →
+                      F ⊆ A →
+                        (∀ x ∈ F, x ∉ f '' C) →
+                          {y | y ∈ A ∧ arc D b (f p) y} ⊆ f '' C →
+                            max 1 (2 * R.ncard - 2) + (2 * m - 1) ≤ F.ncard →
+                              ∃ l, State D T A b m B C l ∧ Set.EqOn l f (C \ R) ∧ f w ∉ l '' C
+'BurrP1.Batch.LocalMove.Replant.replantBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
