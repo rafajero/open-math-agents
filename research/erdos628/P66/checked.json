@@ -1,0 +1,112 @@
+{
+  "ModuleTest": {
+    "sha256": "8cabb5bc33453619386e9c0c23d8152b7eeb82b6783a4309b29c0102a5c8f864",
+    "theorems": [
+      "noCross",
+      "stableSmall",
+      "small",
+      "fourCost",
+      "deletionCost",
+      "afterFive"
+    ]
+  },
+  "ShareDistance": {
+    "sha256": "834d6abd1776d4414ab499f4b972c21298b0cf91f1fb05b637f358c23fa37b77",
+    "theorems": [
+      "meet",
+      "overlap",
+      "reverseMem",
+      "traceCost",
+      "outside"
+    ]
+  },
+  "ShareBook": {
+    "sha256": "760063691c28201b7e51658a091259458f51b621c690d63279cae7c8fc3ae521",
+    "theorems": [
+      "tips",
+      "spine",
+      "allBooks",
+      "fixedEdge"
+    ]
+  },
+  "ShareModule": {
+    "sha256": "8a91c8f275e25d8ebd60d5b59bc6251fbcf805d95f41c172bbbb4ce7bbe16291",
+    "theorems": [
+      "splitMem",
+      "exactCut",
+      "retain",
+      "cutSix",
+      "criticalCut",
+      "whole"
+    ]
+  },
+  "ShareCut": {
+    "sha256": "e0d332ba2113ee1c83ecbc0c5136daaab011e534fc6eb1fa6dc1c87b134268da",
+    "theorems": [
+      "unionCost",
+      "reserve",
+      "edgeReserve"
+    ]
+  },
+  "ShareSlots": {
+    "sha256": "ec41230b53acc2b8484b63864eaa0537b37279788bc9e6dd3f71985d7ef0a20a",
+    "theorems": [
+      "slots",
+      "tipBound",
+      "fifthBound",
+      "baseCount"
+    ]
+  },
+  "ShareBoundary": {
+    "sha256": "0ac9cdbd550b733ca664f069014c732b0fc18fc990f7e21857e77dd8be085401",
+    "theorems": [
+      "addFour",
+      "eighteen",
+      "twenty",
+      "smallBase"
+    ]
+  },
+  "ShareQuota": {
+    "sha256": "3a369a69862ece09c31ebc9d8fae1ee2e508431cb265f340f2cb25f77ec24253",
+    "theorems": [
+      "quota",
+      "uniqueFour",
+      "fiveSlots"
+    ]
+  },
+  "ShareHall": {
+    "sha256": "89309e165d9d87f9280d0bf61e11ea0fd30b781a3f954fdc141f84751830dfa6",
+    "theorems": [
+      "used",
+      "allowed",
+      "weigh",
+      "weightedWin",
+      "linearWin"
+    ]
+  },
+  "ShareScreen": {
+    "sha256": "7b7f5df63d7d749965847e40087502b3009d98ce43d429b56098112d53118b0c",
+    "theorems": [
+      "survives",
+      "compatible",
+      "separate",
+      "screenedHallIff",
+      "screenedWin"
+    ]
+  },
+  "SharePin": {
+    "sha256": "d5d983b8debb386e59dbc491991a4e28a4cb4e02cf108fc59048df77b9bf58a3",
+    "theorems": [
+      "pin",
+      "incidence",
+      "packed"
+    ]
+  },
+  "ShareSide": {
+    "sha256": "6bdefc514df6c15ddec170c538025e39947891d22ff89960d5880c616b9d4939",
+    "theorems": [
+      "threshold",
+      "sideCapacity"
+    ]
+  }
+}
