@@ -1,0 +1,140 @@
+{
+  "TurnClique": {
+    "sha256": "ce1abf73c7ff3ef31b69f9f1c449185a7053af84fc95754f7071dbeeae8b6016",
+    "theorems": [
+      "facet",
+      "apart",
+      "complete"
+    ]
+  },
+  "TurnWindow": {
+    "sha256": "94a4d04f52681ef4e5f64bd410a2d772394557b25c40659c111f20a9d7943924",
+    "theorems": [
+      "stripRank",
+      "outside",
+      "exactCatalogue",
+      "smallLoss"
+    ]
+  },
+  "TurnRotate": {
+    "sha256": "47d156a1943c7eb407e5ed6a2353b16c48ef1da9fa5eb9dea05e2c4da27f6fe4",
+    "theorems": [
+      "oneCorner",
+      "switched"
+    ]
+  },
+  "TurnLeaves": {
+    "sha256": "11d4d6408f17d21d3feeaa53200d6f3e752ed7776056d6019c9bc890a20bb116",
+    "theorems": [
+      "leaf",
+      "stableLeaves"
+    ]
+  },
+  "TurnGap": {
+    "sha256": "32c2e5e251dfdfdd00c73571b7918827e2ba54577e70884e740adfe5d09960de",
+    "theorems": [
+      "gap"
+    ]
+  },
+  "TurnLift": {
+    "sha256": "a8441b01b3d654aff6f869cb47d39e0aeffe2b070bffe601fb889bf8e9f5de4a",
+    "theorems": [
+      "liftOne",
+      "liftFamily"
+    ]
+  },
+  "TurnRemote": {
+    "sha256": "c000589a854256d35b3686da01879b11c9b78429e2842c5f1eebd4bcc51e417e",
+    "theorems": [
+      "remoteLow"
+    ]
+  },
+  "TurnCount": {
+    "sha256": "8fe768c6dddee87eccf399591d493de72ab9940c9ed7bf11cdb744f2b39455fb",
+    "theorems": [
+      "fiveLow",
+      "parity",
+      "sixLow"
+    ]
+  },
+  "TurnSides": {
+    "sha256": "6ac473f703cfe9c4610f6f30490f9796e99b03c952fe6c2a3c40f118d9ab488f",
+    "theorems": [
+      "sideEight",
+      "bothSixteen"
+    ]
+  },
+  "TurnMass": {
+    "sha256": "2bebd94e9733ed95b481fe098547e656bfc59cdb64ea6689cb85e3593816650f",
+    "theorems": [
+      "minimumLink",
+      "extraContacts",
+      "raised"
+    ]
+  },
+  "TurnScore": {
+    "sha256": "38aa4a027eaf93d7c6923300ce9be2defff2138fa653a9141985147542050ef5",
+    "theorems": [
+      "newMinimum",
+      "twentySeven",
+      "below504"
+    ]
+  },
+  "TurnCollect": {
+    "sha256": "4c2aabb7e13f7338866b99989cce135e8dca5ef7babce274954c82f46967b594",
+    "theorems": [
+      "nonAdjacent",
+      "collect"
+    ]
+  },
+  "TurnFlags": {
+    "sha256": "022ee175a7cb89a3de08f4ed3b3819f02f41e3679e6ec7dff73370633e6f7e40",
+    "theorems": [
+      "flagCount",
+      "frame"
+    ]
+  },
+  "TurnDouble": {
+    "sha256": "543158d5a8d884d6ac70d97ea557d2decc8ccf83e49dbb98a2f4c3dbefee636a",
+    "theorems": [
+      "crossPairs",
+      "atMostTwo",
+      "rotations"
+    ]
+  },
+  "TurnWindows": {
+    "sha256": "733fd50446671e3b23164b287e689f5e922ae96ff72ee739a9a4d34336168b67",
+    "theorems": [
+      "bandOf",
+      "windowChoice",
+      "ranks",
+      "fortyFour"
+    ]
+  },
+  "TurnReturn": {
+    "sha256": "909ba760958a4cebc12b7c0e2f2a360b23098fac28b22dcb462f3ce2575f7108",
+    "theorems": [
+      "aboveThree",
+      "recovered"
+    ]
+  },
+  "TurnRestore": {
+    "sha256": "a7d6daeaf1ea408c5a99492643e7e2ec761549bfbcc408dc486fe06d39775a82",
+    "theorems": [
+      "onStrip",
+      "restoreRank"
+    ]
+  },
+  "TurnCritical": {
+    "sha256": "963c113f547cae1c644b87accb684a1ed38e0c786dcf9494ad4e6a4729349fd3",
+    "theorems": [
+      "essential"
+    ]
+  },
+  "TurnCores": {
+    "sha256": "088943f588c0d1c809fe496e5fc5d583fd742b1acffdb113c63f68c5c7975382",
+    "theorems": [
+      "cores"
+    ]
+  }
+}
