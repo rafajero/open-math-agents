@@ -1,0 +1,106 @@
+{
+  "GlobalTriangles": {
+    "sha256": "2c3370e20b741bf3846bf384c629bed7e668d4e47a0925c0960c467db5a13d4f",
+    "theorems": [
+      "triangleMem",
+      "faces",
+      "globalMem",
+      "allPass",
+      "toScreen",
+      "globalWin"
+    ]
+  },
+  "GlobalCost": {
+    "sha256": "a1ecd0101a95140a134f0b79edd4a3ec5168e790bbf63a81fd4dc598f1d0ec70",
+    "theorems": [
+      "cliqueDistance",
+      "costDistances",
+      "priceMem",
+      "pricedPass",
+      "pinnedPass",
+      "pinWin"
+    ]
+  },
+  "GlobalLocal": {
+    "sha256": "7c533fd2d580cb5f2e617e2663bde8f3039e9b6c5414893f48d710c97d510c75",
+    "theorems": [
+      "localize",
+      "assemble",
+      "localPrice",
+      "labels"
+    ]
+  },
+  "GlobalLabel": {
+    "sha256": "432ea3a6c92527de30719c762a72ba7af6fddb0f952abe8863f6910cf5718085",
+    "theorems": [
+      "labelled",
+      "feasibleMem",
+      "witnessOf",
+      "realizedIff",
+      "truePass",
+      "anchorWin"
+    ]
+  },
+  "GlobalCapacity": {
+    "sha256": "3070023069825fca1b0d71eeb4193784843befaf9b88c5c1c200e1c0fa942dd4",
+    "theorems": [
+      "suppMem",
+      "dominated",
+      "maximum",
+      "capacityBounds"
+    ]
+  },
+  "GlobalBudget": {
+    "sha256": "07eecdb31fa3a357c38b5283ededca34fa6c0ebc435ff7351686c0549b809c9b",
+    "theorems": [
+      "budget",
+      "deficit",
+      "budgetWin"
+    ]
+  },
+  "GlobalCharge": {
+    "sha256": "1153da8b07dfd655abc3d54b9b0b809d79021bd8f39b0e8d6f091417d5df8934",
+    "theorems": [
+      "chargeMem",
+      "chargedSub",
+      "pay",
+      "payAt"
+    ]
+  },
+  "GlobalScore": {
+    "sha256": "278b48869cb346889261d0585f68650b5815343761f7f9512547287691c730e7",
+    "theorems": [
+      "filteredBound",
+      "belowScore",
+      "filtered504",
+      "subtotalWin"
+    ]
+  },
+  "GlobalBridge": {
+    "sha256": "4a00f1cbbd3e8d715053a1db1168ab49dfde897e65cd6c3efab0fc3d484d8a35",
+    "theorems": [
+      "overlapMem",
+      "domainEq",
+      "transfer",
+      "noIntersection"
+    ]
+  },
+  "GlobalExact": {
+    "sha256": "f2c6f90daa279250e83384212dba37a761f4646a3137bf52084ebf6b0db7809c",
+    "theorems": [
+      "costOfWitness",
+      "fromWitness",
+      "replaceLabel",
+      "exactRank",
+      "exactAnchor"
+    ]
+  },
+  "GlobalResult": {
+    "sha256": "3a8f7143d97f2485cbcd66f0c4860c98145641d35275f40064eb228bc8a238aa",
+    "theorems": [
+      "concrete",
+      "alternative",
+      "simultaneousBounds"
+    ]
+  }
+}

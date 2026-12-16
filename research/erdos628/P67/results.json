@@ -1,0 +1,116 @@
+{
+  "anchored": {
+    "Q": [
+      23,
+      47,
+      48
+    ],
+    "U": 95,
+    "available": 138415,
+    "base_neighbours": [
+      48,
+      147
+    ],
+    "distance": 242,
+    "h": 46,
+    "hist": {
+      "0": 135567,
+      "1": 2176,
+      "2": 672
+    },
+    "per_triangle": 160,
+    "pinned": 330,
+    "priced": 242,
+    "realized": 242,
+    "recover": 250,
+    "rejected_by_cost": {
+      "4": 8
+    },
+    "swapped_base": [
+      45,
+      46,
+      96
+    ],
+    "total": 3520,
+    "triangle_count": 3696,
+    "triangles": 22,
+    "vertices": 199
+  },
+  "models": [
+    {
+      "candidates": 44856,
+      "empty": 1719,
+      "filtered": 34956,
+      "large": 108,
+      "n": 101,
+      "priced": 34956,
+      "recover": 35280,
+      "selected": 4,
+      "surviving_triangles": 9,
+      "too_small": 1620,
+      "triangles": 1728
+    },
+    {
+      "candidates": 84728,
+      "empty": 3247,
+      "filtered": 66028,
+      "large": 204,
+      "n": 165,
+      "priced": 66028,
+      "recover": 66640,
+      "selected": 8,
+      "surviving_triangles": 17,
+      "too_small": 3060,
+      "triangles": 3264
+    },
+    {
+      "candidates": 124600,
+      "empty": 4775,
+      "filtered": 97100,
+      "large": 300,
+      "n": 229,
+      "priced": 97100,
+      "recover": 98000,
+      "selected": 12,
+      "surviving_triangles": 25,
+      "too_small": 4500,
+      "triangles": 4800
+    },
+    {
+      "candidates": 443576,
+      "empty": 16999,
+      "filtered": 345676,
+      "large": 1068,
+      "n": 741,
+      "priced": 345676,
+      "recover": 348880,
+      "selected": 44,
+      "surviving_triangles": 89,
+      "too_small": 16020,
+      "triangles": 17088
+    }
+  ],
+  "oddcycle": {
+    "A": [
+      3,
+      4,
+      5
+    ],
+    "B": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "Q": [
+      0,
+      1,
+      2
+    ],
+    "cost": 6,
+    "n": 13,
+    "passed_distance": true,
+    "rank": 4
+  }
+}
