@@ -1,0 +1,28 @@
+{
+  "H": 367,
+  "X": 368,
+  "edges": 8971,
+  "independent": 344,
+  "inside_triangles": 42,
+  "local_cycles": 1320,
+  "local_lengths": {
+    "3": 880,
+    "5": 264,
+    "89": 176
+  },
+  "m": 44,
+  "omitted": 3,
+  "pair_paths": 440,
+  "shared_closed_lengths": {
+    "5": 396,
+    "89": 44
+  },
+  "six_size": 31,
+  "three": [
+    1,
+    2,
+    3
+  ],
+  "triangles_selected": 44,
+  "vertices": 735
+}

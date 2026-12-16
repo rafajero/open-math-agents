@@ -1,0 +1,114 @@
+{
+  "FreezeBase": {
+    "sha256": "9bd56d7d4058c295d68e4931e1c3813ea719911224f421b3caed38ee6746c123",
+    "theorems": [
+      "forcedMem",
+      "bandImage",
+      "palette",
+      "absorbFree"
+    ]
+  },
+  "FreezeReduce": {
+    "sha256": "ff1fe80f02baea15b126e9cc35ab588c58a3684ed5840ad5460acad4cd6869e9",
+    "theorems": [
+      "finishIff",
+      "pressure"
+    ]
+  },
+  "FreezePair": {
+    "sha256": "79e8685573093bee4e3c0d69d70cde552d38d7615147d2e6b79af2a0c6fa8d65",
+    "theorems": [
+      "pivotRanks",
+      "pair"
+    ]
+  },
+  "FreezePath": {
+    "sha256": "18668afe41c1c7e81094da6b3956d517b8679d4df00a78ffcd675d6b09d8b712",
+    "theorems": [
+      "connect",
+      "parity"
+    ]
+  },
+  "FreezeCycle": {
+    "sha256": "49bdc6066d8c624a9e1ba59888fcd97db4877fe1c830644be5ca8aa85655cb5a",
+    "theorems": [
+      "close",
+      "hits",
+      "between"
+    ]
+  },
+  "FreezeRing": {
+    "sha256": "a10b30f59ed3bc5f8d52f61fddb609376b6fc195e4ce9b6180b5f4c47858a92f",
+    "theorems": [
+      "ring"
+    ]
+  },
+  "FreezeLocal": {
+    "sha256": "817303cde799adc75cec042443a6195faa42fc44c2af8ef16522c6ee42d6bc22",
+    "theorems": [
+      "armStable",
+      "armSub",
+      "localPivot"
+    ]
+  },
+  "FreezeSpine": {
+    "sha256": "0079b60ccac7ab166412ce1e9f44a8916d3ee587033786d15eb3fd2849a3fbf6",
+    "theorems": [
+      "inBand",
+      "shared"
+    ]
+  },
+  "FreezeTogether": {
+    "sha256": "8d75e2be69566aaf9a28a56687beea30851633126ab6ee4e573e6e0667694472",
+    "theorems": [
+      "together",
+      "simultaneous"
+    ]
+  },
+  "FreezeMax": {
+    "sha256": "87a0fdea7a6e35b445afa6d6089af860a08f1bc519b6568d0b90f915aa2851c3",
+    "theorems": [
+      "enlarge",
+      "extra",
+      "omitWin",
+      "commonCore"
+    ]
+  },
+  "FreezeLaw": {
+    "sha256": "052b680610e5b306cd0a5e41f69f3d3dc59ec58ad22011285c91e0d89ae28370",
+    "theorems": [
+      "sixIff",
+      "restoreIff",
+      "reverseCycle"
+    ]
+  },
+  "FreezeBlock": {
+    "sha256": "9b47d52c49d5a22e9bae3380d26b42f47f1f9c41874c32379a53ce7ca9e00a2b",
+    "theorems": [
+      "coverIff",
+      "blockedWin",
+      "avoids"
+    ]
+  },
+  "FreezeFinal": {
+    "sha256": "265578fb32a8b523acf911017ccef20d437993588e0db6d63143638bb6e8e5de",
+    "theorems": [
+      "maximalFamily"
+    ]
+  },
+  "FreezeQuota": {
+    "sha256": "69c781f593714e4dafbbc62516e447c44049b0506686ccef9c275357e7db634a",
+    "theorems": [
+      "uniqueStop",
+      "quota"
+    ]
+  },
+  "FreezeCount": {
+    "sha256": "3caab82abedaaaa1af58a45a20bf1e9d34c1843f6d3ecbefe6b614b701bb92ba",
+    "theorems": [
+      "stableQuota",
+      "triangleQuota",
+      "deficitWin"
+    ]
+  }
+}
