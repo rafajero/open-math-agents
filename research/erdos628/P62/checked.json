@@ -1,0 +1,160 @@
+{
+  "TrioBlock": {
+    "sha256": "6e6ee72921d66759391ba3441563f4b0fbb28d99b7049be50fe7e44cd9182a14",
+    "theorems": [
+      "invariant",
+      "slack",
+      "extendFull"
+    ]
+  },
+  "TrioTest": {
+    "sha256": "f51f1cec9df02fa10c59c3c862170843ac95c890db21dd99cb706808f04a46fd",
+    "theorems": [
+      "test",
+      "exactStops"
+    ]
+  },
+  "TrioHits": {
+    "sha256": "f6a26f0c63d54b624ca0a772af5d854677ad1aa82fb4663008be03eb3fe5c903",
+    "theorems": [
+      "gather",
+      "many"
+    ]
+  },
+  "TrioPick": {
+    "sha256": "6d91a67aac59412152315ff921e1df9f54fc186bc94dedaa2d6a3a42ef774121",
+    "theorems": [
+      "third",
+      "offBase",
+      "pick"
+    ]
+  },
+  "TrioWindow": {
+    "sha256": "53b14a1bcd2761a8dd25deb802ffbdc90676d56c125855e0c09516fd33dfb223",
+    "theorems": [
+      "rankThree",
+      "chooseWindow"
+    ]
+  },
+  "TrioShape": {
+    "sha256": "0f50d35e285c26d1cc0a17da0e8d01fd401201b2772d8ba222836601d110774b",
+    "theorems": [
+      "mark",
+      "coord",
+      "close"
+    ]
+  },
+  "TrioStar": {
+    "sha256": "4762125304f82013438a4b3209ee48cb32d202007e481e2c8ea8e6c296215070",
+    "theorems": [
+      "commonEdge",
+      "fibre"
+    ]
+  },
+  "TrioPrivate": {
+    "sha256": "2951c0b9454167e27a8404f765c0790517edba44fcf69b0e10f041a68870917c",
+    "theorems": [
+      "movePalette",
+      "fourVisible",
+      "fourExact",
+      "forced"
+    ]
+  },
+  "TrioCost": {
+    "sha256": "5cb20533b22f490a560c55dc19f565d2150ce365d400bc4db95780a1c5b4c052",
+    "theorems": [
+      "uniqueWitness",
+      "fibreCost"
+    ]
+  },
+  "TrioSum": {
+    "sha256": "e89f19363bc790a3c0c091cae2beb1b2c914b621311906722f48e120acfa18de",
+    "theorems": [
+      "weightOf",
+      "aggregate"
+    ]
+  },
+  "TrioGlobal": {
+    "sha256": "38d0639c01dbe5105571dafc54c79f27c190c073563d350f8452f0d496e80e0a",
+    "theorems": [
+      "globalBound",
+      "necessary"
+    ]
+  },
+  "TrioOuter": {
+    "sha256": "008ae829bec75745f58175c55ce283f11e5885d294b8a4fdcf75089a64eca278",
+    "theorems": [
+      "sideLarge",
+      "baseline",
+      "sides"
+    ]
+  },
+  "TrioMass": {
+    "sha256": "0b206952530342ee826ed4f7fc02096a846c91017fd173930c627ed761f08d9a",
+    "theorems": [
+      "lower",
+      "pressure",
+      "minimumPressure"
+    ]
+  },
+  "TrioFar": {
+    "sha256": "a9cd87a347f188d8685798dde721248ea4630d6d6b686686be28f195ae1b29e3",
+    "theorems": [
+      "farFamily"
+    ]
+  },
+  "TrioShare": {
+    "sha256": "1438badddec95f0ea936aae09d61ff9df36c69e9342d1e600c2acba60408ec4c",
+    "theorems": [
+      "commonFive",
+      "shareAt"
+    ]
+  },
+  "TrioFees": {
+    "sha256": "0485468cf66048d8745e163fad05fe8a542e7aee8037a09288635af0ca0deb93",
+    "theorems": [
+      "feeSum",
+      "internal",
+      "largePair"
+    ]
+  },
+  "TrioTotal": {
+    "sha256": "fe47798ee5b941fdb30106c6c23753a89dfc79321460421990101476be3ea16e",
+    "theorems": [
+      "charge",
+      "totalBound",
+      "countAt"
+    ]
+  },
+  "TrioSignature": {
+    "sha256": "8599e0fcc5dbdb6ef9f6f844dab2d4a8e9715dce720049a8a91ac42422b7fb45",
+    "theorems": [
+      "realized",
+      "signatureBound"
+    ]
+  },
+  "TrioMerge": {
+    "sha256": "0d56ba43a75ed4fe5541b1e9d9782fd39cac4c2aa8420dd6e356be4fd4c3714d",
+    "theorems": [
+      "separated",
+      "distinctAt"
+    ]
+  },
+  "TrioScore": {
+    "sha256": "a16241ab15a999a5425586a893e6f52d26524556935355025c933087a5fafc6c",
+    "theorems": [
+      "scoreBound",
+      "largeScore"
+    ]
+  },
+  "TrioPivot": {
+    "sha256": "ebc763d4478d49d31e4bdb87d166ec0be2661a6876dc6c581b54b2b5d503c393",
+    "theorems": [
+      "pivot",
+      "everyEdge",
+      "minimumEdge",
+      "twentySix",
+      "sufficient"
+    ]
+  }
+}

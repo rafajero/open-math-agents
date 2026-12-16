@@ -1,0 +1,394 @@
+[
+ {
+  "deleted": 0,
+  "colors": [
+   null,
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   4,
+   0,
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "neighbors": [
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 1,
+  "colors": [
+   4,
+   null,
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   4,
+   0,
+   0,
+   1,
+   2,
+   3
+  ],
+  "neighbors": [
+   7,
+   10,
+   11,
+   12,
+   13
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 2,
+  "colors": [
+   3,
+   4,
+   null,
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   4,
+   0,
+   0,
+   1,
+   2
+  ],
+  "neighbors": [
+   7,
+   8,
+   11,
+   12,
+   13
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 3,
+  "colors": [
+   3,
+   3,
+   4,
+   null,
+   0,
+   1,
+   2,
+   2,
+   3,
+   4,
+   4,
+   0,
+   0,
+   1
+  ],
+  "neighbors": [
+   7,
+   8,
+   9,
+   12,
+   13
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 4,
+  "colors": [
+   2,
+   3,
+   3,
+   4,
+   null,
+   0,
+   1,
+   1,
+   2,
+   3,
+   4,
+   4,
+   0,
+   0
+  ],
+  "neighbors": [
+   7,
+   8,
+   9,
+   10,
+   13
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 5,
+  "colors": [
+   1,
+   2,
+   3,
+   3,
+   4,
+   null,
+   0,
+   0,
+   1,
+   2,
+   3,
+   4,
+   4,
+   0
+  ],
+  "neighbors": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 6,
+  "colors": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   4,
+   null,
+   0,
+   0,
+   1,
+   2,
+   3,
+   4,
+   4
+  ],
+  "neighbors": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 7,
+  "colors": [
+   4,
+   4,
+   3,
+   2,
+   1,
+   0,
+   0,
+   null,
+   4,
+   3,
+   3,
+   2,
+   1,
+   0
+  ],
+  "neighbors": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 8,
+  "colors": [
+   0,
+   4,
+   4,
+   3,
+   2,
+   1,
+   0,
+   0,
+   null,
+   4,
+   3,
+   3,
+   2,
+   1
+  ],
+  "neighbors": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 9,
+  "colors": [
+   0,
+   0,
+   4,
+   4,
+   3,
+   2,
+   1,
+   1,
+   0,
+   null,
+   4,
+   3,
+   3,
+   2
+  ],
+  "neighbors": [
+   0,
+   3,
+   4,
+   5,
+   6
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 10,
+  "colors": [
+   1,
+   0,
+   0,
+   4,
+   4,
+   3,
+   2,
+   2,
+   1,
+   0,
+   null,
+   4,
+   3,
+   3
+  ],
+  "neighbors": [
+   0,
+   1,
+   4,
+   5,
+   6
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 11,
+  "colors": [
+   2,
+   1,
+   0,
+   0,
+   4,
+   4,
+   3,
+   3,
+   2,
+   1,
+   0,
+   null,
+   4,
+   3
+  ],
+  "neighbors": [
+   0,
+   1,
+   2,
+   5,
+   6
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 12,
+  "colors": [
+   3,
+   2,
+   1,
+   0,
+   0,
+   4,
+   4,
+   3,
+   3,
+   2,
+   1,
+   0,
+   null,
+   4
+  ],
+  "neighbors": [
+   0,
+   1,
+   2,
+   3,
+   6
+  ],
+  "proper": true,
+  "rainbow": true
+ },
+ {
+  "deleted": 13,
+  "colors": [
+   4,
+   3,
+   2,
+   1,
+   0,
+   0,
+   4,
+   4,
+   3,
+   3,
+   2,
+   1,
+   0,
+   null
+  ],
+  "neighbors": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "proper": true,
+  "rainbow": true
+ }
+]
