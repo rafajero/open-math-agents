@@ -1,0 +1,340 @@
+def BurrP1.Twin.Spine.Multi.Seven.Window : {k : ℕ} → ℕ → ℕ → ℕ → ℕ → Digraph (Fin k) → Prop :=
+fun {k} c t b r T =>
+  ∃ e a w,
+    Function.Injective a ∧
+      Function.Surjective w ∧
+        (∀ (z : Fin t), ↑(a z) < r) ∧ ∀ (x y : Fin k), T.Adj x y → Edge (fun z => (a z).succ) Fin.elim0 w (e y) (e x)
+def BurrP1.Twin.Spine.Multi.Window : {c t d : ℕ} → ℕ → (Fin t → Fin c) → (Fin d → Fin c) → Prop :=
+fun {c t d} b a u => (Gates a ∨ Shifted a u) ∧ Band (Budget c t d b) a u
+def BurrP1.Twin.Spine.Multi.Seven.Entry : {V : Type} →
+  [DecidableEq V] → (A : V → V → Prop) → [DecidableRel A] → Finset V → Finset V → Finset V → V → Prop :=
+fun {V} [DecidableEq V] A [DecidableRel A] Z F U x =>
+  ∃ n,
+    (n = 5 ∨ n = 6) ∧
+      (n = 5 → 1 ≤ (BurrP1.Twin.inc A F x).card) ∧
+        ∃ p,
+          Function.Injective p ∧
+            (∀ (i : Fin n), p i ∈ Z \ F ∧ p i ∉ U ∧ 2 ≤ (BurrP1.Twin.inc A F (p i)).card) ∧
+              (∀ (i j : Fin n), ↑i + 1 = ↑j → A (p i) (p j)) ∧ ∀ (i : Fin n), ↑i + 1 = n → A (p i) x
+def BurrP1.Twin.Spine.Multi.Seven.OpenTail : {V : Type} →
+  [DecidableEq V] →
+    (A : V → V → Prop) → [DecidableRel A] → Finset V → V → ℕ → (c n : ℕ) → n = 5 ∨ n = 6 → 7 ≤ c → Prop :=
+fun {V} [DecidableEq V] A [DecidableRel A] U x b c n hn hc =>
+  ∃ z ∈ U,
+    b + c ≤ (BurrP1.Twin.out A U z).card + n ∧
+      ∃ q,
+        Function.Injective q ∧
+          (∀ (i : Fin (c - n)), q i ∈ U) ∧
+            (∀ (i j : Fin (c - n)), ↑i + 1 = ↑j → A (q i) (q j)) ∧
+              q ⟨0, ⋯⟩ = x ∧ z ∉ Finset.image q Finset.univ ∧ A z (q ⟨6 - n, ⋯⟩)
+def BurrP1.Twin.Spine.Multi.Seven.Fault : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (A : V → V → Prop) → [DecidableRel A] → ℕ → ℕ → Finset V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] A [DecidableRel A] c b U =>
+  Seven.Residual A c b U ∧
+    2 * (b + c - 1) < U.card ∧
+      (∃ x ∈ U, (BurrP1.Twin.inc A U x).card + 1 = b + c - 1 ∧ (BurrP1.Twin.out A U x).card = b + c - 1) ∧
+        ∀ x ∈ U,
+          (BurrP1.Twin.inc A U x).card + 1 = b + c - 1 →
+            ∀ (hc : 7 ≤ c), ¬∀ (n : ℕ) (hn : n = 5 ∨ n = 6), OpenTail A U x b c n hn hc
+def BurrP1.Twin.Spine.Multi.Seven.Pass : {V : Type} → [Fintype V] → (A : V → V → Prop) → [DecidableRel A] → ℕ → Prop :=
+fun {V} [Fintype V] A [DecidableRel A] D =>
+  (Seven.pool A D).card ≤ 2 * D ∨
+    (level A D (Seven.pool A D)).card ≤ D ∨ ∀ x ∈ Seven.pool A D, (BurrP1.Twin.out A (Seven.pool A D) x).card < D
+@extract : ∀ {V : Type} [inst : DecidableEq V] (A : V → V → Prop) [inst_1 : DecidableRel A] (Z F U : Finset V)
+  (f : V → ℕ),
+  Valid A (Z \ F) (credit A F) 7 f →
+    (∀ z ∈ U, f z = 0) →
+      ∀ (x y : V), A y x → (BurrP1.Twin.inc A F x).card ≤ 1 → f y + (BurrP1.Twin.inc A F x).card = 6 → Entry A Z F U x
+'BurrP1.Twin.Spine.Multi.Seven.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@funded : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (A : V → V → Prop) [inst_2 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b : ℕ} (Z F : Finset V) (a : Fin 2 → Fin c) (hc : 0 < c),
+      Function.Injective a →
+        (∀ (z : Fin 2), ↑(a z) < 7) →
+          (∀ v ∈ Z \ F, c + b + 2 ≤ (BurrP1.Twin.inc A Finset.univ v).card) →
+            SpinePath A (Z \ F) (credit A F) 7 c → Multi.Ready A F b a hc
+'BurrP1.Twin.Spine.Multi.Seven.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@access : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (A : V → V → Prop) [inst_2 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b : ℕ} (Z F : Finset V) (a : Fin 2 → Fin c) (hc : 0 < c),
+      Function.Injective a →
+        (∀ (z : Fin 2), ↑(a z) < 7) →
+          (∀ v ∈ Z \ F, c + b + 2 ≤ (BurrP1.Twin.inc A Finset.univ v).card) →
+            (∀ x ∉ F, (BurrP1.Twin.out A Finset.univ x).card ≤ b + c - 1) →
+              ¬BurrP1.Density.colours A Z (2 * (b + c - 1) + 5) →
+                BurrP1.Density.colours A F (c + 2 * (2 + b)) →
+                  Multi.Ready A F b a hc ∨
+                    ∃ U ⊆ Z \ F,
+                      U.Nonempty ∧
+                        ∀ x ∈ U,
+                          2 * (b + c - 1) ≤ (BurrP1.Twin.inc A U x).card + (BurrP1.Twin.out A Finset.univ x).card + 1 ∧
+                            ((BurrP1.Twin.inc A U x).card + 1 = b + c - 1 → Entry A Z F U x)
+'BurrP1.Twin.Spine.Multi.Seven.access' depends on axioms: [propext, Classical.choice, Quot.sound]
+@startWith : ∀ {V : Type} [inst : DecidableEq V] (A : V → V → Prop) {n : ℕ} (x : V) (p : Fin n → V),
+  Function.Injective p →
+    (∀ (i j : Fin n), ↑i + 1 = ↑j → A (p i) (p j)) →
+      x ∉ Finset.image p Finset.univ →
+        (∀ (i : Fin n), ↑i = 0 → A x (p i)) →
+          ∃ q,
+            Function.Injective q ∧
+              (∀ (i j : Fin (n + 1)), ↑i + 1 = ↑j → A (q i) (q j)) ∧ q 0 = x ∧ ∀ (i : Fin n), q i.succ = p i
+'BurrP1.Twin.Spine.Multi.Seven.startWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+@longLoop : ∀ {V : Type} [DecidableEq V] (A : V → V → Prop) [inst : DecidableRel A] {m : ℕ} (U : Finset V),
+  U.Nonempty →
+    0 < m →
+      (∀ x ∈ U, m ≤ (BurrP1.Twin.inc A U x).card) →
+        ∃ n,
+          m ≤ n ∧
+            ∃ p,
+              Function.Injective p ∧
+                (∀ (i : Fin n), p i ∈ U) ∧
+                  (∀ (i j : Fin n), ↑i + 1 = ↑j → A (p i) (p j)) ∧ ∀ (i j : Fin n), ↑i + 1 = n → ↑j = 0 → A (p i) (p j)
+'BurrP1.Twin.Spine.Multi.Seven.longLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@loopStarts : ∀ {V : Type} [DecidableEq V] (A : V → V → Prop) [inst : DecidableRel A] {l : ℕ} (U : Finset V),
+  U.Nonempty →
+    ∀ (hl : 0 < l),
+      (∀ x ∈ U, l ≤ (BurrP1.Twin.inc A U x).card) →
+        ∃ S ⊆ U,
+          S.Nonempty ∧
+            ∀ v ∈ S,
+              ∃ p,
+                Function.Injective p ∧
+                  (∀ (i : Fin l), p i ∈ S) ∧ (∀ (i j : Fin l), ↑i + 1 = ↑j → A (p i) (p j)) ∧ p ⟨0, hl⟩ = v
+'BurrP1.Twin.Spine.Multi.Seven.loopStarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@closedStarts : ∀ {V : Type} [DecidableEq V] (A : V → V → Prop) [inst : DecidableRel A] (U : Finset V),
+  U.Nonempty →
+    ∀ (l : ℕ) (hl : 0 < l),
+      (∀ x ∈ U, l ≤ (BurrP1.Twin.inc A U x).card) →
+        ∃ S ⊆ U,
+          S.Nonempty ∧
+            (∀ v ∈ S, BurrP1.Twin.inc A U v ⊆ S) ∧
+              ∀ v ∈ S,
+                ∃ p,
+                  Function.Injective p ∧
+                    (∀ (i : Fin l), p i ∈ S) ∧ (∀ (i j : Fin l), ↑i + 1 = ↑j → A (p i) (p j)) ∧ p ⟨0, hl⟩ = v
+'BurrP1.Twin.Spine.Multi.Seven.closedStarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@startSet : ∀ {V : Type} [DecidableEq V] (A : V → V → Prop) [inst : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ (U : Finset V),
+      U.Nonempty →
+        ∀ (m : ℕ),
+          (∀ x ∈ U, m ≤ (BurrP1.Twin.inc A U x).card) →
+            ∀ (l : ℕ) (hl : 0 < l),
+              l ≤ m →
+                ∃ S ⊆ U,
+                  2 * m + 1 ≤ S.card ∧
+                    ∀ v ∈ S,
+                      ∃ p,
+                        Function.Injective p ∧
+                          (∀ (i : Fin l), p i ∈ S) ∧ (∀ (i j : Fin l), ↑i + 1 = ↑j → A (p i) (p j)) ∧ p ⟨0, hl⟩ = v
+'BurrP1.Twin.Spine.Multi.Seven.startSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@walkFrom : ∀ {V : Type} [DecidableEq V] (A : V → V → Prop) [inst : DecidableRel A] (U : Finset V),
+  ∀ x ∈ U,
+    ∀ (l : ℕ) (hl : 0 < l),
+      (∀ y ∈ U, l ≤ (BurrP1.Twin.out A U y).card) →
+        ∃ q,
+          Function.Injective q ∧
+            (∀ (i : Fin l), q i ∈ U) ∧ (∀ (i j : Fin l), ↑i + 1 = ↑j → A (q i) (q j)) ∧ q ⟨0, hl⟩ = x
+'BurrP1.Twin.Spine.Multi.Seven.walkFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@avoidPairMore : ∀ {V : Type} [inst : DecidableEq V] (A : V → V → Prop) [inst_1 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b n : ℕ} [inst_2 : Fintype V] (U : Finset V) (x z : V),
+      x ∈ U →
+        z ∈ U →
+          z ≠ x →
+            ∀ (hn : n = 5 ∨ n = 6) (hc : 7 ≤ c),
+              Gap A (b + c - 1) U →
+                ∀ (hb : 2 ≤ b) {e : ℕ},
+                  U.card ≤ 2 * (b + c - 1) + e →
+                    ∀ (five : n = 5 → 4 + e ≤ (BurrP1.Twin.out A U x ∩ BurrP1.Twin.out A U z).card)
+                      (six : n = 6 → A z x ∧ 5 + e ≤ (BurrP1.Twin.out A U x).card),
+                      ∃ q,
+                        Function.Injective q ∧
+                          (∀ (i : Fin (c - n)), q i ∈ U) ∧
+                            (∀ (i j : Fin (c - n)), ↑i + 1 = ↑j → A (q i) (q j)) ∧
+                              q ⟨0, ⋯⟩ = x ∧ z ∉ Finset.image q Finset.univ ∧ A z (q ⟨6 - n, ⋯⟩)
+'BurrP1.Twin.Spine.Multi.Seven.avoidPairMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+@avoidPair : ∀ {V : Type} [inst : DecidableEq V] (A : V → V → Prop) [inst_1 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b n : ℕ} [inst_2 : Fintype V] (U : Finset V) (x z : V),
+      x ∈ U →
+        z ∈ U →
+          z ≠ x →
+            ∀ (hn : n = 5 ∨ n = 6) (hc : 7 ≤ c),
+              Gap A (b + c - 1) U →
+                ∀ (hb : 2 ≤ b),
+                  U.card ≤ 2 * (b + c - 1) →
+                    ∀ (five : n = 5 → 4 ≤ (BurrP1.Twin.out A U x ∩ BurrP1.Twin.out A U z).card)
+                      (six : n = 6 → A z x ∧ 5 ≤ (BurrP1.Twin.out A U x).card),
+                      ∃ q,
+                        Function.Injective q ∧
+                          (∀ (i : Fin (c - n)), q i ∈ U) ∧
+                            (∀ (i j : Fin (c - n)), ↑i + 1 = ↑j → A (q i) (q j)) ∧
+                              q ⟨0, ⋯⟩ = x ∧ z ∉ Finset.image q Finset.univ ∧ A z (q ⟨6 - n, ⋯⟩)
+'BurrP1.Twin.Spine.Multi.Seven.avoidPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@buildMixed : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (A : V → V → Prop) [inst_2 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b : ℕ} (p : Fin c → V),
+      Function.Injective p →
+        (∀ (i j : Fin c), ↑i + 1 = ↑j → A (p i) (p j)) →
+          (∀ (i : Fin c), c + b + 2 ≤ (BurrP1.Twin.inc A Finset.univ (p i)).card) →
+            ∀ (a : Fin 2 → Fin c) (w : Fin b → Fin 2),
+              Function.Surjective w →
+                ∀ (g : Fin 2 → V),
+                  Function.Injective g →
+                    (∀ (z : Fin 2), A (g z) (p (a z)) ∧ g z ∉ Finset.image p Finset.univ) →
+                      (∀ (z : Fin 2), b ≤ (BurrP1.Twin.out A Finset.univ (g z) \ Finset.image p Finset.univ).card) →
+                        Placed A a w
+'BurrP1.Twin.Spine.Multi.Seven.buildMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixedPair : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (A : V → V → Prop) [inst_2 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b : ℕ} (p : Fin c → V),
+      Function.Injective p →
+        (∀ (i j : Fin c), ↑i + 1 = ↑j → A (p i) (p j)) →
+          (∀ (i : Fin c), c + b + 2 ≤ (BurrP1.Twin.inc A Finset.univ (p i)).card) →
+            ∀ (a : Fin 2 → Fin c),
+              Function.Injective a →
+                (∀ (j : Fin 2), ↑(a j) < 7) →
+                  ∀ (w : Fin b → Fin 2),
+                    Function.Surjective w →
+                      ∀ (F : Finset V),
+                        BurrP1.Twin.Thirteen.Expand (BurrP1.Twin.Thirteen.flip A) (b + c - 1) 2 F →
+                          (∀ (i : Fin c), p i ∉ F) →
+                            (∀ (i : Fin c),
+                                ↑i < 6 →
+                                  1 ≤ (BurrP1.Twin.inc A F (p i)).card ∧
+                                    (↑i < 5 → 2 ≤ (BurrP1.Twin.inc A F (p i)).card)) →
+                              ∀ z ∉ F,
+                                z ∉ Finset.image p Finset.univ →
+                                  (∀ (i : Fin c), ↑i = 6 → A z (p i)) →
+                                    b ≤ (BurrP1.Twin.out A Finset.univ z \ Finset.image p Finset.univ).card →
+                                      Placed A a w
+'BurrP1.Twin.Spine.Multi.Seven.mixedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@joinPair : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (A : V → V → Prop) [inst_2 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b n : ℕ} (Z F U : Finset V),
+      U ⊆ Z \ F →
+        ∀ (hc : 7 ≤ c) (hn : n = 5 ∨ n = 6) (a : Fin 2 → Fin c),
+          Function.Injective a →
+            (∀ (j : Fin 2), ↑(a j) < 7) →
+              ∀ (w : Fin b → Fin 2),
+                Function.Surjective w →
+                  BurrP1.Twin.Thirteen.Expand (BurrP1.Twin.Thirteen.flip A) (b + c - 1) 2 F →
+                    (∀ v ∈ Z \ F, c + b + 2 ≤ (BurrP1.Twin.inc A Finset.univ v).card) →
+                      ∀ (x : V) (one : n = 5 → 1 ≤ (BurrP1.Twin.inc A F x).card) (p : Fin n → V),
+                        Function.Injective p →
+                          (∀ (i : Fin n), p i ∈ Z \ F ∧ p i ∉ U ∧ 2 ≤ (BurrP1.Twin.inc A F (p i)).card) →
+                            (∀ (i j : Fin n), ↑i + 1 = ↑j → A (p i) (p j)) →
+                              (∀ (i : Fin n), ↑i + 1 = n → A (p i) x) →
+                                ∀ (q : Fin (c - n) → V),
+                                  Function.Injective q →
+                                    (∀ (i : Fin (c - n)), q i ∈ U) →
+                                      (∀ (i j : Fin (c - n)), ↑i + 1 = ↑j → A (q i) (q j)) →
+                                        q ⟨0, ⋯⟩ = x →
+                                          ∀ z ∈ U,
+                                            z ∉ Finset.image q Finset.univ →
+                                              A z (q ⟨6 - n, ⋯⟩) →
+                                                b + c ≤ (BurrP1.Twin.out A U z).card + n → Placed A a w
+'BurrP1.Twin.Spine.Multi.Seven.joinPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@budgetU : ∀ {V : Type} [inst : Fintype V] (A : V → V → Prop) [inst_1 : DecidableRel A] {D : ℕ} (U : Finset V),
+  Gap A D U → ∑ x ∈ U, (D - (BurrP1.Twin.out A U x).card) ≤ U.card
+'BurrP1.Twin.Spine.Multi.Seven.budgetU' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fewPoor : ∀ {V : Type} [inst : Fintype V] (A : V → V → Prop) [inst_1 : DecidableRel A] {D : ℕ} (U : Finset V),
+  Gap A D U → 5 * {x ∈ U | (BurrP1.Twin.out A U x).card + 4 < D}.card ≤ U.card
+'BurrP1.Twin.Spine.Multi.Seven.fewPoor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@richIn : ∀ {V : Type} [inst : Fintype V] (A : V → V → Prop) [inst_1 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {D : ℕ} (U : Finset V),
+      Gap A D U → 8 ≤ D → U.card ≤ 2 * D → ∀ x ∈ U, ∃ z ∈ U, z ≠ x ∧ A z x ∧ D ≤ (BurrP1.Twin.out A U z).card + 4
+'BurrP1.Twin.Spine.Multi.Seven.richIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@crossing : ∀ {V : Type} (A : V → V → Prop) [inst : DecidableRel A] (U T : Finset V),
+  ∑ x ∈ U, (BurrP1.Twin.out A T x).card = ∑ y ∈ T, (BurrP1.Twin.inc A U y).card
+'BurrP1.Twin.Spine.Multi.Seven.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@commonFour : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (A : V → V → Prop) [inst_2 : DecidableRel A]
+  {D : ℕ} (U : Finset V),
+  Gap A D U →
+    8 ≤ D →
+      U.card ≤ 2 * D →
+        ∀ x ∈ U,
+          (BurrP1.Twin.out A U x).card = D →
+            ∃ z ∈ U,
+              z ≠ x ∧ 4 ≤ (BurrP1.Twin.out A U x ∩ BurrP1.Twin.out A U z).card ∧ D ≤ (BurrP1.Twin.out A U z).card + 4
+'BurrP1.Twin.Spine.Multi.Seven.commonFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+@splitDegree : ∀ {V : Type} [inst : Fintype V] (A : V → V → Prop) [inst_1 : DecidableRel A] {D : ℕ} (U : Finset V),
+  Gap A D U →
+    (∀ x ∈ U, D ≤ (BurrP1.Twin.inc A U x).card ∧ D ≤ (BurrP1.Twin.out A U x).card) ∨
+      (∃ x ∈ U, (BurrP1.Twin.inc A U x).card + 1 = D ∧ (BurrP1.Twin.out A U x).card = D) ∨
+        ∃ x ∈ U, (BurrP1.Twin.inc A U x).card + 1 = D ∧ ∀ y ∈ U, D ≤ (BurrP1.Twin.out A U y).card + 1
+'BurrP1.Twin.Spine.Multi.Seven.splitDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Seven.route : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (A : V → V → Prop) [inst_2 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b : ℕ} (a : Fin 2 → Fin c) (w : Fin b → Fin 2),
+      0 < c →
+        Function.Injective a →
+          Function.Surjective w →
+            (∀ (z : Fin 2), ↑(a z) < 7) →
+              ↑(2 * (c + 2 + b + 1) - 2) ≤ (SimpleGraph.fromRel A).chromaticNumber →
+                Placed A a w ∨
+                  ∃ Z F U,
+                    BurrP1.Twin.Thirteen.Expand (BurrP1.Twin.Thirteen.flip A) (b + c - 1) 2 F ∧
+                      (∀ v ∈ Z \ F, c + b + 2 ≤ (BurrP1.Twin.inc A Finset.univ v).card) ∧ Reached A Z F U (b + c - 1)
+'BurrP1.Twin.Spine.Multi.Seven.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+@withTail : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (A : V → V → Prop) [inst_2 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b : ℕ} (Z F U : Finset V) (a : Fin 2 → Fin c) (w : Fin b → Fin 2) (hc : 7 ≤ c),
+      Function.Injective a →
+        Function.Surjective w →
+          (∀ (z : Fin 2), ↑(a z) < 7) →
+            BurrP1.Twin.Thirteen.Expand (BurrP1.Twin.Thirteen.flip A) (b + c - 1) 2 F →
+              (∀ v ∈ Z \ F, c + b + 2 ≤ (BurrP1.Twin.inc A Finset.univ v).card) →
+                Reached A Z F U (b + c - 1) →
+                  ∀ x ∈ U,
+                    (BurrP1.Twin.inc A U x).card + 1 = b + c - 1 →
+                      (∀ (n : ℕ) (hn : n = 5 ∨ n = 6), OpenTail A U x b c n hn hc) → Placed A a w
+'BurrP1.Twin.Spine.Multi.Seven.withTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@easyTail : ∀ {V : Type} [inst : DecidableEq V] (A : V → V → Prop) [inst_1 : DecidableRel A] {c b n : ℕ} (U : Finset V),
+  ∀ x ∈ U,
+    2 ≤ b →
+      ∀ (hc : 7 ≤ c) (hn : n = 5 ∨ n = 6),
+        (∀ y ∈ U, b + c - 1 ≤ (BurrP1.Twin.inc A U y).card + 1 ∧ b + c - 1 ≤ (BurrP1.Twin.out A U y).card + 1) →
+          OpenTail A U x b c n hn hc
+'BurrP1.Twin.Spine.Multi.Seven.easyTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@shortTail : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (A : V → V → Prop) [inst_2 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b n : ℕ} (U : Finset V),
+      Gap A (b + c - 1) U →
+        2 ≤ b →
+          ∀ (hc : 7 ≤ c) (hn : n = 5 ∨ n = 6),
+            U.card ≤ 2 * (b + c - 1) → ∀ x ∈ U, (BurrP1.Twin.out A U x).card = b + c - 1 → OpenTail A U x b c n hn hc
+'BurrP1.Twin.Spine.Multi.Seven.shortTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@narrow : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (A : V → V → Prop) [inst_2 : DecidableRel A],
+  (∀ (x y : V), A x y → ¬A y x) →
+    ∀ {c b : ℕ} (a : Fin 2 → Fin c) (w : Fin b → Fin 2),
+      0 < c →
+        Function.Injective a →
+          Function.Surjective w →
+            (∀ (z : Fin 2), ↑(a z) < 7) →
+              ↑(2 * (c + 2 + b + 1) - 2) ≤ (SimpleGraph.fromRel A).chromaticNumber → Placed A a w ∨ ∃ U, Fault A c b U
+'BurrP1.Twin.Spine.Multi.Seven.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@forcesMore : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {c b k : ℕ} (D : Digraph V),
+  ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+    ∀ (T : Digraph (Fin k)),
+      Seven.Window c 2 b 7 T →
+        ¬ContainsSubdigraph D T →
+          ∀ (E : Digraph V),
+            (∀ (x y : V), E.Adj x y → ¬E.Adj y x) →
+              (∀ (x y : V), E.Adj x y → D.Adj y x) →
+                SimpleGraph.fromRel E.Adj = SimpleGraph.fromRel D.Adj →
+                  (SimpleGraph.fromRel D.Adj).chromaticNumber = ↑(2 * k - 2) ∧
+                    ¬Pass E.Adj (k - 4) ∧
+                      ∃ U, Fault E.Adj c b U ∧ 2 * (k - 4) + 1 ≤ U.card ∧ k - 4 + 1 ≤ (level E.Adj (k - 4) U).card
+'BurrP1.Twin.Spine.Multi.Seven.forcesMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+@nextScreen : ∀ {V : Type} [inst : Fintype V] [DecidableEq V] {c b k : ℕ} (D : Digraph V),
+  ↑(2 * k - 2) ≤ (SimpleGraph.fromRel D.Adj).chromaticNumber →
+    ∀ (T : Digraph (Fin k)),
+      Seven.Window c 2 b 7 T →
+        ∀ (E : Digraph V),
+          (∀ (x y : V), E.Adj x y → ¬E.Adj y x) →
+            (∀ (x y : V), E.Adj x y → D.Adj y x) →
+              SimpleGraph.fromRel E.Adj = SimpleGraph.fromRel D.Adj → Pass E.Adj (k - 4) → ContainsSubdigraph D T
+'BurrP1.Twin.Spine.Multi.Seven.nextScreen' depends on axioms: [propext, Classical.choice, Quot.sound]
