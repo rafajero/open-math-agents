@@ -1,0 +1,70 @@
+{
+  "graph_order": 31,
+  "domain": 23,
+  "all_partitions": 23713820,
+  "blocked_anchor": 21506358,
+  "single_other_without_anchor": 1121997,
+  "neighbour_colours_of_anchor": {
+    "2": 24,
+    "3": 15619,
+    "4": 1106354
+  },
+  "single_other_after_reinsertion": 1137664,
+  "individual_critical_points": [
+    0,
+    3,
+    7,
+    10,
+    15,
+    18,
+    22,
+    25
+  ],
+  "extension_order": 375,
+  "extended_critical_points": [
+    89,
+    180,
+    272,
+    363,
+    456,
+    547,
+    639,
+    730
+  ],
+  "partitions_other": 1085465,
+  "nonempty_bins": 150,
+  "augmented_order": 747,
+  "augmented_restoration": 387,
+  "rows_h_common_private": [
+    [
+      180,
+      12,
+      0
+    ],
+    [
+      272,
+      12,
+      0
+    ],
+    [
+      363,
+      6,
+      0
+    ],
+    [
+      456,
+      12,
+      0
+    ],
+    [
+      547,
+      6,
+      0
+    ],
+    [
+      639,
+      6,
+      0
+    ]
+  ]
+}
