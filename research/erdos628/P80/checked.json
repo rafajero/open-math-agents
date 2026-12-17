@@ -1,0 +1,76 @@
+{
+  "Binary80": {
+    "sha256": "6a0b79c432ddd1d5383858872b973dd9e1ec4eb61a7260264801af5fff573f8a",
+    "theorems": [
+      "bit",
+      "binary"
+    ]
+  },
+  "Cost80": {
+    "sha256": "fe03a4c06c82d9761c94585b30199887c39b9a4cd93aa914d3582e20242b2301",
+    "theorems": [
+      "cost",
+      "commonCost",
+      "exactParts",
+      "oneSide"
+    ]
+  },
+  "Hit80": {
+    "sha256": "ec9f15e32e01b03d56c7b75355b02ec0ae8bcce59f1c03a219a189f0f0d7f862",
+    "theorems": [
+      "both",
+      "noTriangle",
+      "twin"
+    ]
+  },
+  "Pair80": {
+    "sha256": "48505291ff6f219ccdc74fbc7f712c7e0235fad7fd68c4706c8748ae34927c8c",
+    "theorems": [
+      "bounds",
+      "inside",
+      "everyCore"
+    ]
+  },
+  "Equal80": {
+    "sha256": "2c938a16150ea476676bd4de4e9708e5aa3243ff8bfe7b493f76b6a31fd6ed03",
+    "theorems": [
+      "realise",
+      "combine",
+      "synchronise"
+    ]
+  },
+  "Bridge80": {
+    "sha256": "c79eb9080cb320e342c9e93a4e73b0a612c91f586af50f14ae9fa1e8cb6a9cbf",
+    "theorems": [
+      "interval",
+      "compulsory",
+      "bridge"
+    ]
+  },
+  "Many80": {
+    "sha256": "c9802a4b71aae4148876ff57e44d1cfcc082d64508bfcac246f352061069867a",
+    "theorems": [
+      "peelColour",
+      "squeeze",
+      "many"
+    ]
+  },
+  "Loads80": {
+    "sha256": "fdc97ffab79ecf363c9221eebe5aca2843e8bc1fd5af8cb9aeec225a6cf63ae9",
+    "theorems": [
+      "rowSum",
+      "degreeFormula",
+      "equalSwap",
+      "sameOutside",
+      "noPetals",
+      "noOuterPair"
+    ]
+  },
+  "Cross80": {
+    "sha256": "8191078ae4af496f1b579c992ef0b4e854c64bea531a7bc9d495ebe5cab242e5",
+    "theorems": [
+      "extendShore",
+      "mixedShore"
+    ]
+  }
+}

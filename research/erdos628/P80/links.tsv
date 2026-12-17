@@ -1,0 +1,93 @@
+E628.Cuts80.bit	proof	9	E628.Block.rk E628.Cuts80.bit._proof_1_1 E628.Cuts80.bit._proof_1_2 E628.Cuts80.bit._proof_1_3 E628.Cuts80.bit._proof_1_4	E628.Block.rk
+E628.Cuts80.bit._proof_1_1	proof	0	E628.Block.rk	
+E628.Cuts80.binary	proof	33	E628.Block.rk E628.Cuts80.bit E628.Cuts80.binary._proof_1_1 E628.Cuts80.binary._proof_1_3	E628.Block.rk
+E628.Cuts80.bit._proof_1_2	proof	0	E628.Block.rk	
+E628.Cuts80.bit._proof_1_3	proof	0	E628.Block.rk	
+E628.Cuts80.bit._proof_1_4	proof	0	E628.Block.rk	
+E628.Cuts80.binary._proof_1_2	proof	0		
+E628.Cuts80.binary._proof_1_3	proof	0		
+E628.Cuts80.binary._proof_1_1	proof	0	E628.Block.rk	
+E628.Cuts80.oneSide._simp_1_2	proof	0		
+E628.Cuts80.oneSide._simp_1_4	proof	0		
+E628.Cuts80.cost	proof	7	E628.Block.rk E628.Block.rmono E628.Block.runion	E628.Block.rk
+E628.Cuts80.oneSide	proof	32	E628.Block.rk E628.Cuts80.oneSide._simp_1_2 E628.Cuts80.oneSide._simp_1_3 E628.Cuts80.oneSide._simp_1_4 E628.Cuts80.oneSide._simp_1_1 E628.Six79.upperOne E628.Block.rmono E628.Six79.pin E628.Cuts80.oneSide._proof_1_5 E628.Cuts80.oneSide._proof_1_6 E628.Cuts80.oneSide._proof_1_7 E628.Cuts80.oneSide._proof_1_8	E628.Block.rk
+E628.Cuts80.commonCost	proof	16	E628.Block.rk E628.Cuts80.cost E628.Cuts80.binary E628.Cuts80.commonCost._proof_1_1	E628.Block.rk
+E628.Cuts80.oneSide._proof_1_7	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.exactParts	proof	23	E628.Block.rk E628.Cuts80.cost E628.Block.rmono E628.Cuts80.exactParts._proof_1_1	E628.Block.rk
+E628.Cuts80.commonCost._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.oneSide._simp_1_3	proof	0		
+E628.Cuts80.exactParts._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.oneSide._proof_1_5	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.oneSide._simp_1_1	proof	0		
+E628.Cuts80.oneSide._proof_1_8	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.oneSide._proof_1_6	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.twin	proof	58	E628.Block.rk E628.Cuts80.oneSide E628.Cuts80.both	E628.Block.rk
+E628.Cuts80.both._simp_1_1	proof	0		
+E628.Cuts80.both	proof	7	E628.Block.rk E628.Block.Proper E628.Cuts80.both._simp_1_1 E628.Cuts80.both._simp_1_2 E628.Block.rmono E628.Block.runion OMA.R_Erdos628_erdos_628_R2_H2_R1.rankSmall OMA.R_Erdos628_erdos_628_R2.color_minimum E628.Cuts80.both._proof_1_3 E628.Partners.sig E628.Partners.forcedColors E628.Cuts80.both._proof_1_4 E628.Partners.sigMem	E628.Block.rk
+E628.Cuts80.noTriangle._proof_1_1	proof	0	E628.Block.rk	
+E628.Cuts80.noTriangle	proof	49	E628.Block.rk E628.Cuts80.bit E628.Cuts80.noTriangle._proof_1_1	E628.Block.rk
+E628.Cuts80.both._simp_1_2	proof	0		
+E628.Cuts80.both._proof_1_3	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.both._proof_1_4	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.cut	def	7		
+E628.Cuts80.bounds._simp_1_2	proof	0		
+E628.Cuts80.bounds	proof	10	E628.Block.rk E628.Cuts80.cut TihanyCompression.lower E628.Cuts80.bounds._simp_1_1 E628.Cuts80.bounds._simp_1_2 E628.Cuts80.bounds._simp_1_3 TihanyCompression.rank	E628.Block.rk E628.Cuts80.cut
+E628.Cuts80.inside	proof	36	E628.Block.rk E628.Cuts80.cut E628.Block.Critical E628.Cuts80.bounds E628.Cuts80.oneSide E628.Cuts80.exactParts E628.CoreIntersection.extract	E628.Block.rk E628.Cuts80.cut E628.Block.Critical
+E628.Cuts80.bounds._simp_1_3	proof	0		
+E628.Cuts80.everyCore	proof	52	E628.Block.rk E628.Block.rmono E628.Cuts80.oneSide E628.Cuts80.bit E628.Cuts80.twin E628.Cuts80.noTriangle	E628.Block.rk
+E628.Cuts80.bounds._simp_1_1	proof	0		
+E628.Cuts80.realise._proof_1_13	proof	0	E628.Block.rk	
+E628.Cuts80.realise._proof_1_10	proof	0	E628.Block.rk	
+E628.Cuts80.combine._simp_1_3	proof	0		
+E628.Cuts80.realise._proof_1_1	proof	0	E628.Block.rk	
+E628.Cuts80.realise._proof_1_6	proof	0	E628.Block.rk	
+E628.Cuts80.combine._proof_1_7	proof	0		
+E628.Cuts80.realise._proof_1_5	proof	0	E628.Block.rk	
+E628.Cuts80.synchronise._simp_1_2	proof	0		
+E628.Cuts80.realise._simp_1_8	proof	0		
+E628.Cuts80.realise.match_1_11	def	0		
+E628.Cuts80.combine._simp_1_5	proof	0		
+E628.Cuts80.realise._proof_1_4	proof	0	E628.Block.rk	
+E628.Cuts80.combine._simp_1_2	proof	0		
+E628.Cuts80.combine._simp_1_4	proof	0		
+E628.Cuts80.combine._simp_1_6	proof	0		
+E628.Cuts80.synchronise	proof	60	E628.Cuts80.joint E628.Block.rk E628.Cuts80.cut E628.Cuts80.synchronise._simp_1_1 E628.Cuts80.synchronise._simp_1_2 E628.Cuts80.realise E628.Cuts80.combine E628.Cuts80.bounds	E628.Cuts80.joint E628.Block.rk E628.Cuts80.cut
+E628.Cuts80.realise._proof_1_9	proof	0	E628.Block.rk	
+E628.Cuts80.cut.eq_1	proof	0	E628.Cuts80.cut	E628.Cuts80.cut
+E628.Cuts80.realise._proof_1_2	proof	0	E628.Block.rk	
+E628.Cuts80.realise._proof_1_3	proof	0	E628.Block.rk	
+E628.Cuts80.joint	def	43	E628.Block.rk	
+E628.Cuts80.realise	proof	7	E628.Block.rk E628.Cuts80.cut E628.Cuts80.bit E628.Cuts80.realise._proof_1_1 E628.Cuts80.realise._proof_1_2 E628.Cuts80.realise._proof_1_3 E628.Cuts80.realise._proof_1_4 E628.Cuts80.realise._proof_1_5 E628.Cuts80.realise._proof_1_6 E628.Cuts80.realise._simp_1_8 E628.Cuts80.realise.match_1_11 E628.Cuts80.realise._proof_1_13 E628.Cuts80.realise._proof_1_9 E628.Cuts80.realise._proof_1_10	E628.Block.rk E628.Cuts80.cut
+E628.Cuts80.combine	proof	46	E628.Cuts80.cut E628.Block.rk E628.Cuts80.combine._simp_1_4 E628.Cuts80.combine._simp_1_5 E628.Cuts80.combine._simp_1_6 E628.Cuts80.combine._proof_1_7 E628.Cuts80.combine._simp_1_2 E628.Cuts80.combine._simp_1_3 E628.Block.rmono E628.Cuts80.bounds	E628.Cuts80.joint E628.Cuts80.cut
+E628.Cuts80.synchronise._simp_1_1	proof	0		
+E628.Cuts80.compulsory	proof	21	E628.Cuts80.joint E628.Block.rk E628.Cuts80.noTriangle	E628.Cuts80.joint
+E628.Cuts80.interval	proof	7	E628.Block.rk E628.Cuts80.cut E628.Cuts80.joint E628.Block.Critical E628.Cuts80.combine E628.Cuts80.commonCost E628.CoreIntersection.extract	E628.Block.rk E628.Cuts80.cut E628.Block.Critical
+E628.Cuts80.bridge	proof	34	E628.Block.rk E628.Cuts80.cut E628.Cuts80.twin	E628.Block.rk E628.Cuts80.cut
+E628.Cuts80.squeeze._proof_1_1	proof	0		
+E628.Cuts80.many	proof	64	E628.Block.rk E628.Block.Stable E628.Cuts80.peelColour E628.Cuts80.squeeze	E628.Block.rk
+E628.Cuts80.peelColour	proof	7	E628.Block.rk TihanyCompression.lower E628.Block.Stable E628.Cuts80.peelColour._proof_1_1	E628.Block.rk E628.Block.Stable
+E628.Cuts80.squeeze	proof	29	E628.Block.rk E628.Block.Stable E628.Cuts80.squeeze._proof_1_1 E628.Cuts80.cost E628.Block.stableLow E628.Block.rmono E628.Block.runion E628.Cuts80.squeeze._proof_1_2	E628.Block.rk E628.Block.Stable
+E628.Cuts80.peelColour._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.squeeze._proof_1_2	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.degreeFormula	proof	19	E628.Cuts80.load E628.Cuts80.rowSum E628.Cuts80.degreeFormula._proof_1_1	E628.Cuts80.load
+E628.Cuts80.noPetals._proof_1_1	proof	0		
+E628.Cuts80.sameOutside	proof	44	E628.Cuts80.sameOutside._proof_1_1 E628.Cuts80.sameOutside._proof_1_2	
+E628.Cuts80.sameOutside._proof_1_2	proof	0		
+E628.Cuts80.load	def	6		
+E628.Cuts80.rowSum	proof	9	E628.Cuts80.load	E628.Cuts80.load
+E628.Cuts80.degreeFormula._proof_1_1	proof	0		
+E628.Cuts80.noPetals	proof	61	E628.Cuts80.noPetals._proof_1_1	
+E628.Cuts80.sameOutside._proof_1_1	proof	0		
+E628.Cuts80.equalSwap	proof	37	E628.Cuts80.load	E628.Cuts80.load
+E628.Cuts80.noOuterPair._proof_1_1	proof	0		
+E628.Cuts80.noOuterPair	proof	69	E628.Cuts80.noOuterPair._proof_1_1	
+E628.Cuts80.mixedShore._simp_1_1	proof	0		
+E628.Cuts80.extendShore._proof_1_3	proof	0	E628.Block.rk	E628.Block.rk
+E628.Cuts80.extendShore	proof	7	E628.Block.Stable E628.Cuts80.extendShore._simp_1_2 E628.Cuts80.extendShore._simp_1_1 E628.Block.rk E628.Block.rmono E628.Block.runion E628.Block.stableLow E628.Cuts80.extendShore._proof_1_3	E628.Block.Stable E628.Block.rk
+E628.Cuts80.extendShore._simp_1_2	proof	0		
+E628.Cuts80.sees	def	45		
+E628.Cuts80.mixedShore._proof_1_4	proof	0		
+E628.Cuts80.mixedShore._simp_1_2	proof	0		
+E628.Cuts80.mixedShore._proof_1_3	proof	0		
+E628.Cuts80.extendShore._simp_1_1	proof	0		
+E628.Cuts80.mixedShore	proof	47	E628.Block.Stable E628.Block.rk E628.Cuts80.sees E628.Cuts80.extendShore E628.Cuts80.mixedShore._proof_1_3 E628.Cuts80.mixedShore._simp_1_1 E628.Cuts80.mixedShore._simp_1_2 E628.Cuts80.mixedShore._proof_1_4	E628.Block.Stable E628.Block.rk E628.Cuts80.sees
