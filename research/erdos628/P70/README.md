@@ -55,3 +55,13 @@ Choose h as the apex of F. Choose 22 degree-four neighbours v of h in F, availab
 This last family lacks the required tight disjoint base. A disjoint triangle must consist of a hub shadow and an old edge xy of F, since F is triangle-free. The remaining originals include both hubs joined to F−{x,y}, of rank at least four before joining. Indeed three colours there would force a common neighbour of xy by the palette lemma for χ(F)=5. Thus deleting the disjoint triangle leaves rank at least six. The examples already have a (6,3) split.
 
 Sources checked include this repository's P65–P69 work, the Mathlib simple graph colouring and paths material, the [problem](https://www.erdosproblems.com/628) and [forum](https://www.erdosproblems.com/forum/thread/628). No claim of priority. The next test is to combine forced endpoint spectra on both pivots with the P68 possible triples in the same row.
+
+## P70 addendum · Distance with the anchor retained
+
+The VH01 / DR11 transfer of the Sumner dispersion argument (Rafael Jerônimo with Codex) suggested keeping h when projecting the P67 distance bound. For every triangle T, a supported triple A at Q necessarily satisfies
+
+    card(({h} ∪ A) ∩ Γ(T)) ≤ 2 + card(T ∩ Q).
+
+Indeed a witnessing pin B contains {h} ∪ A and has at least card(T−Q) vertices outside Γ(T). When T sees h and A excludes h, at most 1 + card(T ∩ Q) members of A see all of T. In particular two points shared with a disjoint triangle seeing h are already forbidden. This test uses the distance result at a single pin and needs no simultaneous selection from different rows.
+
+Use this condition to filter the P68 possible rows before summation. Theorems prunedDeficit and cutRow retain the local and summed criteria above. Six further results bring this file to 42 verified Lean statements. In the low-rank test prune70.py, take 11 independent pairs of disjoint triangles seeing h. The triangles of each pair share two exterior common neighbours and each has two private ones. Complete H through h using b,u with no further edges. All 88 candidate incidences pass P68 possible. The strengthened test retains 44. This shows strictness of the filter only. The graph has 135 vertices and χ=4, so these numbers give no upper bound for the rank-eight branch.

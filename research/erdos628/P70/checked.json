@@ -1,6 +1,6 @@
 {
   "CommonCovers": {
-    "sha256": "ad56a3629eaa0fe7d631691d3b74dc38129dc6133858a835eef8496116c9b66e",
+    "sha256": "5ffefe9203c4af4c9449c36648d42ea1a5aa6e919d35b1b6763f86b037bf3baf",
     "theorems": [
       "matchRows",
       "fit",
@@ -37,7 +37,13 @@
       "minimize",
       "testHard",
       "spectrum",
-      "localDeficit"
+      "localDeficit",
+      "trace",
+      "anchored",
+      "filtered",
+      "prunedDeficit",
+      "refined",
+      "cutRow"
     ]
   }
 }

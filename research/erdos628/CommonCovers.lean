@@ -1066,3 +1066,137 @@ theorem localDeficit {k₀ : ℕ} (d : Scene G W h b u f S L) (rank : rk G W = 8
 #print axioms localDeficit
 end E628.Coherent
 
+/- Erdős 628 P70. Rafael Jerônimo (@rafajero) with Codex.
+   Partial results on simultaneous conflict covers in the (6,3) branch. -/
+namespace E628.Coherent
+open E628.Plateau
+open E628.Mixed
+open E628.Global
+open Finset E628.Shared E628.Block E628.Partners E628.Cross E628.Sync E628.Sieve E628.Escape
+variable {V : Type} [DecidableEq V] (G : SimpleGraph V)
+variable {W A B C D H I K M Q R S T U X Y Z : Finset V} {x y z u v h : V}
+variable {P : Finset V → V → ℕ} {F : Finset V → Finset V}
+variable {L J : Finset (Finset V)} {n k : ℕ}
+variable [Fintype V]
+open E628.EdgeHull E628.ShortSide E628.SameRow E628.Trio E628.Turn
+variable {f : V → Fin 5} {i j : Fin 5} {S : Finset (Fin 5)}
+variable {b a : V} {g : V → ℕ} {k l : Fin 5}
+
+
+/-- Project the distance test onto a partial pin, retaining h.
+Motivated by the VH01 / DR11 application of the dispersion inequality. -/
+def traceOK (W Q A : Finset V) (h : V) : Prop :=
+  ∀ T ∈ triangles G W, (insert h A ∩ common G W T).card ≤ 2 + (T ∩ Q).card
+
+noncomputable def pruned (W : Finset V) (h b u : V) (f : V → Fin 5) (S : Finset (Fin 5))
+    (J : Finset (Finset V)) (Q : Finset V) := by
+  classical
+  exact (available G W h b u f S J Q).filter fun A => traceOK G W Q A h
+
+theorem trace (p : Q ∈ support G W L (insert h A)) : traceOK G W Q A h := by
+  obtain ⟨_,B,i,l⟩ := (suppMem G).mp p
+  obtain ⟨g,w⟩ := witnessOf G i
+  intro T t
+  have r := costDistances G (costOfWitness G w) w.count T t
+  have v := card_le_card (inter_subset_inter l (Subset.refl (common G W T)))
+  have a := card_sdiff_add_card_inter B (common G W T)
+  have j := card_sdiff_add_card_inter T Q
+  rw [w.count] at a
+  rw [((triangleMem G).mp t).2.2] at j
+  omega
+
+theorem anchored (p : Q ∈ support G W L (insert h A)) (out : h ∉ A)
+    (t : T ∈ triangles G W) (hc : h ∈ common G W T) :
+    (A ∩ common G W T).card ≤ 1 + (T ∩ Q).card := by
+  have v := trace G p T t
+  have n : h ∉ A ∩ common G W T := fun j => out (mem_inter.mp j).1
+  have e : insert h A ∩ common G W T = insert h (A ∩ common G W T) := by
+    ext x
+    simp only [mem_inter,mem_insert]
+    constructor
+    · rintro ⟨rfl|l,i⟩
+      · exact Or.inl rfl
+      exact Or.inr ⟨l,i⟩
+    rintro (rfl|l)
+    · exact ⟨Or.inl rfl,hc⟩
+    exact ⟨Or.inr l.1,l.2⟩
+  rw [e,card_insert_of_notMem n] at v
+  omega
+
+theorem filtered (d : Scene G W h b u f S L)
+    (sub : J ⊆ powersetCard 3 (region G W h L)) :
+    row G W h L J Q ⊆ pruned G W h b u f S J Q := by
+  classical
+  intro A i
+  obtain ⟨j,l⟩ := mem_filter.mp i
+  obtain ⟨o,c⟩ := mem_powersetCard.mp (sub j)
+  exact mem_filter.mpr ⟨mem_filter.mpr ⟨j,admissible G d l o c⟩,trace G l⟩
+
+
+#print axioms trace
+#print axioms anchored
+#print axioms filtered
+end E628.Coherent
+
+/- Erdős 628 P70. Rafael Jerônimo (@rafajero) with Codex.
+   Partial results on simultaneous conflict covers in the (6,3) branch. -/
+namespace E628.Coherent
+open E628.Plateau
+open E628.Mixed
+open E628.Global
+open Finset E628.Shared E628.Block E628.Partners E628.Cross E628.Sync E628.Sieve E628.Escape
+variable {V : Type} [DecidableEq V] (G : SimpleGraph V)
+variable {W A B C D H I K M Q R S T U X Y Z : Finset V} {x y z u v h : V}
+variable {P : Finset V → V → ℕ} {F : Finset V → Finset V}
+variable {L J : Finset (Finset V)} {n k : ℕ}
+variable [Fintype V]
+open E628.EdgeHull E628.ShortSide E628.SameRow E628.Trio E628.Turn
+variable {f : V → Fin 5} {i j : Fin 5} {S : Finset (Fin 5)}
+variable {b a : V} {g : V → ℕ} {k l : Fin 5}
+
+theorem prunedDeficit {k₀ : ℕ} (d : Scene G W h b u f S L) (rank : rk G W = 8)
+    (q : Q ∈ L) (v : Credit G W Q h b u k₀)
+    (s : BaseCost G W h L J n) (pos : 1 ≤ n)
+    (sub : J ⊆ powersetCard 3 (region G W h L))
+    (low : (pruned G W h b u f S J Q).card < n + (n-1)*k₀) :
+    feasible G W Q = ∅ := by
+  classical
+  by_contra ne
+  let K := ({Q} : Finset (Finset V))
+  have w : K ⊆ L := singleton_subset_iff.mpr q
+  have z : Scene G W h b u f S K := { d with sd := fun _ i => d.sd _ (w i) }
+  have ok := ready G z rank (by
+    intro R i
+    have e : R = Q := mem_singleton.mp i
+    exact e.symm ▸ nonempty_iff_ne_empty.mpr ne)
+  have qi : Q ∈ K := mem_singleton_self _
+  have b' : BaseCost G W h K J n := fun _ i => s _ (w i)
+  have a := price G z rank qi ok v b' pos
+  apply (not_le_of_gt low) (a.trans (card_le_card ?_))
+  apply Subset.trans _ (filtered G d sub)
+  intro A i
+  obtain ⟨j,l⟩ := mem_filter.mp i
+  exact mem_filter.mpr ⟨j,(suppMem G).mpr ⟨q,((suppMem G).mp l).2⟩⟩
+
+theorem refined (d : Scene G W h b u f S L)
+    (sub : J ⊆ powersetCard 3 (region G W h L)) :
+    weight G W h L J ≤ ∑ Q ∈ L, (pruned G W h b u f S J Q).card := by
+  rw [rowSum]
+  exact sum_le_sum fun _ _ => card_le_card (filtered G d sub)
+
+theorem cutRow (d : Scene G W h b u f S L) (rank : rk G W = 8)
+    {a₀ : Finset V → ℕ} (v : ∀ Q ∈ L, Credit G W Q h b u (a₀ Q))
+    (s : BaseCost G W h L J n) (pos : 1 ≤ n)
+    (sub : J ⊆ powersetCard 3 (region G W h L))
+    (low : (∑ Q ∈ L, (pruned G W h b u f S J Q).card) <
+      n * L.card + (n-1) * (∑ Q ∈ L, a₀ Q)) :
+    ∃ Q ∈ L, feasible G W Q = ∅ := by
+  by_contra! no
+  have ok := ready G d rank no
+  exact (not_le_of_gt low) ((sumPrice G d rank ok v s pos).trans (refined G d sub))
+
+#print axioms prunedDeficit
+#print axioms refined
+#print axioms cutRow
+end E628.Coherent
+
