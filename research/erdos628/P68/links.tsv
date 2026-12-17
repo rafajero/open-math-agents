@@ -1,0 +1,98 @@
+E628.Mixed.oneBand	proof	197	E628.Mixed.Scene E628.Sieve.region E628.Mixed.contacts E628.Global.charged E628.Trio.overlap E628.Partners.common E628.Mixed.contactMem E628.Mixed.remaining E628.Mixed.otherColour E628.Mixed.Scene.n E628.Mixed.endAt E628.Mixed.Scene.hf E628.Sieve.location E628.Mixed.Scene.cap E628.Mixed.Scene.sd E628.Mixed.Scene.ur	E628.Mixed.Scene E628.Sieve.region E628.Mixed.contacts
+E628.Mixed.brokenPin	proof	586	E628.Mixed.Scene E628.Sieve.region E628.Global.Witness E628.Mixed.lockAt	E628.Mixed.Scene E628.Sieve.region E628.Global.Witness
+E628.Mixed.possible	def	890	E628.Partners.common E628.Block.Stable E628.Mixed.contacts E628.Mixed.coreAt E628.Global.triangles	
+E628.Mixed.Scene.rec	aux	96		E628.Mixed.Scene E628.Sync.Target E628.Partners.common E628.Sieve.Side E628.Mixed.Scene.mk
+E628.Mixed.oneColumn	proof	209	E628.Mixed.Scene E628.Sieve.region E628.Mixed.contacts E628.Global.charged E628.Trio.overlap E628.Partners.common E628.Mixed.contactMem E628.Mixed.remaining E628.Mixed.otherColour E628.Mixed.Scene.n	E628.Mixed.Scene E628.Sieve.region E628.Mixed.contacts
+E628.Mixed.shortage._proof_1_1	proof	0	E628.Mixed.refuge E628.Block.rk E628.Mixed.ceilingSum E628.Mixed.quiet	E628.Mixed.refuge
+E628.Mixed.shape	proof	139	E628.Mixed.Scene E628.Global.charged E628.Trio.overlap E628.Sieve.region E628.Partners.common E628.Mixed.endAt E628.Sync.Target E628.Global.feasible E628.Global.chargeMem E628.Mixed.forbidden E628.Mixed.Scene.ur E628.Mixed.Scene.hf	E628.Mixed.Scene E628.Global.charged E628.Trio.overlap E628.Sieve.region E628.Partners.common
+E628.Mixed.turned	proof	458	E628.Mixed.Scene E628.Sync.System E628.Global.charged E628.Trio.overlap E628.Partners.common E628.Sync.Target E628.Global.feasible E628.Global.chargeMem E628.Turn.complete E628.Turn.strip E628.Mixed.Scene.sd E628.Global.overlapMem E628.Mixed.Scene.ur E628.Sieve.region E628.Sieve.wing E628.Sieve.location E628.Mixed.Scene.cap E628.Mixed.Scene.hf E628.Mixed.Scene.n E628.Mixed.endAt E628.Mixed.remaining E628.Partners.commonMem E628.Mixed.turned._simp_1_1 E628.Mixed.turned._simp_1_2 E628.Mixed.turned._proof_1_3 E628.Mixed.forbidden E628.Turn.facet E628.Ink.stable E628.Global.pay	E628.Mixed.Scene E628.Sync.System E628.Global.charged E628.Trio.overlap E628.Partners.common
+E628.Mixed.sideFace	proof	983	E628.Mixed.Scene E628.Sync.System E628.Sync.Target E628.Partners.common E628.Global.charged E628.Trio.overlap E628.Sieve.region E628.Global.feasible E628.Global.chargeMem E628.Mixed.pool E628.Mixed.endAt E628.Mixed.shape E628.Turn.complete E628.Turn.facet E628.Mixed.Scene.cap E628.Sync.System.inside E628.Ink.stable E628.Partners.commonMem E628.Mixed.Scene.ur E628.Mixed.baseEdge E628.Mixed.Scene.hf E628.Mixed.remaining E628.Sieve.location E628.Mixed.Scene.sd E628.Mixed.Scene.n E628.Mixed.otherColour E628.Turn.strip E628.Trio.window	E628.Mixed.Scene E628.Sync.System E628.Sync.Target E628.Partners.common E628.Global.charged E628.Trio.overlap E628.Sieve.region E628.Mixed.pool
+E628.Mixed.lock	proof	252	E628.Global.Witness E628.Global.Witness.full E628.Global.Witness.size E628.Global.Witness.count E628.Partners.common E628.Partners.commonMem E628.Global.Witness.inside E628.Global.Witness.proper	E628.Global.Witness
+E628.Mixed.Scene.mk._flat_ctor	def	0	E628.Sync.Target E628.Partners.common E628.Sieve.Side E628.Mixed.Scene.mk	E628.Sync.Target E628.Partners.common E628.Sieve.Side E628.Mixed.Scene
+E628.Mixed.silent	proof	653	E628.Mixed.Scene E628.Sieve.region E628.Mixed.contacts E628.Mixed.oneBand	E628.Mixed.Scene E628.Sieve.region E628.Mixed.contacts
+E628.Mixed.exclusive	proof	764	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Global.feasible E628.Global.suppMem E628.Global.Witness E628.Global.witnessOf E628.Mixed.pivot E628.Mixed.outsideQ E628.Partners.common E628.Partners.commonMem E628.Mixed.Scene.ur E628.Mixed.lockAt E628.Global.Witness.proper E628.Global.Witness.inside E628.Mixed.baseEdge	E628.Mixed.Scene E628.Global.support E628.Sieve.region
+E628.Mixed.faceFive._proof_1_2	proof	0	E628.Mixed.pool	E628.Mixed.pool
+E628.Mixed.Scene.mk	aux	97		E628.Sync.Target E628.Partners.common E628.Sieve.Side E628.Mixed.Scene
+E628.Mixed.hitsEvery._proof_1_1	proof	0	E628.Partners.common	E628.Partners.common
+E628.Mixed.reserve	def	630	E628.Mixed.quiet E628.Global.support	
+E628.Mixed.opposite	proof	25	E628.Sync.zone	E628.Trio.overlap
+E628.Mixed.Scene.casesOn	def	96	E628.Mixed.Scene E628.Sync.Target E628.Partners.common E628.Sieve.Side E628.Mixed.Scene.mk E628.Mixed.Scene.rec	E628.Mixed.Scene E628.Sync.Target E628.Partners.common E628.Sieve.Side E628.Mixed.Scene.mk
+E628.Mixed.turned._simp_1_1	proof	0		
+E628.Mixed.forbidden	proof	45	E628.Partners.common E628.Global.charged E628.Trio.overlap E628.Sync.Target E628.Global.feasible E628.Global.chargeMem E628.Global.overlapMem	E628.Partners.common E628.Global.charged E628.Trio.overlap
+E628.Mixed.contactMem._simp_1_5	proof	0		
+E628.Mixed.fixedCore	proof	290	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Global.feasible E628.Mixed.coreAt E628.Partners.common E628.Global.suppMem E628.Global.Witness E628.Global.witnessOf E628.Partners.commonMem E628.Mixed.lockAt E628.Global.Witness.proper E628.Global.Witness.inside E628.Shared.reverseMem E628.Sync.Target E628.Turn.strip E628.Mixed.Scene.sd	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Mixed.coreAt E628.Partners.common
+E628.Mixed.twoOfFour._proof_1_1	proof	0		
+E628.Mixed.inStrip	proof	39	E628.Turn.strip E628.Trio.window	E628.Turn.strip
+E628.Mixed.exclude._proof_1_1	proof	0	E628.Mixed.contacts	E628.Mixed.contacts
+E628.Mixed.twoOfFour	proof	819	E628.Mixed.threeOfFour E628.Mixed.twoOfFour._proof_1_1	
+E628.Mixed.exclude	proof	428	E628.Mixed.Scene E628.Sieve.region E628.Mixed.contacts E628.Global.support E628.Mixed.twoRows E628.Mixed.exclude._proof_1_1	E628.Mixed.Scene E628.Sieve.region E628.Mixed.contacts E628.Global.support
+E628.Mixed.pivot._simp_1_1	proof	0		
+E628.Mixed.Scene.base	proof	100	E628.Mixed.Scene	E628.Mixed.Scene E628.Sync.Target
+E628.Mixed.contactMem._simp_1_3	proof	0		
+E628.Mixed.ceilingSum	def	906	E628.Mixed.ceilingAt	
+E628.Mixed.reserveWin._proof_1_1	proof	0	E628.Mixed.reserve E628.Block.rk	E628.Mixed.reserve
+E628.Mixed.reserveWin	proof	692	E628.Mixed.Scene E628.Block.rk E628.Mixed.reserve E628.Global.feasible E628.Partners.common E628.Turn.strip E628.Sync.Target E628.Mixed.Scene.sd E628.Global.exactAnchor E628.Mixed.Scene.cap E628.Global.exactRank E628.Mixed.reserveBound E628.Mixed.reserveWin._proof_1_1	E628.Mixed.Scene E628.Block.rk E628.Mixed.reserve E628.Global.feasible
+E628.Mixed.upper	proof	949	E628.Mixed.Scene E628.Sieve.region E628.Global.support E628.Mixed.ceilingAt E628.Mixed.effective	E628.Mixed.Scene E628.Sieve.region E628.Global.support E628.Mixed.ceilingSum
+E628.Mixed.mustHit	proof	349	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Global.charged E628.Trio.overlap E628.Partners.common E628.Mixed.coreAt E628.Global.Witness E628.Mixed.mustHit._proof_1_1 E628.Global.feasible E628.Global.suppMem E628.Global.witnessOf E628.Mixed.shape E628.Sync.Target E628.Global.chargeMem E628.Mixed.inStrip E628.Turn.strip E628.Mixed.Scene.sd E628.Partners.commonMem E628.Shared.reverseMem E628.Mixed.lockAt E628.Global.Witness.proper E628.Mixed.fixedCore E628.Mixed.outsideQ	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Global.charged E628.Trio.overlap E628.Partners.common E628.Mixed.coreAt E628.Global.Witness
+E628.Mixed.simultaneous._proof_1_1	proof	0	E628.Global.total E628.Block.rk E628.Global.subtotal E628.Trio.score E628.Mixed.reserve E628.Mixed.refuge	E628.Global.total
+E628.Mixed.remaining	proof	131	E628.Mixed.Scene E628.Global.charged E628.Trio.overlap E628.Sieve.region E628.Partners.common E628.Sieve.location E628.Mixed.Scene.cap E628.Mixed.Scene.sd E628.Mixed.Scene.ur E628.Mixed.Scene.hf E628.Mixed.Scene.n E628.Global.transfer	E628.Mixed.Scene E628.Global.charged E628.Trio.overlap E628.Sieve.region E628.Partners.common
+E628.Mixed.Scene.ur	proof	101	E628.Mixed.Scene	E628.Mixed.Scene E628.Partners.common
+E628.Mixed.pivot._simp_1_3	proof	0		
+E628.Mixed.Scene	ind	96		
+E628.Mixed.otherColour	proof	28		
+E628.Mixed.twoRows._proof_1_1	proof	0		
+E628.Mixed.Scene.n	proof	104	E628.Mixed.Scene	E628.Mixed.Scene
+E628.Mixed.kempeChoice	proof	574	E628.Block.rk E628.Sync.Target E628.Partners.common E628.Global.Witness E628.Kempe.Step E628.Block.Proper E628.Global.feasible E628.Kempe.switch E628.Global.Witness.proper E628.Mixed.repin E628.Global.Witness.size	E628.Block.rk E628.Sync.Target E628.Partners.common E628.Global.Witness E628.Kempe.Step E628.Global.feasible
+E628.Mixed.contactMem	proof	188	E628.Mixed.contacts E628.Global.charged E628.Trio.overlap E628.Partners.common E628.Mixed.contactMem._simp_1_3 E628.Mixed.pairs E628.Mixed.contactMem._simp_1_4 E628.Mixed.contactMem._simp_1_5 E628.Mixed.contactMem._simp_1_6 E628.Mixed.contactMem._simp_1_7	E628.Mixed.contacts E628.Global.charged E628.Trio.overlap E628.Partners.common
+E628.Mixed.quiet	def	625	E628.Mixed.contacts E628.Sieve.region	
+E628.Mixed.simultaneous._proof_1_3	proof	0	E628.Mixed.reserve E628.Block.rk E628.Global.subtotal E628.Trio.score E628.Global.total E628.Mixed.refuge	E628.Mixed.reserve
+E628.Mixed.Scene.recOn	def	96	E628.Mixed.Scene E628.Sync.Target E628.Partners.common E628.Sieve.Side E628.Mixed.Scene.mk E628.Mixed.Scene.rec	E628.Mixed.Scene E628.Sync.Target E628.Partners.common E628.Sieve.Side E628.Mixed.Scene.mk
+E628.Mixed.simultaneous._proof_1_2	proof	0	E628.Mixed.reserve E628.Block.rk E628.Global.subtotal E628.Trio.score E628.Global.total E628.Mixed.refuge	E628.Mixed.reserve
+E628.Mixed.ceilingAt	def	901	E628.Mixed.possible	
+E628.Mixed.coreSize	proof	309	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Mixed.coreAt E628.Partners.common E628.Mixed.fixedCore E628.Global.feasible E628.Global.suppMem E628.Sync.Target E628.Turn.strip E628.Mixed.Scene.sd E628.Partners.commonMem E628.Mixed.outsideQ E628.Mixed.baseEdge	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Mixed.coreAt
+E628.Mixed.lockAt	proof	283	E628.Mixed.Scene E628.Global.Witness E628.Sieve.region E628.Partners.common E628.Sieve.location E628.Mixed.Scene.cap E628.Mixed.Scene.sd E628.Mixed.Scene.ur E628.Mixed.Scene.hf E628.Mixed.Scene.n E628.Mixed.lock E628.Mixed.outsideQ E628.Mixed.baseEdge	E628.Mixed.Scene E628.Global.Witness E628.Sieve.region
+E628.Mixed.anchors	proof	1080	E628.Mixed.Scene E628.Block.rk E628.Global.feasible E628.Partners.common E628.Turn.strip E628.Sync.Target E628.Mixed.Scene.sd E628.Global.exactAnchor E628.Mixed.Scene.cap E628.Global.exactRank	E628.Mixed.Scene E628.Block.rk E628.Global.feasible
+E628.Mixed.shortage	proof	1106	E628.Mixed.Scene E628.Block.rk E628.Mixed.ceilingSum E628.Sieve.region E628.Mixed.quiet E628.Sync.Target E628.Partners.common E628.Turn.strip E628.Mixed.Scene.sd E628.Global.feasible E628.Global.total E628.Global.alternative E628.Mixed.Scene.cap E628.Mixed.contacts E628.Global.support E628.Mixed.upper E628.Mixed.reserveWin E628.Mixed.refuge E628.Mixed.refugeBound E628.Mixed.anchors E628.Mixed.shortage._proof_1_1	E628.Mixed.Scene E628.Block.rk E628.Mixed.ceilingSum E628.Sieve.region E628.Mixed.quiet
+E628.Mixed.endpoint	proof	55	E628.Partners.common E628.Global.charged E628.Trio.overlap E628.Mixed.forbidden E628.Sync.Target E628.Global.feasible E628.Global.chargeMem E628.Mixed.endpoint._proof_1_1	E628.Partners.common E628.Global.charged E628.Trio.overlap
+E628.Mixed.reserveBound._simp_1_1	proof	0		
+E628.Mixed.pairs.eq_1	proof	0	E628.Mixed.pairs	E628.Mixed.pairs
+E628.Mixed.endAt	proof	120	E628.Mixed.Scene E628.Global.charged E628.Trio.overlap E628.Sieve.region E628.Partners.common E628.Sieve.location E628.Mixed.Scene.cap E628.Mixed.Scene.sd E628.Mixed.Scene.ur E628.Mixed.Scene.hf E628.Mixed.Scene.n E628.Partners.commonMem E628.Mixed.endpoint	E628.Mixed.Scene E628.Global.charged E628.Trio.overlap E628.Sieve.region E628.Partners.common
+E628.Mixed.contacts.eq_1	proof	0	E628.Mixed.contacts	E628.Mixed.contacts E628.Partners.common E628.Global.charged E628.Trio.overlap E628.Mixed.pairs
+E628.Mixed.simultaneous	proof	1088	E628.Mixed.Scene E628.Block.rk E628.Block.Split E628.Trio.Floor E628.Partners.common E628.Global.subtotal E628.Trio.score E628.Global.total E628.Mixed.reserve E628.Mixed.refuge E628.Sieve.region E628.Global.support E628.Mixed.ceilingAt E628.Global.filtered504 E628.Mixed.Scene.cap E628.Mixed.Scene.base E628.Mixed.Scene.ur E628.Mixed.Scene.hf E628.Sync.System E628.Sync.chooseSystem E628.Global.feasible E628.Mixed.anchors E628.Global.truePass E628.Sync.Target E628.Turn.strip E628.Mixed.Scene.sd E628.Global.budget E628.Mixed.reserveBound E628.Mixed.pivot E628.Mixed.refugeBound E628.Mixed.simultaneous._proof_1_1 E628.Mixed.simultaneous._proof_1_2 E628.Mixed.simultaneous._proof_1_3 E628.Mixed.simultaneous._proof_1_4 E628.Mixed.effective	E628.Mixed.Scene E628.Block.rk E628.Block.Split E628.Trio.Floor E628.Partners.common E628.Global.subtotal E628.Trio.score E628.Global.total E628.Mixed.reserve E628.Mixed.refuge E628.Sieve.region E628.Global.support E628.Mixed.ceilingAt
+E628.Mixed.mustHit._proof_1_1	proof	0		
+E628.Mixed.twelve	proof	21	E628.Mixed.pairs E628.Mixed.pairs.eq_1	E628.Mixed.pairs
+E628.Mixed.repin	proof	560	E628.Block.rk E628.Sync.Target E628.Partners.common E628.Block.Proper E628.Global.Witness E628.Global.feasible E628.Cross.allLabels E628.Ink.select E628.Global.replaceLabel E628.Global.Witness.mk E628.Global.fromWitness	E628.Block.rk E628.Sync.Target E628.Partners.common E628.Block.Proper E628.Global.Witness E628.Global.feasible
+E628.Mixed.refuge	def	813	E628.Mixed.quiet E628.Global.support	
+E628.Mixed.Scene.sd	proof	103	E628.Mixed.Scene	E628.Mixed.Scene E628.Sieve.Side
+E628.Mixed.twoRows	proof	405	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Mixed.contacts E628.Mixed.twoRows._proof_1_1 E628.Mixed.oneBand E628.Mixed.oneColumn E628.Mixed.coreAt E628.Global.charged E628.Trio.overlap E628.Partners.common E628.Mixed.contactMem E628.Global.Witness E628.Mixed.mustHit E628.Mixed.coreSize	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Mixed.contacts
+E628.Mixed.turned._proof_1_3	proof	0		
+E628.Mixed.endpoint._proof_1_1	proof	0		
+E628.Mixed.contacts	def	181	E628.Partners.common E628.Global.charged E628.Trio.overlap E628.Mixed.pairs	
+E628.Mixed.coreAt	def	277	E628.Partners.common	
+E628.Mixed.effective	proof	942	E628.Mixed.Scene E628.Sieve.region E628.Global.support E628.Mixed.possible E628.Global.feasible E628.Global.suppMem E628.Mixed.admissible	E628.Mixed.Scene E628.Sieve.region E628.Global.support E628.Mixed.ceilingAt
+E628.Mixed.faceFive._proof_1_1	proof	0		
+E628.Mixed.faceFive	proof	1029	E628.Mixed.Scene E628.Sync.System E628.Sieve.region E628.Global.charged E628.Trio.overlap E628.Partners.common E628.Sync.Target E628.Mixed.pool E628.Shared.pin E628.Mixed.faceFive._proof_1_1 E628.Mixed.sideFace E628.Cross.recover E628.Sync.System.inside E628.Sync.System.proper E628.Sync.System.full E628.Mixed.endAt E628.Partners.commonMem E628.Sync.System.count E628.Mixed.faceFive._proof_1_2	E628.Mixed.Scene E628.Sync.System E628.Sieve.region E628.Global.charged E628.Trio.overlap E628.Partners.common E628.Mixed.pool
+E628.Mixed.unused	proof	595	E628.Global.Witness E628.Global.Witness.full E628.Global.Witness.proper E628.Partners.common E628.Partners.commonMem E628.Global.Witness.inside	E628.Global.Witness
+E628.Mixed.contactMem._simp_1_6	proof	0		
+E628.Mixed.Scene.hf	proof	102	E628.Mixed.Scene	E628.Mixed.Scene
+E628.Mixed.hitsEvery	proof	910	E628.Global.Witness E628.Global.triangles E628.Partners.common E628.Sync.Target E628.Global.triangleMem E628.Global.costDistances E628.Global.costOfWitness E628.Global.Witness.count E628.Mixed.hitsEvery._proof_1_1	E628.Global.Witness E628.Global.triangles E628.Partners.common
+E628.Mixed.contactMem._simp_1_4	proof	0		
+E628.Mixed.contactMem._simp_1_7	proof	0		
+E628.Mixed.simultaneous._proof_1_4	proof	0	E628.Mixed.refuge E628.Block.rk E628.Global.subtotal E628.Trio.score E628.Global.total E628.Mixed.reserve	E628.Mixed.refuge
+E628.Mixed.reserveBound	proof	659	E628.Mixed.Scene E628.Global.feasible E628.Mixed.quiet E628.Global.Witness E628.Global.witnessOf E628.Sieve.region E628.Sieve.wing E628.Partners.common E628.Global.Witness.inside E628.Global.Witness.count E628.Mixed.unused E628.Mixed.outsideQ E628.Mixed.baseEdge E628.Mixed.threeOfFour E628.Mixed.contacts E628.Mixed.silent E628.Global.support E628.Global.suppMem E628.Mixed.reserve E628.Mixed.reserveBound._simp_1_1	E628.Mixed.Scene E628.Global.feasible E628.Mixed.reserve
+E628.Mixed.Scene.cap	proof	99	E628.Mixed.Scene	E628.Mixed.Scene
+E628.Mixed.baseEdge	proof	109	E628.Mixed.Scene E628.Mixed.Scene.base	E628.Mixed.Scene
+E628.Mixed.turned._simp_1_2	proof	0		
+E628.Mixed.threeOfFour._proof_1_1	proof	0		
+E628.Mixed.refugeBound	proof	837	E628.Mixed.Scene E628.Global.feasible E628.Mixed.quiet E628.Global.Witness E628.Global.witnessOf E628.Sieve.region E628.Sieve.wing E628.Partners.common E628.Global.Witness.inside E628.Global.Witness.count E628.Mixed.pivot E628.Mixed.unused E628.Mixed.outsideQ E628.Mixed.baseEdge E628.Mixed.twoOfFour E628.Mixed.contacts E628.Mixed.silent E628.Global.support E628.Global.suppMem E628.Mixed.refuge E628.Mixed.refugeBound._simp_1_1	E628.Mixed.Scene E628.Global.feasible E628.Mixed.refuge
+E628.Mixed.pairs	def	19		
+E628.Mixed.pivot	proof	727	E628.Mixed.Scene E628.Partners.common E628.Partners.commonMem E628.Mixed.Scene.ur E628.Mixed.baseEdge E628.Mixed.Scene.base E628.Mixed.pivot._simp_1_1 E628.Mixed.pivot._simp_1_2 E628.Mixed.pivot._simp_1_3 E628.Mixed.pivot._simp_1_4 E628.Mixed.Scene.mk E628.Mixed.Scene.cap E628.EdgeHull.pair E628.Mixed.Scene.hf E628.Sync.Target E628.Turn.strip E628.Mixed.Scene.sd E628.Mixed.inStrip E628.Trio.window E628.Ink.stable E628.Mixed.Scene.n	E628.Mixed.Scene
+E628.Mixed.pivot._simp_1_2	proof	0		
+E628.Mixed.pivot._simp_1_4	proof	0		
+E628.Mixed.outsideQ	proof	116	E628.Mixed.Scene E628.Mixed.Scene.base E628.Trio.window E628.Turn.strip E628.Partners.common E628.Sync.Target E628.Mixed.Scene.sd	E628.Mixed.Scene
+E628.Mixed.refugeBound._simp_1_1	proof	0		
+E628.Mixed.pool	def	973	E628.Turn.strip	
+E628.Mixed.firstBound	proof	218	E628.Mixed.Scene E628.Sieve.region E628.Mixed.contacts E628.Mixed.oneColumn E628.Global.charged E628.Trio.overlap E628.Partners.common E628.Mixed.contactMem E628.Mixed.Scene.n	E628.Mixed.Scene E628.Sieve.region E628.Mixed.contacts
+E628.Mixed.threeOfFour	proof	635	E628.Mixed.threeOfFour._proof_1_1	
+E628.Mixed.joint	proof	779	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Mixed.pivot E628.Mixed.contacts E628.Mixed.exclusive E628.Mixed.silent E628.Mixed.twoRows	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Mixed.contacts
+E628.Mixed.admissible	proof	925	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Global.feasible E628.Mixed.possible E628.Global.suppMem E628.Global.Witness E628.Global.witnessOf E628.Sync.Target E628.Turn.strip E628.Partners.common E628.Mixed.Scene.sd E628.Global.Witness.inside E628.Block.Stable E628.Mixed.contacts E628.Mixed.coreAt E628.Global.triangles E628.Ink.stable E628.Mixed.Scene.cap E628.Mixed.exclusive E628.Mixed.joint E628.Mixed.fixedCore E628.Mixed.pivot E628.Mixed.hitsEvery	E628.Mixed.Scene E628.Global.support E628.Sieve.region E628.Mixed.possible

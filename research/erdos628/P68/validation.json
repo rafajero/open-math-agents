@@ -1,0 +1,170 @@
+[
+  {
+    "name": "single",
+    "n": 41,
+    "rank": 4,
+    "omega": 4,
+    "all_5colourings": 12,
+    "charged_totals": [
+      20
+    ],
+    "eligible": 4,
+    "upper": 4,
+    "capacity": 4,
+    "reserve": [
+      3
+    ],
+    "refuge": null,
+    "checked_4cliques": 0,
+    "missed_triangles": 118,
+    "small": 118
+  },
+  {
+    "name": "blocked",
+    "n": 47,
+    "rank": 4,
+    "omega": 4,
+    "all_5colourings": 17,
+    "charged_totals": [
+      22
+    ],
+    "eligible": 10,
+    "upper": 9,
+    "capacity": 9,
+    "reserve": [
+      9
+    ],
+    "refuge": null,
+    "checked_4cliques": 0,
+    "missed_triangles": 139,
+    "small": 139
+  },
+  {
+    "name": "tight",
+    "n": 839,
+    "rank": 4,
+    "omega": 4,
+    "all_5colourings": 296,
+    "charged_totals": [
+      504
+    ],
+    "eligible": 88,
+    "upper": 88,
+    "capacity": 88,
+    "reserve": [
+      66
+    ],
+    "refuge": null,
+    "checked_4cliques": 0,
+    "missed_triangles": 2671,
+    "small": 2671
+  },
+  {
+    "name": "larger",
+    "n": 877,
+    "rank": 4,
+    "omega": 4,
+    "all_5colourings": 312,
+    "charged_totals": [
+      532
+    ],
+    "eligible": 92,
+    "upper": 92,
+    "capacity": 92,
+    "reserve": [
+      69
+    ],
+    "refuge": null,
+    "checked_4cliques": 0,
+    "missed_triangles": 2800,
+    "small": 2800
+  },
+  {
+    "name": "pivot",
+    "n": 65,
+    "rank": 4,
+    "omega": 4,
+    "all_5colourings": 26,
+    "charged_totals": [
+      24,
+      24
+    ],
+    "eligible": 4,
+    "upper": 4,
+    "capacity": 4,
+    "reserve": [
+      3,
+      3
+    ],
+    "refuge": 2,
+    "checked_4cliques": 0,
+    "missed_triangles": 220,
+    "small": 220
+  },
+  {
+    "name": "both",
+    "n": 1343,
+    "rank": 4,
+    "omega": 4,
+    "all_5colourings": 548,
+    "charged_totals": [
+      504,
+      504
+    ],
+    "eligible": 88,
+    "upper": 88,
+    "capacity": 88,
+    "reserve": [
+      66,
+      66
+    ],
+    "refuge": 44,
+    "checked_4cliques": 0,
+    "missed_triangles": 4675,
+    "small": 4674
+  },
+  {
+    "name": "faces1",
+    "n": 157,
+    "rank": 4,
+    "omega": 4,
+    "all_5colourings": 42,
+    "charged_totals": [
+      28,
+      28
+    ],
+    "eligible": 4,
+    "upper": 4,
+    "capacity": 4,
+    "reserve": [
+      3,
+      3
+    ],
+    "refuge": 2,
+    "checked_4cliques": 12,
+    "missed_triangles": 448,
+    "small": 448
+  },
+  {
+    "name": "faces22",
+    "n": 2719,
+    "rank": 4,
+    "omega": 4,
+    "all_5colourings": 728,
+    "charged_totals": [
+      504,
+      504
+    ],
+    "eligible": 88,
+    "upper": 88,
+    "capacity": 88,
+    "reserve": [
+      66,
+      66
+    ],
+    "refuge": 44,
+    "checked_4cliques": 180,
+    "missed_triangles": 7903,
+    "small": 7902
+  }
+]

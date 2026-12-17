@@ -1,0 +1,28 @@
+[
+  {
+    "original": 157,
+    "old_triangles": 490,
+    "old_certificates": 42,
+    "fresh": 448,
+    "new_order": 2397,
+    "new_unresolved_triangles": 6720,
+    "lower_subtotals": [
+      28,
+      28
+    ],
+    "base_common": 6
+  },
+  {
+    "original": 2719,
+    "old_triangles": 8631,
+    "old_certificates": 728,
+    "fresh": 7903,
+    "new_order": 42234,
+    "new_unresolved_triangles": 118545,
+    "lower_subtotals": [
+      504,
+      504
+    ],
+    "base_common": 27
+  }
+]
