@@ -1,0 +1,32 @@
+{
+  "by_order": {
+    "10": {
+      "full": 0,
+      "single": 0
+    },
+    "11": {
+      "full": 0,
+      "single": 0
+    },
+    "9": {
+      "full": 5,
+      "single": 0
+    },
+    "8": {
+      "full": 52,
+      "single": 0
+    },
+    "7": {
+      "full": 33,
+      "single": 0
+    },
+    "6": {
+      "full": 148,
+      "single": 29
+    }
+  },
+  "example": {
+    "full": 29,
+    "single": 29
+  }
+}

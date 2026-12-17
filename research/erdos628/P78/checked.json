@@ -1,0 +1,78 @@
+{
+  "TransversalRank": {
+    "sha256": "25253684bd02a23b59b09556a1a935017b3674173baf8e3335f99342b6b83cf0",
+    "theorems": [
+      "transversal",
+      "expands",
+      "intersect",
+      "criticalAt"
+    ]
+  },
+  "PaintSlot": {
+    "sha256": "dda3ec4428939f251dc9f42be4652b0a42e1802920faf8f5973f70163fe59bc3",
+    "theorems": [
+      "peel",
+      "ofReach"
+    ]
+  },
+  "SharedPaint": {
+    "sha256": "8ed944d661459d022d30d608db21bddf8defe2fd3374e4f3bcb4c51cb05b3891",
+    "theorems": [
+      "buildPaint",
+      "commonPaint"
+    ]
+  },
+  "FaceTest": {
+    "sha256": "8add02e30b52c0f1dc124ba834bc65a035884712b02ad4b03c6ded5048e789cd",
+    "theorems": [
+      "rankAway",
+      "faceTest",
+      "lowFour"
+    ]
+  },
+  "PrivateSwap": {
+    "sha256": "462207aadd48dc7c272c040881e205ac55b7033d5982db0ea0dc4f49e42e016a",
+    "theorems": [
+      "trade",
+      "priceSwap",
+      "privateRank",
+      "demands"
+    ]
+  },
+  "CrossCores78": {
+    "sha256": "739977120e622acc421f44b7ecb832323c41cc8bea1a42234b4365fedc18dc7d",
+    "theorems": [
+      "coreMeet",
+      "between",
+      "crossEdge"
+    ]
+  },
+  "OverlapSlot": {
+    "sha256": "7adaa54260d9bc77d837e894b7e852983f359281c50eb52d494968450837ebd0",
+    "theorems": [
+      "rootSlot",
+      "blockedByOverlap"
+    ]
+  },
+  "Incidence78": {
+    "sha256": "92335a31af30cf235428d18a88d4131c4ee49a400465b917cfaa45ea52d7eb72",
+    "theorems": [
+      "triples",
+      "incidence"
+    ]
+  },
+  "TurnObstruction": {
+    "sha256": "1ebaea496f46d8c30d9984bd9511e8f6b7e29879cc634858be0a9e8fb44c72ab",
+    "theorems": [
+      "pairImpossible",
+      "turnObstruction"
+    ]
+  },
+  "KeepStar": {
+    "sha256": "2622e502800460832e308b1822af142e475da9859bb81216166afd4c788e7cc2",
+    "theorems": [
+      "keepPalette",
+      "keepStar"
+    ]
+  }
+}

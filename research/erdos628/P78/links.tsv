@@ -1,0 +1,44 @@
+E628.Trans78.intersect	proof	30	E628.Trans78.Slot E628.Block.Stable E628.Block.rk	E628.Trans78.Slot
+E628.Trans78.criticalAt	proof	40	E628.Block.rk E628.Block.Critical E628.Trans78.criticalAt._proof_1_1 E628.Trans78.transversal	E628.Block.rk E628.Block.Critical
+E628.Trans78.transversal	proof	10	E628.Block.rk E628.Block.Critical E628.Block.rmono E628.CoreIntersection.extract	E628.Block.rk E628.Block.Critical
+E628.Trans78.criticalAt._proof_1_1	proof	0		
+E628.Trans78.expands	proof	23	E628.Trans78.Slot E628.Block.Stable E628.Block.rk E628.Block.rmono	E628.Trans78.Slot E628.Block.Stable
+E628.Block.Critical.congr_simp	proof	0	E628.Block.Critical	E628.Block.Critical
+E628.Trans78.Slot	def	7	E628.Block.Stable E628.Block.rk	
+E628.Trans78.peel	proof	11	E628.Block.rk OMA.R_Erdos628_erdos_628_R2.color_minimum	E628.Block.rk
+E628.Trans78.ofReach	proof	23	E628.Block.Stable E628.Faces76.Reach E628.Trans78.Slot E628.Faces76.avail E628.Faces76.paintLeaves E628.Block.rk E628.Faces76.allowed E628.Trans78.peel	E628.Block.Stable E628.Faces76.Reach E628.Trans78.Slot
+E628.Trans78.commonPaint	proof	46	E628.Block.Stable E628.Trans78.Slot E628.Faces76.Reach E628.Trans78.buildPaint E628.Trans78.ofReach	E628.Block.Stable E628.Trans78.Slot E628.Faces76.Reach
+E628.Trans78.buildPaint	proof	7	E628.Trans78.Slot E628.Block.rk E628.Block.Stable E628.Faces76.Reach E628.Faces76.avail E628.Faces76.allowed	E628.Trans78.Slot E628.Faces76.Reach
+E628.Trans78.lowFour._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Trans78.faceTest	proof	31	E628.Faces76.Frame E628.Trans78.Slot E628.Faces76.Reach E628.Trans78.commonPaint E628.Faces76.Frame.st E628.Faces76.Frame.dj E628.Faces76.faceSet E628.Faces76.transfer	E628.Faces76.Frame E628.Trans78.Slot
+E628.Trans78.rankAway._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Trans78.lowFour	proof	49	E628.Faces76.Frame E628.Block.rk E628.Trans78.Slot E628.Faces76.Frame.dj E628.Block.rmono E628.Block.runion E628.Block.stableLow E628.Block.Stable E628.Trans78.lowFour._proof_1_1 E628.Faces76.coreRank	E628.Faces76.Frame E628.Block.rk E628.Trans78.Slot
+E628.Trans78.rankAway	proof	11	E628.Faces76.Frame E628.Block.Stable E628.Block.rk E628.Block.runion E628.Faces76.Frame.tri E628.Block.stableLow E628.Faces76.Frame.cut E628.Faces76.Frame.rank E628.Partners.clRank E628.Trans78.rankAway._proof_1_1	E628.Faces76.Frame E628.Block.Stable E628.Block.rk
+E628.Trans78.priceSwap._simp_1_2	proof	0		
+E628.Trans78.demands	proof	47	E628.Trans78.Sole E628.Block.Stable E628.Block.rk E628.Trans78.Slot E628.Trans78.expands	E628.Trans78.Sole
+E628.Trans78.trade	proof	10	E628.Trans78.Sole E628.Block.Stable E628.Block.rk E628.Trans78.Slot E628.Trans78.trade._proof_1_1	E628.Trans78.Sole E628.Block.Stable E628.Block.rk
+E628.Trans78.Sole	def	6	E628.Trans78.Slot	
+E628.Trans78.priceSwap._simp_1_1	proof	0		
+E628.Trans78.privateRank	proof	42	E628.Trans78.Sole E628.Block.rk E628.Trans78.priceSwap	E628.Trans78.Sole E628.Block.rk
+E628.Trans78.priceSwap	proof	17	E628.Trans78.Sole E628.Block.Stable E628.Trans78.priceSwap._simp_1_1 E628.Trans78.priceSwap._simp_1_2 E628.Block.rk E628.Trans78.trade E628.Trans78.Slot	E628.Trans78.Sole E628.Block.Stable E628.Block.rk
+E628.Trans78.trade._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Trans78.coreMeet	proof	6	E628.Trans78.Slot E628.Block.Critical E628.Block.rk E628.Trans78.transversal E628.Block.Stable	E628.Trans78.Slot E628.Block.Critical
+E628.Trans78.between	proof	12	E628.Trans78.Sole E628.Trans78.Slot E628.Block.rk E628.Trans78.trade E628.Block.Stable E628.Block.Critical E628.CoreIntersection.extract E628.Trans78.coreMeet	E628.Trans78.Sole E628.Trans78.Slot E628.Block.Critical
+E628.Trans78.crossEdge	proof	24	E628.Trans78.Sole E628.Trans78.Slot E628.Block.Critical E628.Trans78.between E628.Trans78.demands E628.Block.Stable E628.Block.rk	E628.Trans78.Sole E628.Trans78.Slot
+E628.Trans78.rootSlot	proof	11	E628.Faces76.Frame E628.Trans78.Slot E628.Faces76.Reach E628.Block.Proper E628.Trans78.buildPaint E628.Faces76.Frame.dj E628.Faces76.avail E628.Faces76.allowed E628.Faces76.paintLeaves E628.Faces76.Frame.st E628.Faces76.Frame.cut E628.Block.Stable E628.Block.rk	E628.Faces76.Frame E628.Trans78.Slot E628.Block.Proper
+E628.Trans78.blockedByOverlap	proof	39	E628.Faces76.Frame E628.Partners.common E628.Trans78.Slot E628.Plateau.pins E628.Block.Proper E628.Trans78.rootSlot E628.Global.Witness E628.Global.feasible E628.Mixed.repin E628.Faces76.Frame.rank E628.Faces76.Frame.tri E628.Faces76.Frame.whole E628.Global.Witness.full E628.Partners.commonMem E628.Global.Witness.inside E628.Faces76.Frame.dj E628.Block.Stable E628.Block.rk E628.Tight77.partner	E628.Faces76.Frame E628.Partners.common E628.Trans78.Slot E628.Plateau.pins
+E628.Trans78.triples._proof_1_2	proof	0		
+E628.Trans78.incidence._proof_1_1	proof	0		
+E628.Trans78.incidence	proof	58	E628.Trans78.incidence._proof_1_1	
+E628.Trans78.triples._proof_1_1	proof	0		
+E628.Trans78.triples	proof	11	E628.Faces76.Frame E628.Sync.System E628.Faces76.Reach E628.Trans78.triples._proof_1_1 E628.Faces76.avail E628.Faces76.sameLeaf E628.Tight77.few E628.Trans78.triples._proof_1_2 E628.Faces76.sameColour E628.Faces76.Frame.tri	E628.Faces76.Frame E628.Sync.System E628.Faces76.Reach
+E628.Trans78.turnObstruction._simp_1_1	proof	0		
+E628.Trans78.turnObstruction._simp_1_3	proof	0		
+E628.Trans78.turnObstruction._proof_1_5	proof	0	E628.Block.rk	E628.Block.rk
+E628.Trans78.turnObstruction	proof	32	E628.Faces76.Frame E628.Block.Stable E628.Block.rk E628.Trans78.Slot E628.Trans78.turnObstruction._simp_1_1 E628.Trans78.turnObstruction._simp_1_2 E628.Trans78.turnObstruction._simp_1_3 E628.Trans78.turnObstruction._proof_1_4 E628.Faces76.star E628.Trans78.turnObstruction._proof_1_5	E628.Faces76.Frame E628.Block.Stable E628.Block.rk E628.Trans78.Slot
+E628.Trans78.turnObstruction._simp_1_2	proof	0		
+E628.Trans78.turnObstruction._proof_1_4	proof	0		
+E628.Trans78.pairImpossible._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Trans78.pairImpossible	proof	10	E628.Faces76.Frame E628.Partners.common E628.Plateau.pins E628.Block.Stable E628.Block.rk E628.Faces76.Frame.cut E628.Faces76.star E628.Trans78.Slot E628.Trans78.pairImpossible._proof_1_1 E628.Trans78.blockedByOverlap	E628.Faces76.Frame E628.Partners.common E628.Plateau.pins E628.Block.Stable E628.Block.rk
+E628.Trans78.keepPalette	proof	10	E628.Faces76.Frame E628.Partners.common E628.Plateau.pins E628.Block.Proper E628.Global.Witness E628.Global.feasible E628.Mixed.repin E628.Faces76.Frame.rank E628.Faces76.Frame.tri E628.Global.Witness.full E628.Partners.commonMem E628.Global.Witness.inside E628.Tight77.partner	E628.Faces76.Frame E628.Partners.common E628.Plateau.pins E628.Block.Proper
+E628.Trans78.keepStar	proof	29	E628.Faces76.Frame E628.Partners.common E628.Plateau.pins E628.Block.Proper E628.Cross.allLabels E628.Faces76.Frame.rank E628.Faces76.Frame.tri E628.Trans78.keepPalette	E628.Faces76.Frame E628.Partners.common E628.Plateau.pins E628.Block.Proper
