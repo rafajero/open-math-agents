@@ -1,0 +1,38 @@
+[
+  {
+    "vertices": 178,
+    "rows": 25,
+    "core_rank": 4,
+    "private_list_sizes": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "mono": true,
+    "faces_only_one_extension": 375
+  },
+  {
+    "masks": 32768,
+    "by_size": [
+      1,
+      15,
+      45,
+      5
+    ]
+  },
+  {
+    "tests": 24400,
+    "uncapped_failure": {
+      "p": 3,
+      "a": 0,
+      "g": 5,
+      "loss": 12,
+      "target": 15
+    }
+  },
+  {
+    "partition_triples": 24804,
+    "compatible": 0
+  }
+]

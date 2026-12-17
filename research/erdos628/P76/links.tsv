@@ -1,0 +1,76 @@
+E628.Faces76.Reach	def	22	E628.Faces76.avail	
+E628.Faces76.paintLeaves	proof	25	E628.Block.Stable E628.Faces76.avail E628.Faces76.allowed	E628.Block.Stable E628.Faces76.avail
+E628.Faces76.avail.eq_1	proof	0	E628.Faces76.avail	E628.Faces76.avail
+E628.Faces76.Fit	def	19	E628.Faces76.avail	
+E628.Faces76.faceIff	proof	57	E628.Block.Stable E628.Faces76.Reach E628.Faces76.avail E628.Faces76.allowed E628.Faces76.paintLeaves	E628.Block.Stable E628.Faces76.Reach
+E628.Faces76.avail	def	10		
+E628.Faces76.rootIff	proof	41	E628.Block.Stable E628.Faces76.Fit E628.Faces76.avail E628.Faces76.allowed E628.Faces76.paintLeaves	E628.Block.Stable E628.Faces76.Fit
+E628.Faces76.allowed	proof	15	E628.Faces76.avail	E628.Faces76.avail
+E628.Faces76.tight	proof	59	E628.Faces76.Frame E628.Faces76.Fit E628.Faces76.avail E628.Faces76.forced	E628.Faces76.Frame E628.Faces76.Fit E628.Faces76.avail
+E628.Faces76.forced	proof	45	E628.Faces76.Frame E628.Faces76.Fit E628.Faces76.avail E628.Faces76.paintLeaves E628.Faces76.Frame.st E628.Faces76.Frame.dj E628.Partners.common E628.Faces76.spectrum E628.Faces76.Frame.rank E628.Faces76.Frame.tri E628.Faces76.Frame.cut E628.Faces76.Frame.whole	E628.Faces76.Frame E628.Faces76.Fit E628.Faces76.avail
+E628.Faces76.coreRank	proof	72	E628.Faces76.Frame E628.Block.rk E628.Block.rmono E628.Faces76.Frame.cut E628.Faces76.coreRank._proof_1_1 E628.Faces76.avail E628.Faces76.allowed E628.Faces76.forced	E628.Faces76.Frame E628.Block.rk
+E628.Faces76.Frame.recOn	def	11	E628.Faces76.Frame E628.Block.rk E628.Sync.Target E628.Partners.common E628.Block.Stable E628.Faces76.Frame.mk E628.Faces76.Frame.rec	E628.Faces76.Frame E628.Block.rk E628.Sync.Target E628.Partners.common E628.Block.Stable E628.Faces76.Frame.mk
+E628.Faces76.Frame.tri	proof	13	E628.Faces76.Frame	E628.Faces76.Frame E628.Sync.Target
+E628.Faces76.Frame.cut	proof	16	E628.Faces76.Frame	E628.Faces76.Frame
+E628.Faces76.Frame.st	proof	15	E628.Faces76.Frame	E628.Faces76.Frame E628.Block.Stable
+E628.Faces76.Frame.rec	aux	11		E628.Faces76.Frame E628.Block.rk E628.Sync.Target E628.Partners.common E628.Block.Stable E628.Faces76.Frame.mk
+E628.Faces76.frame	proof	19	E628.Block.rk E628.Sync.Target E628.Faces76.Frame.mk E628.Partners.common E628.Ink.stable E628.Partners.commonMem	E628.Block.rk E628.Sync.Target E628.Faces76.Frame E628.Partners.common
+E628.Faces76.Frame	ind	11		
+E628.Faces76.Frame.casesOn	def	11	E628.Faces76.Frame E628.Block.rk E628.Sync.Target E628.Partners.common E628.Block.Stable E628.Faces76.Frame.mk E628.Faces76.Frame.rec	E628.Faces76.Frame E628.Block.rk E628.Sync.Target E628.Partners.common E628.Block.Stable E628.Faces76.Frame.mk
+E628.Faces76.Frame.mk._flat_ctor	def	0	E628.Block.rk E628.Sync.Target E628.Partners.common E628.Block.Stable E628.Faces76.Frame.mk	E628.Block.rk E628.Sync.Target E628.Partners.common E628.Block.Stable E628.Faces76.Frame
+E628.Faces76.Frame.rank	proof	12	E628.Faces76.Frame	E628.Faces76.Frame E628.Block.rk
+E628.Faces76.Frame.dj	proof	17	E628.Faces76.Frame	E628.Faces76.Frame
+E628.Faces76.Frame.whole	proof	14	E628.Faces76.Frame	E628.Faces76.Frame E628.Partners.common
+E628.Faces76.Frame.mk	aux	11		E628.Block.rk E628.Sync.Target E628.Partners.common E628.Block.Stable E628.Faces76.Frame
+E628.Faces76.spectrum	proof	25	E628.Block.rk E628.Sync.Target E628.Block.Proper E628.Partners.common E628.Cross.allLabels	E628.Block.rk E628.Sync.Target E628.Partners.common
+E628.Faces76.coreRank._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Faces76.single	proof	62	E628.Faces76.Frame E628.Faces76.Fit E628.Faces76.Reach E628.Faces76.avail E628.Faces76.locked	E628.Faces76.Frame E628.Faces76.Fit E628.Faces76.Reach E628.Faces76.avail
+E628.Faces76.fiveTransfer	proof	82	E628.Faces76.Frame E628.Faces76.Fit E628.Faces76.avail E628.Faces76.Reach E628.Faces76.tight E628.Faces76.single	E628.Faces76.Frame E628.Faces76.Fit E628.Faces76.avail E628.Faces76.Reach
+E628.Faces76.locked	proof	40	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.avail E628.Faces76.star E628.Faces76.faceIff E628.Faces76.Frame.st E628.Faces76.Frame.dj E628.Block.rk E628.Block.runion E628.Faces76.Frame.tri E628.Faces76.Frame.cut E628.Faces76.locked._proof_1_1 E628.Faces76.Frame.rank E628.Partners.clRank	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.avail
+E628.Faces76.faceSet._simp_1_3	proof	0		
+E628.Faces76.Frame.congr_simp	proof	0	E628.Faces76.Frame	E628.Faces76.Frame
+E628.Faces76.faceSet._proof_1_6	proof	0		
+E628.Faces76.faceSet._simp_1_1	proof	0		
+E628.Faces76.faceSet	proof	13	E628.Faces76.Frame E628.Faces76.Frame.cut E628.Faces76.Frame.dj E628.Faces76.Frame.tri E628.Faces76.faceSet._simp_1_1 E628.Faces76.faceSet._simp_1_2 E628.Faces76.faceSet._simp_1_4 E628.Faces76.faceSet._simp_1_3 E628.Faces76.faceSet._proof_1_6	E628.Faces76.Frame
+E628.Faces76.star	proof	25	E628.Faces76.Frame E628.Faces76.Frame.cut E628.Partners.common E628.Faces76.Frame.whole E628.Partners.commonMem	E628.Faces76.Frame
+E628.Faces76.transfer	proof	33	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.star E628.Faces76.faceSet E628.Faces76.faceIff E628.Faces76.Frame.st E628.Faces76.Frame.dj	E628.Faces76.Frame E628.Faces76.Reach
+E628.Faces76.faceSet._simp_1_2	proof	0		
+E628.Faces76.faceSet._simp_1_4	proof	0		
+E628.Faces76.locked._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Faces76.cross	proof	63	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.sameColour E628.Faces76.avail E628.Faces76.sameLeaf	E628.Faces76.Frame E628.Faces76.Reach
+E628.Faces76.satellite	proof	33	E628.Faces76.Frame E628.Partners.common E628.Partners.commonMem E628.Faces76.faceSet E628.Faces76.Frame.st	E628.Faces76.Frame E628.Partners.common
+E628.Faces76.sameLeaf	proof	57	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.avail E628.Faces76.locked	E628.Faces76.Frame E628.Faces76.Reach
+E628.Faces76.blocked	proof	72	E628.Faces76.Reach E628.Faces76.Fit E628.Faces76.avail E628.Faces76.allowed	E628.Faces76.Reach E628.Faces76.Fit
+E628.Faces76.turned	proof	12	E628.Faces76.Frame E628.Partners.common E628.Partners.commonMem E628.Faces76.Frame.whole E628.Sync.Target E628.Faces76.Frame.tri	E628.Faces76.Frame E628.Sync.Target E628.Partners.common
+E628.Faces76.witnessMiss	proof	87	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.Fit E628.Partners.common E628.Faces76.blocked E628.Faces76.avail E628.Faces76.allowed E628.Faces76.transfer E628.Sync.Target E628.Faces76.turned E628.Faces76.spectrum E628.Faces76.Frame.rank E628.Partners.commonMem E628.Faces76.faceSet E628.Faces76.star	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.Fit E628.Partners.common
+E628.Faces76.fan	proof	41	E628.Faces76.Frame E628.Faces76.Reach E628.Partners.common E628.Faces76.transfer E628.Faces76.spectrum E628.Faces76.Frame.rank E628.Sync.Target E628.Faces76.turned E628.Faces76.satellite	E628.Faces76.Frame E628.Faces76.Reach E628.Partners.common
+E628.Faces76.sameColour	proof	50	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.avail E628.Partners.common E628.Faces76.fan E628.Faces76.allowed E628.Partners.commonMem	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.avail
+E628.Faces76.choosePins	proof	41	E628.Plateau.Ready E628.Faces76.holes E628.Plateau.pins E628.Partners.common	E628.Plateau.Ready E628.Faces76.holes E628.Plateau.pins
+E628.Faces76.reassemble	proof	54	E628.Sync.System E628.Plateau.pins E628.Global.Witness E628.Global.witnessOf E628.Global.feasible E628.Sync.Target E628.Global.Witness.congr_simp E628.Global.localize E628.Sync.System.mk E628.Global.Witness.proper E628.Global.Witness.size E628.Global.Witness.inside E628.Global.Witness.count E628.Global.Witness.full E628.Partners.common E628.Sync.simultaneous	E628.Sync.System E628.Plateau.pins E628.Sync.Target
+E628.Faces76.moveHole	proof	17	E628.Mixed.Scene E628.Plateau.pins E628.Faces76.holes E628.Spread.domain E628.Global.feasible E628.Global.Witness E628.Global.witnessOf E628.Partners.common E628.Spread.domainSub E628.Global.Witness.inside	E628.Mixed.Scene E628.Plateau.pins E628.Faces76.holes E628.Spread.domain
+E628.Faces76.twoHoles	proof	27	E628.Mixed.Scene E628.Plateau.multiple E628.Plateau.pins E628.Faces76.holes E628.Spread.domain E628.Global.Witness E628.Global.witnessOf E628.Global.feasible E628.Global.Witness.count E628.Faces76.moveHole	E628.Mixed.Scene E628.Plateau.multiple E628.Faces76.holes E628.Spread.domain
+E628.Faces76.holes	def	13	E628.Plateau.pins E628.Partners.common	
+E628.Faces76.priceTwo._proof_1_1	proof	0		
+E628.Faces76.priceTwo._proof_1_4	proof	0		
+E628.Faces76.doubleSeat._proof_1_3	proof	0	E628.Spread.budget E628.Spread.across E628.Partners.common E628.Spread.need E628.Spread.mass	E628.Spread.budget E628.Spread.across E628.Partners.common E628.Spread.need
+E628.Faces76.doubleSeat	proof	23	E628.Spread.Screen E628.Partners.common Derived.loadAt E628.Spread.loss E628.Faces76.priceTwo E628.Faces76.doubleSeat._simp_1_1 E628.Spread.Screen.inP E628.Spread.mass E628.Spread.need E628.Spread.across E628.Spread.below E628.Spread.top E628.Spread.budget E628.Faces76.doubleSeat._proof_1_3 E628.Spread.screenMass E628.Spread.account E628.Spread.Screen.sub E628.Spread.columns	E628.Spread.Screen E628.Partners.common E628.Spread.top E628.Spread.need
+E628.Spread.mass.eq_1	proof	0	E628.Spread.mass	E628.Spread.mass
+E628.Faces76.priceTwo	proof	13	E628.Spread.loss E628.Faces76.priceTwo._proof_1_1 E628.Spread.lossNonneg E628.Faces76.priceTwo._proof_1_2 E628.Spread.costly E628.Faces76.priceTwo._proof_1_3 E628.Spread.penalty E628.Spread.penaltyPos E628.Faces76.priceTwo._proof_1_4	E628.Spread.loss
+E628.Faces76.doubleSeat._simp_1_1	proof	0		
+E628.Faces76.imageCost._proof_1_1	proof	0		
+E628.Faces76.imageCost	proof	72	E628.Mixed.Scene E628.Plateau.Ready E628.Faces76.holes E628.Spread.domain E628.Plateau.pins E628.Window75.slack E628.Faces76.choosePins E628.Window75.gaps E628.Spread.omitCore E628.Partners.common E628.Window75.omitted E628.Faces76.imageCost._proof_1_1 E628.Window75.payGaps E628.Spread.asScreen	E628.Mixed.Scene E628.Plateau.Ready E628.Faces76.holes E628.Spread.domain E628.Window75.slack
+E628.Faces76.priceTwo._proof_1_2	proof	0		
+E628.Faces76.priceTwo._proof_1_3	proof	0		
+E628.Faces76.paySeats	proof	62	E628.Mixed.Scene E628.Plateau.Ready E628.Faces76.holes E628.Spread.domain E628.Plateau.pins E628.Window75.slack E628.Faces76.choosePins E628.Faces76.doubleSeat E628.Spread.omitCore E628.Spread.asScreen E628.Partners.common	E628.Mixed.Scene E628.Plateau.Ready E628.Faces76.holes E628.Spread.domain E628.Window75.slack
+E628.Faces76.seats._simp_1_1	proof	0		
+E628.Faces76.twoMultiple	proof	68	E628.Mixed.Scene E628.Plateau.Ready E628.Plateau.multiple E628.Window75.slack E628.Faces76.fourRows E628.Faces76.twoMultiple._proof_1_1	E628.Mixed.Scene E628.Plateau.Ready E628.Plateau.multiple E628.Window75.slack
+E628.Faces76.seats	proof	14		
+E628.Faces76.twoMultiple._proof_1_1	proof	0	E628.Plateau.multiple	
+E628.Faces76.minimalPaid._proof_1_1	proof	0	E628.Faces76.holes E628.Spread.domain	E628.Faces76.holes E628.Spread.domain
+E628.Faces76.fourRows	proof	57	E628.Mixed.Scene E628.Plateau.Ready E628.Plateau.multiple E628.Faces76.hallTwo E628.Plateau.pins E628.Faces76.holes E628.Spread.domain E628.Faces76.twoHoles E628.Faces76.fourRows._proof_1_1	E628.Mixed.Scene E628.Plateau.Ready E628.Plateau.multiple E628.Window75.slack
+E628.Faces76.minimalPaid	proof	75	E628.Mixed.Scene E628.Plateau.Ready E628.Plateau.multiple E628.Faces76.holes E628.Spread.domain E628.Faces76.hallTwo E628.Plateau.pins E628.Faces76.twoHoles E628.Faces76.minimalPaid._proof_1_1	E628.Mixed.Scene E628.Plateau.Ready E628.Plateau.multiple E628.Faces76.holes E628.Spread.domain E628.Window75.slack
+E628.Faces76.hallTwo	proof	51	E628.Mixed.Scene E628.Plateau.Ready E628.Faces76.holes E628.Spread.domain E628.Window75.slack E628.Faces76.seats E628.Faces76.paySeats	E628.Mixed.Scene E628.Plateau.Ready E628.Faces76.holes E628.Spread.domain E628.Window75.slack
+E628.Faces76.fourRows._proof_1_1	proof	0	E628.Faces76.holes E628.Spread.domain	E628.Faces76.holes E628.Spread.domain
+E628.Faces76.faceCap	proof	67	E628.Faces76.Frame E628.Sync.System E628.Faces76.Reach E628.Faces76.cross E628.Faces76.Frame.tri E628.Faces76.edgeInside E628.Faces76.avail E628.Faces76.allowed E628.Faces76.sameLeaf	E628.Faces76.Frame E628.Sync.System E628.Faces76.Reach
+E628.Faces76.edgeInside._proof_1_1	proof	0		
+E628.Faces76.edgeInside	proof	13	E628.Faces76.Frame E628.Sync.System E628.Faces76.Frame.tri E628.Sync.System.count E628.Partners.common E628.Faces76.Frame.whole E628.Sync.System.inside E628.Sync.Target E628.Faces76.turned E628.Faces76.edgeInside._proof_1_1 E628.Faces76.satellite E628.Partners.commonMem E628.Escape.cliqueAdd E628.Faces76.star E628.Sync.simultaneous E628.Faces76.Frame.cut E628.Faces76.Frame.dj	E628.Faces76.Frame E628.Sync.System

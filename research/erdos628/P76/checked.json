@@ -1,0 +1,80 @@
+{
+  "CoreLists": {
+    "sha256": "80ab1c6a04de978994e0776d4d00de46aa94abd077926e4133ab21bceef409c9",
+    "theorems": [
+      "allowed",
+      "paintLeaves",
+      "rootIff",
+      "faceIff"
+    ]
+  },
+  "ForcedLists": {
+    "sha256": "5af7cd02f030eee3b77a60ecc7fb5520c8466970a7ae6b25cf924d66e18db5d5",
+    "theorems": [
+      "frame",
+      "spectrum",
+      "forced",
+      "tight",
+      "coreRank"
+    ]
+  },
+  "StarTransfer": {
+    "sha256": "f86b35d30eeb9e8af6588ae9139cdfac2edeee5ddf9a11c8ea3e01757009fd24",
+    "theorems": [
+      "faceSet",
+      "star",
+      "transfer",
+      "locked",
+      "single",
+      "fiveTransfer"
+    ]
+  },
+  "FaceFan": {
+    "sha256": "6ed5208de8f2932b9e76129701c5d9d058ef82785c53f15a819887e41fdcf642",
+    "theorems": [
+      "turned",
+      "satellite",
+      "fan",
+      "sameColour",
+      "sameLeaf",
+      "cross",
+      "blocked",
+      "witnessMiss"
+    ]
+  },
+  "OmitColumns": {
+    "sha256": "7c7c68cc98a56d592b9de0028515477c829d50cfd10801257fedec01516df4b3",
+    "theorems": [
+      "moveHole",
+      "twoHoles",
+      "choosePins",
+      "reassemble"
+    ]
+  },
+  "DoubleCharge": {
+    "sha256": "184b67d3fc0d7fdfe71275f0ee115ea3e57011cfeb60b22c9365a742921ac7ed",
+    "theorems": [
+      "priceTwo",
+      "doubleSeat",
+      "paySeats",
+      "imageCost"
+    ]
+  },
+  "HallTwice": {
+    "sha256": "b85fe8c9b451740a4f3ef4765c257c34ee383a9a41fa3407054833efabeefa1b",
+    "theorems": [
+      "seats",
+      "hallTwo",
+      "fourRows",
+      "twoMultiple",
+      "minimalPaid"
+    ]
+  },
+  "FaceBound": {
+    "sha256": "aa531e2e54d6d48de2e885878c13ad0a236db1ef80190b22c327591cc42d4522",
+    "theorems": [
+      "edgeInside",
+      "faceCap"
+    ]
+  }
+}
