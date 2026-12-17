@@ -1,0 +1,43 @@
+{
+  "CommonCovers": {
+    "sha256": "ad56a3629eaa0fe7d631691d3b74dc38129dc6133858a835eef8496116c9b66e",
+    "theorems": [
+      "matchRows",
+      "fit",
+      "pairLow",
+      "splitRest",
+      "tailSub",
+      "noInner",
+      "armMem",
+      "endInfo",
+      "endRest",
+      "mergeStable",
+      "fourWays",
+      "optimum",
+      "simultaneous",
+      "firstEdge",
+      "testMono",
+      "monoBound",
+      "volume",
+      "replaceOne",
+      "linear",
+      "realize",
+      "places",
+      "price",
+      "paid",
+      "splitCount",
+      "swing",
+      "side",
+      "noJoin",
+      "scale",
+      "sumPrice",
+      "tariffs",
+      "deficit",
+      "joint",
+      "minimize",
+      "testHard",
+      "spectrum",
+      "localDeficit"
+    ]
+  }
+}
