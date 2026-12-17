@@ -1,0 +1,107 @@
+[
+  {
+    "shift": 0,
+    "vertices": 58159,
+    "switches": 220,
+    "tips": 9240,
+    "C": [
+      207,
+      209
+    ],
+    "N": [
+      205,
+      209
+    ],
+    "no_extension": [
+      205,
+      205
+    ],
+    "five_or_more": [
+      0,
+      0
+    ],
+    "all_flags": [
+      0,
+      4
+    ],
+    "all_rotations": [
+      0,
+      2
+    ],
+    "secondary_edges": 17600,
+    "secondary_sizes": [
+      8,
+      9
+    ]
+  },
+  {
+    "shift": 1,
+    "vertices": 58159,
+    "switches": 220,
+    "tips": 9240,
+    "C": [
+      207,
+      209
+    ],
+    "N": [
+      205,
+      209
+    ],
+    "no_extension": [
+      205,
+      205
+    ],
+    "five_or_more": [
+      0,
+      0
+    ],
+    "all_flags": [
+      0,
+      4
+    ],
+    "all_rotations": [
+      0,
+      2
+    ],
+    "secondary_edges": 17600,
+    "secondary_sizes": [
+      8,
+      9
+    ]
+  },
+  {
+    "shift": 2,
+    "vertices": 58159,
+    "switches": 220,
+    "tips": 9240,
+    "C": [
+      207,
+      209
+    ],
+    "N": [
+      205,
+      209
+    ],
+    "no_extension": [
+      205,
+      205
+    ],
+    "five_or_more": [
+      0,
+      0
+    ],
+    "all_flags": [
+      0,
+      4
+    ],
+    "all_rotations": [
+      0,
+      2
+    ],
+    "secondary_edges": 17600,
+    "secondary_sizes": [
+      8,
+      9
+    ]
+  }
+]

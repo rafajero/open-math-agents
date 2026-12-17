@@ -1,0 +1,32 @@
+{
+  "RotationGain": {
+    "sha256": "12c6d273ab54303a9a5b63419c86b13433a5c82d6e3cb6e460d0ef8a4e826c14",
+    "theorems": [
+      "cleanMem",
+      "twoOutside",
+      "oneBank",
+      "twoBanks",
+      "gatherClean",
+      "freeRow",
+      "formula",
+      "numbers",
+      "flagBound",
+      "rotateMany",
+      "window46",
+      "sameSide",
+      "scaled",
+      "blocked",
+      "fullFrame",
+      "fullTwo",
+      "wholeMass",
+      "whole",
+      "simultaneousPools",
+      "outletMem",
+      "recoverBase",
+      "capacity",
+      "saturated",
+      "jointSide",
+      "switchEdge"
+    ]
+  }
+}
