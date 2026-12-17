@@ -1,0 +1,34 @@
+[
+  {
+    "cases": 1280,
+    "tight": 65,
+    "anchor_only": [
+      2,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "cases": 81900,
+    "scalar": [
+      3,
+      5,
+      2,
+      3,
+      14,
+      15
+    ]
+  },
+  {
+    "N": 25,
+    "vertices": 178,
+    "chi": 4,
+    "kappa": 0,
+    "Wings": 100,
+    "triples": 100,
+    "slack_p1": 600,
+    "fails": "rank 8, full system, Best and global saturation"
+  }
+]

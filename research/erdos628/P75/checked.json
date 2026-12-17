@@ -1,0 +1,84 @@
+{
+  "AnchorRows": {
+    "sha256": "7faef6fa3d03040bc567430e87ae3b629326f93a9f3526b36c3b66e7292c02d6",
+    "theorems": [
+      "wingSub",
+      "outsideCount",
+      "difference",
+      "bonusPos",
+      "changeOne",
+      "exactWing",
+      "pinned"
+    ]
+  },
+  "CreditCost": {
+    "sha256": "d08901a5d994b90a3aeb7a8ee64cae7baffd77b0c44418b793bc78f2aa4381bb",
+    "theorems": [
+      "priceRow",
+      "priceAll",
+      "counts",
+      "firstCredit",
+      "twentyFive",
+      "headroom"
+    ]
+  },
+  "LocalSlack": {
+    "sha256": "ce9209f458a7a82b18c0f2e445b0281886edc318dbeabfbe122b19bd848611cc",
+    "theorems": [
+      "payGaps",
+      "omitted",
+      "awayDomain",
+      "jointOmissions",
+      "rowBound"
+    ]
+  },
+  "MatchSlack": {
+    "sha256": "6118ac7204158ecaf77314f85c2f81f768eeb71db1be00ec2906b99e8ef3af07",
+    "theorems": [
+      "twoNames",
+      "canOmit",
+      "payImage",
+      "matching",
+      "twoRows"
+    ]
+  },
+  "Tariff": {
+    "sha256": "aeb8150322f923c46897123d3440432e743090cbf62e5b619754a063aadf35ae",
+    "theorems": [
+      "linearRate",
+      "bestRate",
+      "weightedBid",
+      "pairedRate",
+      "chargeMultiple",
+      "scaledSlack"
+    ]
+  },
+  "BestPaint": {
+    "sha256": "5f763ec113d2b8dafe29a0f28209d050d33f0f427a00dc426134381a239e3d37",
+    "theorems": [
+      "hallSlack",
+      "bestPaint",
+      "noCredit"
+    ]
+  },
+  "FiveBarrier": {
+    "sha256": "811b812a20db55f6550a5b274e35c80bdb5c59c5db16bef162e7308ae39b2a8f",
+    "theorems": [
+      "fivePins",
+      "sumByRow",
+      "fiveCapacity",
+      "escape",
+      "weightedRow",
+      "weightedAll",
+      "precise"
+    ]
+  },
+  "FixedScene": {
+    "sha256": "852bbe1caa514c83bbaaaa2c256dc4a458524258df491534d06334da7741c4ba",
+    "theorems": [
+      "survive",
+      "localizeReturns",
+      "fixed"
+    ]
+  }
+}
