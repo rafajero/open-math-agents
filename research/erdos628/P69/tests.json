@@ -1,0 +1,96 @@
+[
+  {
+    "name": "single",
+    "witnesses": 1,
+    "pairs": 10,
+    "disconnected": 10,
+    "ordered": 20,
+    "no_route": 20,
+    "triangles_without_bypass": []
+  },
+  {
+    "name": "blocked",
+    "witnesses": 3,
+    "pairs": 30,
+    "disconnected": 30,
+    "ordered": 60,
+    "no_route": 60,
+    "triangles_without_bypass": []
+  },
+  {
+    "name": "tight",
+    "witnesses": 22,
+    "pairs": 220,
+    "disconnected": 220,
+    "ordered": 440,
+    "no_route": 440,
+    "triangles_without_bypass": []
+  },
+  {
+    "name": "larger",
+    "witnesses": 23,
+    "pairs": 230,
+    "disconnected": 230,
+    "ordered": 460,
+    "no_route": 460,
+    "triangles_without_bypass": []
+  },
+  {
+    "name": "pivot",
+    "witnesses": 1,
+    "pairs": 10,
+    "disconnected": 9,
+    "ordered": 20,
+    "no_route": 20,
+    "ordinary_but_not_directed": 2,
+    "bridge_test": 1,
+    "fails_bypass": 1,
+    "triangles_without_bypass": [
+      [
+        3,
+        4,
+        5
+      ]
+    ]
+  },
+  {
+    "name": "both",
+    "witnesses": 22,
+    "pairs": 220,
+    "disconnected": 198,
+    "ordered": 440,
+    "no_route": 440,
+    "ordinary_but_not_directed": 44,
+    "bridge_test": 22,
+    "triangles_without_bypass": []
+  },
+  {
+    "name": "faces1",
+    "witnesses": 1,
+    "pairs": 10,
+    "disconnected": 9,
+    "ordered": 20,
+    "no_route": 20,
+    "ordinary_but_not_directed": 2,
+    "bridge_test": 1,
+    "fails_bypass": 1,
+    "triangles_without_bypass": [
+      [
+        3,
+        4,
+        5
+      ]
+    ]
+  },
+  {
+    "name": "faces22",
+    "witnesses": 22,
+    "pairs": 220,
+    "disconnected": 198,
+    "ordered": 440,
+    "no_route": 440,
+    "ordinary_but_not_directed": 44,
+    "bridge_test": 22,
+    "triangles_without_bypass": []
+  }
+]

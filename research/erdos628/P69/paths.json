@@ -1,0 +1,12 @@
+{
+  "name": "augmented",
+  "order": 3159,
+  "chi": 4,
+  "omega": 4,
+  "paths": 220,
+  "extended": 728,
+  "Q": 22,
+  "ordered_bypass": 440,
+  "no_route": 440,
+  "checked_rank7_upper": 440
+}
