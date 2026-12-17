@@ -1,0 +1,70 @@
+{
+  "AllTurns": {
+    "sha256": "12113d7149dd0dcf8681ef7fa7083c9160b3f4c454d903836fa8eca13c3e362f",
+    "theorems": [
+      "seven",
+      "bankMem",
+      "bankSize",
+      "bankEdges",
+      "balance",
+      "credit",
+      "best",
+      "value",
+      "nbPair",
+      "triNb",
+      "sideValue",
+      "enter",
+      "rowValue",
+      "paid",
+      "evenLow",
+      "minimumPrice",
+      "identity",
+      "hits",
+      "manyFlags",
+      "geoFrame",
+      "geoTwo",
+      "projected",
+      "window49",
+      "side25",
+      "joint25",
+      "scene25",
+      "extraChoices",
+      "fourMem",
+      "countFaces",
+      "globalCounts",
+      "singleCount"
+    ]
+  },
+  "FaceReturns": {
+    "sha256": "9f4a415972d197d469e2c8e41a19b3f8f7eed0c974c3289e84084e68798767c3",
+    "theorems": [
+      "majPair",
+      "countEnabled",
+      "sixOptions",
+      "bundleMem",
+      "twelve",
+      "unitBound",
+      "globalSingles",
+      "back",
+      "exactReturn",
+      "conservation",
+      "origin",
+      "exactTwo",
+      "tipMultiplicity",
+      "tipChoices",
+      "exchange",
+      "exchangeSum"
+    ]
+  },
+  "OptimalFaces": {
+    "sha256": "6f43e98e1f3e3b7b63f1d97553041d5ee87d8e2781c0f2c780b41d90d2646f5b",
+    "theorems": [
+      "sameColours",
+      "switchCost",
+      "surplusBound",
+      "optimum",
+      "pinTwice",
+      "colourDeficit"
+    ]
+  }
+}
