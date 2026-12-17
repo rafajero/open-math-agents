@@ -1,0 +1,90 @@
+E628.Six79.upperOne._simp_1_3	proof	0		
+E628.Six79.price._simp_1_2	proof	0		
+E628.Six79.floorRank._proof_1_3	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.floorRank	proof	58	E628.Block.rk E628.Six79.floorRank._simp_1_1 E628.Six79.floorRank._simp_1_2 E628.Block.rmono E628.Block.runion E628.Six79.floorRank._proof_1_3	E628.Block.rk
+E628.Six79.price._proof_1_3	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.floorRank._simp_1_2	proof	0		
+E628.Six79.upperOne	proof	66	E628.Block.rk E628.Six79.upperOne._simp_1_1 E628.Six79.upperOne._simp_1_2 E628.Six79.upperOne._simp_1_3 E628.Block.stableLow E628.Block.rmono E628.Block.runion E628.Six79.upperOne._proof_1_4	E628.Block.rk
+E628.Six79.dropOne	proof	31	E628.Block.rk TihanyCompression.lower E628.Six79.dropOne._proof_1_1	E628.Block.rk
+E628.Six79.upperOne._simp_1_2	proof	0		
+E628.Six79.dropOne._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.pin	proof	53	E628.Block.rk E628.Block.rmono	E628.Block.rk
+E628.Six79.floorRank._simp_1_1	proof	0		
+E628.Six79.upperOne._proof_1_4	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.price._simp_1_1	proof	0		
+E628.Six79.price	proof	9	E628.Block.rk TihanyCompression.lower E628.Six79.price._simp_1_1 E628.Six79.price._simp_1_2 E628.Block.rmono E628.Block.runion E628.Six79.price._proof_1_3	E628.Block.rk
+E628.Six79.upperOne._simp_1_1	proof	0		
+E628.Six79.balance._proof_1_4	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.fibre	def	8		
+E628.Six79.sideDrop	proof	20	E628.Six79.fibre E628.Six79.dropOne	E628.Six79.fibre E628.Block.rk
+E628.Six79.balance	proof	27	E628.Block.rk E628.Block.rmono E628.Six79.upperOne E628.Six79.balance._simp_1_1 E628.Six79.balance._simp_1_2 E628.Six79.balance._simp_1_3 E628.Block.runion E628.Six79.balance._proof_1_4 E628.Six79.balance._proof_1_5 E628.Six79.pin	E628.Block.rk
+E628.Six79.balance._simp_1_2	proof	0		
+E628.Six79.crossed	proof	44	E628.Block.rk E628.Six79.fibre E628.Block.Stable E628.Block.Critical E628.Six79.fibreFacts E628.Six79.sideDrop E628.Block.runion E628.Block.stableLow E628.Six79.balance E628.Block.rmono E628.CoreIntersection.extract	E628.Block.rk E628.Six79.fibre E628.Block.Critical
+E628.Six79.fibreFacts	proof	12	E628.Six79.fibre E628.Block.Stable	E628.Six79.fibre E628.Block.Stable
+E628.Six79.balance._simp_1_1	proof	0		
+E628.Six79.balance._proof_1_5	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.balance._simp_1_3	proof	0		
+E628.Six79.forceLink	proof	29	E628.Block.Split E628.Block.rk E628.PinnedEdge.pinned	E628.Block.Split E628.Block.rk E628.Partners.common
+E628.Six79.sideRank	proof	15	E628.Block.rk E628.Block.Stable E628.Six79.stableLoss E628.Six79.upperOne E628.Six79.sideRank._proof_1_1 E628.Six79.pin	E628.Block.rk E628.Block.Stable
+E628.Six79.stableLoss	proof	7	E628.Block.Stable E628.Six79.stableLoss._simp_1_1 E628.Six79.stableLoss._simp_1_2 E628.Block.rk E628.Block.rmono E628.Block.runion E628.Block.stableLow	E628.Block.Stable E628.Block.rk
+E628.Six79.sideRank._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.stableLoss._simp_1_2	proof	0		
+E628.Six79.exactLock	proof	68	E628.Six79.locked	E628.Six79.locked
+E628.Six79.locked	def	41		
+E628.Six79.lock	proof	45	E628.Block.rk E628.Block.Stable E628.Six79.locked	E628.Block.rk E628.Block.Stable E628.Six79.locked
+E628.Six79.stableLoss._simp_1_1	proof	0		
+E628.Six79.arc	def	8		
+E628.Six79.multiGlue	proof	16	E628.Six79.escapes E628.Six79.arc	E628.Six79.escapes E628.Block.rk
+E628.Six79.barrier._simp_1_3	proof	0		
+E628.Six79.cutPrice	proof	46	E628.Six79.escapes E628.Block.rk E628.Block.rmono E628.Block.runion E628.Six79.multiGlue	E628.Six79.escapes E628.Block.rk
+E628.Six79.barrier._simp_1_1	proof	0		
+E628.Six79.barrier	proof	54	E628.Block.rk E628.Six79.escapes E628.Six79.barrier._simp_1_2 E628.Six79.barrier._simp_1_1 E628.Six79.barrier._simp_1_3 E628.Six79.cutPrice E628.Six79.barrier._proof_1_4	E628.Block.rk E628.Six79.escapes
+E628.Six79.escapes	def	12	E628.Six79.arc	
+E628.Six79.barrier._proof_1_4	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.barrier._simp_1_2	proof	0		
+E628.Six79.shielded	proof	29	E628.Block.Stable E628.Six79.patch	E628.Block.Stable E628.Block.rk
+E628.Six79.patch	proof	10		E628.Block.rk
+E628.Six79.residualCost	proof	65	E628.Block.rk E628.Block.rmono E628.Block.runion	E628.Block.rk
+E628.Six79.trim._proof_1	proof	0		
+E628.Six79.away	proof	19	E628.Block.rk E628.Six79.trim E628.Six79.smaller OMA.R_Erdos628_erdos_628_R2.color_minimum	E628.Block.rk E628.Six79.trim
+E628.Six79.trim._proof_2	proof	0		
+E628.Six79.retain	proof	39	E628.Block.Critical E628.Six79.trim E628.Block.rk E628.Six79.pin E628.Six79.smaller	E628.Block.Critical E628.Six79.trim E628.Block.rk
+E628.Six79.centre	proof	26	E628.Block.Critical E628.Six79.trim E628.Block.rk E628.Six79.smaller E628.Six79.pin E628.Block.nb E628.Block.nbMem E628.Block.minDegree E628.Six79.centre._proof_1_1	E628.Block.Critical E628.Six79.trim E628.Block.rk E628.Block.nb
+E628.Six79.centre._proof_1_1	proof	0	E628.Block.nb E628.Six79.trim E628.Block.rk	E628.Block.nb E628.Six79.trim
+E628.Six79.smaller	proof	13	E628.Block.rk E628.Six79.trim OMA.R_Erdos628_erdos_628_R2.color_minimum	E628.Block.rk E628.Six79.trim
+E628.Six79.trim	def	7	E628.Six79.trim._proof_1 E628.Six79.trim._proof_2	
+E628.Six79.oneGraph._simp_1_3	proof	0		
+E628.Six79.oneGraph._proof_1_5	proof	0	E628.Block.rk E628.Six79.trim	E628.Block.rk E628.Six79.trim
+E628.Six79.oneGraph._simp_1_1	proof	0		
+E628.Six79.oneGraph._simp_1_2	proof	0		
+E628.Six79.oneGraph._simp_1_4	proof	0		
+E628.Six79.oneGraph	proof	25	E628.Block.rk E628.Block.Stable E628.Six79.oneGraph._simp_1_4 E628.Six79.oneGraph._simp_1_1 E628.Six79.oneGraph._simp_1_2 E628.Six79.oneGraph._simp_1_3 E628.Six79.trim E628.Block.rmono E628.Six79.stableLoss E628.Six79.oneGraph._proof_1_5 E628.Six79.away	E628.Block.rk E628.Block.Stable E628.Six79.trim
+E628.Six79.starRank	proof	7	E628.Block.rk E628.Six79.trim E628.Six79.smaller	E628.Block.rk E628.Six79.trim
+E628.Six79.costlyOutside	proof	44	E628.Block.rk E628.Block.Stable E628.Six79.shielded E628.Six79.costlyOutside._simp_1_1 E628.Six79.costlyOutside._simp_1_2 E628.Six79.residualCost E628.Six79.costlyOutside._proof_1_3	E628.Block.rk E628.Block.Stable
+E628.Six79.crossedRoute._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.costlyOutside._proof_1_3	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.crossedRoute	proof	22	E628.Block.rk E628.Block.Critical E628.ExchangeRoute.Step E628.Six79.balance E628.CoreIntersection.extract E628.Six79.crossedRoute._proof_1_1 E628.Six79.crossedRoute._proof_1_2 E628.ExchangeRoute.route E628.Six79.crossedRoute._proof_1_3	E628.Block.rk E628.Block.Critical E628.ExchangeRoute.Step
+E628.Six79.costlyOutside._simp_1_2	proof	0		
+E628.Six79.crossedRoute._proof_1_2	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.crossedRoute._proof_1_3	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.joint	proof	10	E628.Block.rk E628.Six79.floorRank E628.Block.Critical E628.CoreIntersection.extract E628.Six79.pin E628.Six79.dropOne	E628.Block.rk E628.Block.Critical
+E628.Six79.costlyOutside._simp_1_1	proof	0		
+E628.Six79.noBlocks._proof_1_1	proof	0	E628.Six79.support	E628.Six79.support
+E628.Six79.noBlocks._simp_1_3	proof	0		
+E628.Six79.noBlocks	proof	32	E628.Six79.support E628.Six79.smallImage E628.Six79.noBlocks._proof_1_1 E628.Six79.noBlocks._simp_1_3 E628.Six79.noBlocks._proof_1_4	E628.Six79.support
+E628.Six79.smallImage	proof	12	E628.Six79.support E628.Six79.smallImage._proof_1_1	E628.Six79.support
+E628.Six79.noBlocks._proof_1_4	proof	0	E628.Six79.support	
+E628.Six79.support	def	8		
+E628.Six79.support.eq_1	proof	0	E628.Six79.support	E628.Six79.support
+E628.Six79.smallImage._proof_1_1	proof	0		
+E628.Six79.insideSide	proof	44	E628.Block.rk E628.Block.Stable E628.Six79.insideSide._simp_1_1 E628.Six79.insideSide._simp_1_2 E628.Block.rmono E628.Block.runion E628.Block.stableLow E628.Six79.insideSide._proof_1_3	E628.Block.rk E628.Block.Stable
+E628.Six79.insideSide._proof_1_3	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.insideSide._simp_1_2	proof	0		
+E628.Six79.loadFloor	proof	30	E628.Block.rk E628.Block.Stable E628.Block.rmono E628.Block.runion E628.Block.stableLow E628.Six79.loadFloor._proof_1_1	E628.Block.rk E628.Block.Stable
+E628.Six79.fault	def	8		
+E628.Six79.loadFloor._proof_1_1	proof	0	E628.Block.rk	E628.Block.rk
+E628.Six79.conflict	proof	11	E628.Six79.support E628.Six79.fault E628.Six79.noBlocks	E628.Six79.support E628.Six79.fault
+E628.Six79.insideSide._simp_1_1	proof	0		
+E628.Six79.simultaneous._simp_1_1	proof	0		
+E628.Six79.simultaneous	proof	23	E628.Six79.support E628.Block.rk E628.Block.Stable E628.Six79.fault E628.Six79.loadFloor E628.Six79.simultaneous._simp_1_1 E628.Six79.allAnchor	E628.Six79.support E628.Block.rk E628.Block.Stable E628.Six79.fault
+E628.Six79.allAnchor	proof	9	E628.Six79.support E628.Six79.fault E628.Six79.conflict	E628.Six79.support E628.Six79.fault

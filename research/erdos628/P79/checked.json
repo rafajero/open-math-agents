@@ -1,0 +1,93 @@
+{
+  "ColourCost79": {
+    "sha256": "4717fd3fbc094d671300dae55092072722fa63acaae72aca5f2850dd88760881",
+    "theorems": [
+      "price",
+      "dropOne",
+      "pin",
+      "floorRank",
+      "upperOne"
+    ]
+  },
+  "Crossed79": {
+    "sha256": "5661ccd49ff9d5bd2e0d294d690276d0596ba24c8a1689d7db16d0b7059a50c9",
+    "theorems": [
+      "fibreFacts",
+      "sideDrop",
+      "balance",
+      "crossed"
+    ]
+  },
+  "SideLock79": {
+    "sha256": "df018b2c33429af27910c7d8073355addb9040b5f50009463e068bd61d623c16",
+    "theorems": [
+      "stableLoss",
+      "sideRank",
+      "forceLink",
+      "lock",
+      "exactLock"
+    ]
+  },
+  "MultiRoute79": {
+    "sha256": "eab5cf1f0fb9cf181e93cc9d0343ce32df0c98259feb4fc78db1ab9ca2f97cc7",
+    "theorems": [
+      "multiGlue",
+      "cutPrice",
+      "barrier"
+    ]
+  },
+  "Outside79": {
+    "sha256": "d4bf3fcdda58e32076654e396419ba5ecce05a208b24fe3392e629a2f3b4c30a",
+    "theorems": [
+      "patch",
+      "shielded",
+      "residualCost"
+    ]
+  },
+  "Trim79": {
+    "sha256": "4bc9b7d415844c0d9a16a8d720928628c65aa632e755a774323c63bc8bcfdaf2",
+    "theorems": [
+      "smaller",
+      "away",
+      "centre",
+      "retain"
+    ]
+  },
+  "TrimRank79": {
+    "sha256": "c335a8d959c0a27fc25b97535b4efbd0317326c456cb675925c362d9d682195d",
+    "theorems": [
+      "starRank",
+      "oneGraph"
+    ]
+  },
+  "Common79": {
+    "sha256": "5dee20d83ec546d2044af9a6ee073e971db81328779d525b6ed720fea913c489",
+    "theorems": [
+      "joint",
+      "crossedRoute",
+      "costlyOutside"
+    ]
+  },
+  "NoBlocks79": {
+    "sha256": "a59ec70a2947ea87ecc579dd2aeb2597f088b9b82fdd08e933131b6cbcece6f1",
+    "theorems": [
+      "smallImage",
+      "noBlocks"
+    ]
+  },
+  "Load79": {
+    "sha256": "06272a02e14fc27cb0e2b69be2326ae86382a8a1a54f0497c88d3ebb8b034d5d",
+    "theorems": [
+      "conflict",
+      "loadFloor",
+      "insideSide"
+    ]
+  },
+  "Simultaneous79": {
+    "sha256": "91b8632c38a65d4493f250e4bb32a906b94ed57f6bcdc92efde28d3d175aa71e",
+    "theorems": [
+      "allAnchor",
+      "simultaneous"
+    ]
+  }
+}
