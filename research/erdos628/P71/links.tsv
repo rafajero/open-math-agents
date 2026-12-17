@@ -1,0 +1,130 @@
+E628.Spread.penaltyPos	proof	31	E628.Spread.penalty E628.Spread.penaltyPos._proof_1_1 E628.Spread.penaltyPos._proof_1_2 E628.Spread.penaltyPos._proof_1_3 E628.Spread.penaltyPos._proof_1_4	E628.Spread.penalty
+E628.Spread.account._proof_1_3	proof	0	E628.Spread.mass Derived.loadAt	E628.Spread.mass Derived.loadAt
+E628.Spread.upperDomain	proof	558	E628.Spread.domain E628.Spread.blocks E628.Sieve.region E628.Sieve.wing E628.Partners.common E628.Coherent.pruned E628.Global.Distances	E628.Spread.domain E628.Sieve.region
+E628.Spread.rejectAll._proof_1_1	proof	0	E628.Coherent.fresh E628.Partners.common E628.Block.rk	E628.Coherent.fresh E628.Partners.common
+E628.Spread.reject._simp_1_2	proof	0		
+E628.Spread.coherent	proof	565	E628.Mixed.Scene E628.Plateau.Ready E628.Spread.Twice E628.Spread.need E628.Plateau.multiple E628.Spread.top E628.Spread.domain E628.Spread.chooseTwice E628.Global.triangles E628.Sync.Target E628.Global.triangleMem E628.Turn.strip E628.Partners.common E628.Mixed.Scene.sd E628.Spread.fullBound E628.Global.feasible E628.Plateau.pins E628.Spread.domainSub	E628.Mixed.Scene E628.Plateau.Ready E628.Spread.Twice E628.Spread.need E628.Plateau.multiple E628.Spread.top E628.Spread.domain
+E628.Spread.pairLoss	proof	214	E628.Spread.bid Derived.loadAt E628.Spread.joinedRows E628.Spread.monotoneLoad E628.Spread.joinLoad	Derived.loadAt E628.Spread.joinedRows E628.Spread.loss
+E628.Spread.Screen.mk._flat_ctor	def	0	E628.Partners.common E628.Spread.Screen.mk	E628.Partners.common E628.Spread.Screen
+E628.Spread.hardMono	proof	1026	E628.Coherent.hard E628.Coherent.rest	E628.Coherent.hard
+E628.Spread.smallSlack._proof_1_1	proof	0	E628.Spread.budget E628.Spread.across E628.Spread.loss Derived.loadAt E628.Spread.need	E628.Spread.budget E628.Spread.across E628.Spread.loss Derived.loadAt E628.Spread.need
+E628.Spread.account	proof	150	E628.Spread.loss Derived.loadAt E628.Spread.penalty E628.Spread.account._proof_1_1 E628.Spread.budget E628.Spread.mass E628.Spread.across E628.Spread.columns E628.Spread.horizontal E628.Spread.account._proof_1_3	E628.Spread.budget E628.Spread.mass E628.Spread.across E628.Spread.loss Derived.loadAt
+E628.Spread.joinLoad._simp_1_1	proof	0		
+E628.Spread.bid._proof_1_1	proof	0		
+E628.Spread.Twice	def	428	E628.Plateau.pins	
+E628.Spread.chain	proof	1125	E628.Mixed.Scene E628.Block.rk E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.Ready E628.Plateau.Paint E628.Partners.common E628.Plateau.pins E628.Kempe.Step E628.Plateau.Frozen E628.Spread.fixedPalette E628.Spread.domainSub E628.Global.Witness E628.Plateau.surplusChain E628.Global.feasible	E628.Mixed.Scene E628.Block.rk E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.Ready E628.Plateau.Paint E628.Partners.common E628.Kempe.Step
+E628.Spread.lossNonneg	proof	605	E628.Spread.penalty E628.Spread.penaltyPos	E628.Spread.loss
+E628.Spread.unavoidable	proof	799	E628.Mixed.Scene E628.Block.rk E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.Ready E628.Plateau.pins E628.Coherent.Pass E628.Partners.common E628.Global.feasible E628.Global.Witness E628.Global.witnessOf E628.Plateau.Paint E628.Block.Proper E628.Global.Witness.proper E628.Global.Witness.size E628.Plateau.Frozen E628.Spread.fixedPalette E628.Spread.rigid E628.Coherent.testMono E628.Sync.Target E628.Turn.strip E628.Mixed.Scene.sd E628.Mixed.Scene.cap E628.Global.Witness.inside E628.Plateau.injective	E628.Mixed.Scene E628.Block.rk E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.Ready E628.Coherent.Pass E628.Partners.common
+E628.Spread.joinLoad	proof	202	E628.Spread.joinedRows E628.Spread.joinLoad._simp_1_2 E628.Spread.joinLoad._simp_1_1 Derived.loadAt	Derived.loadAt E628.Spread.joinedRows
+E628.Spread.oneMore	proof	1050	E628.Mixed.Scene E628.Block.rk E628.Plateau.pins E628.Spread.Few E628.Partners.common E628.Spread.failOuter E628.Spread.singletonPass E628.Spread.oneMore._proof_1_1	E628.Mixed.Scene E628.Block.rk E628.Plateau.pins E628.Spread.Few E628.Partners.common
+E628.Spread.sharp._proof_1_2	proof	0	E628.Spread.need E628.Spread.across E628.Spread.drift E628.Spread.top	E628.Spread.need E628.Spread.across E628.Spread.drift E628.Spread.top
+E628.Spread.top	def	266	E628.Spread.budget	
+E628.Spread.jointFloor._proof_1_4	proof	0	E628.Plateau.multiple E628.Mixed.refuge E628.Block.rk E628.Global.subtotal E628.Trio.score E628.Global.total E628.Mixed.reserve	E628.Plateau.multiple E628.Mixed.refuge
+E628.Spread.columns	proof	112	Derived.loadAt E628.Spread.mass E628.Spread.columns._simp_1_1	Derived.loadAt E628.Spread.mass
+E628.Spread.blocks	def	518	E628.Sieve.region E628.Coherent.pruned E628.Global.Distances E628.Partners.common	
+E628.Spread.double	proof	310	E628.Spread.Screen E628.Spread.joinedRows E628.Partners.common E628.Spread.Screen.inP E628.Spread.need E628.Spread.mass E628.Spread.budget E628.Spread.paired E628.Spread.Screen.sub E628.Spread.screenMass E628.Spread.below	E628.Spread.Screen E628.Spread.need E628.Spread.mass E628.Spread.joinedRows E628.Spread.top
+E628.Spread.penaltyGap	proof	41	E628.Spread.penalty E628.Spread.penaltyGap._proof_1_2	E628.Spread.penalty
+E628.Spread.saturated	proof	632	E628.Spread.Screen E628.Spread.top E628.Spread.need E628.Partners.common E628.Spread.Screen.inP Derived.loadAt E628.Spread.across E628.Spread.smallSlack E628.Spread.Screen.sub E628.Spread.below	E628.Spread.Screen E628.Spread.top E628.Spread.need E628.Partners.common
+E628.Spread.penaltyPos._proof_1_4	proof	0		
+E628.Spread.exactSlack._proof_1_3	proof	0	E628.Spread.budget E628.Spread.across E628.Spread.penalty Derived.loadAt E628.Spread.need	E628.Spread.budget E628.Spread.across E628.Spread.penalty Derived.loadAt E628.Spread.need
+E628.Spread.rigid	proof	693	E628.Mixed.Scene E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.Ready E628.Plateau.pins E628.Spread.Twice E628.Partners.common E628.Spread.chooseTwice E628.Spread.omitCore E628.Spread.saturated E628.Spread.asScreen	E628.Mixed.Scene E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.Ready E628.Plateau.pins E628.Partners.common
+E628.Spread.outer	proof	1034	E628.Coherent.Pass E628.Plateau.Miss E628.Coherent.rest E628.Block.Stable E628.Coherent.hard E628.Spread.allowed E628.Coherent.testHard E628.Spread.hardMono	E628.Coherent.Pass E628.Plateau.Miss E628.Coherent.hard E628.Spread.allowed
+E628.Spread.oneMore._proof_1_1	proof	0	E628.Plateau.pins E628.Block.rk	E628.Plateau.pins
+E628.Spread.domain	def	528	E628.Spread.blocks	
+E628.Spread.chooseTwice	proof	433	E628.Plateau.Ready E628.Plateau.pins E628.Spread.Twice	E628.Plateau.Ready E628.Spread.Twice
+E628.Spread.optimum._proof_1_2	proof	0		
+E628.Spread.exactSlack	proof	350	E628.Spread.Screen E628.Spread.budget E628.Spread.mass E628.Spread.across E628.Spread.loss Derived.loadAt E628.Spread.account E628.Spread.Screen.sub E628.Spread.top E628.Spread.need E628.Spread.drift E628.Spread.penalty E628.Spread.exactSlack._proof_1_3 E628.Spread.screenMass	E628.Spread.Screen E628.Spread.top E628.Spread.need E628.Spread.drift E628.Spread.across
+E628.Spread.penaltyGap._proof_1_2	proof	0		
+E628.Spread.best	proof	58	E628.Spread.optimum	E628.Spread.budget
+E628.Spread.Trigger	def	851	E628.Spread.blocks E628.Coherent.Pass E628.Partners.common E628.Plateau.Gap E628.Coherent.excess	
+E628.Spread.bestPositive._proof_1_1	proof	0		
+E628.Spread.reject	proof	1057	E628.Mixed.Scene E628.Block.rk E628.Partners.common E628.Spread.Few E628.Global.feasible E628.Global.Witness E628.Global.witnessOf E628.Global.Witness.inside E628.Global.Witness.count E628.Plateau.anchorMem E628.Spread.reject._simp_1_1 E628.Spread.reject._simp_1_2 E628.Spread.reject._simp_1_3 E628.Plateau.pins E628.Spread.oneMore E628.Spread.reject._proof_1_4	E628.Mixed.Scene E628.Block.rk E628.Partners.common E628.Spread.Few E628.Global.feasible
+E628.Spread.loss.eq_1	proof	0	E628.Spread.loss	E628.Spread.loss E628.Spread.penalty
+E628.Spread.need	def	263		
+E628.Spread.countTwice._proof_1_1	proof	0	E628.Spread.omitCore E628.Spread.joinedRows E628.Plateau.pins	E628.Spread.omitCore E628.Spread.joinedRows
+E628.Spread.near	proof	389	E628.Spread.Screen Derived.loadAt E628.Spread.across E628.Spread.need E628.Spread.top E628.Spread.drift E628.Spread.exactSlack E628.Spread.penalty E628.Spread.penaltyGap E628.Spread.penaltyPos	E628.Spread.Screen Derived.loadAt E628.Spread.across E628.Spread.need E628.Spread.top
+E628.Spread.Screen.rec	aux	271		E628.Spread.Screen E628.Partners.common E628.Spread.Screen.mk
+E628.Spread.triggerSecond	proof	876	E628.Mixed.Scene E628.Block.rk E628.Plateau.Ready E628.Spread.Trigger E628.Spread.blocks E628.Coherent.Pass E628.Partners.common E628.Plateau.Gap E628.Coherent.excess E628.Plateau.pins E628.Spread.triggerSecond._proof_1_1 E628.Spread.complete E628.Spread.singletonPass E628.Plateau.second E628.Mixed.pivot E628.Coherent.Credit E628.Global.Witness E628.Coherent.fresh E628.Coherent.realize E628.Coherent.replaceOne E628.Sync.Target E628.Turn.strip E628.Mixed.Scene.sd E628.Mixed.Scene.cap E628.Global.feasible E628.Global.fromWitness	E628.Mixed.Scene E628.Block.rk E628.Plateau.Ready E628.Spread.Trigger E628.Plateau.pins
+E628.Spread.optimum	proof	47	E628.Spread.budget E628.Spread.optimum._proof_1_1	E628.Spread.budget
+E628.Spread.ceilings	proof	959	E628.Mixed.Scene E628.Block.rk E628.Spread.Trigger E628.Mixed.ceilingSum E628.Sieve.region E628.Mixed.quiet E628.Global.feasible E628.Plateau.adjusted E628.Plateau.multiple E628.Spread.subsetMultiple E628.Plateau.ready E628.Global.total E628.Global.alternative E628.Mixed.Scene.cap E628.Sync.Target E628.Partners.common E628.Turn.strip E628.Mixed.Scene.sd E628.Plateau.anchorMem	E628.Mixed.Scene E628.Block.rk E628.Spread.Trigger E628.Mixed.ceilingSum E628.Sieve.region E628.Mixed.quiet
+E628.Spread.independent	proof	783	E628.Mixed.Scene E628.Spread.blocks E628.Spread.need E628.Spread.top E628.Spread.domain E628.Spread.mass E628.Spread.joinedRows SumnerNeighbour.diff Derived.loadAt E628.Spread.sharp E628.Spread.blockScreen E628.Spread.double	E628.Mixed.Scene E628.Spread.blocks E628.Spread.need E628.Spread.top E628.Spread.domain E628.Spread.mass E628.Spread.joinedRows
+E628.Spread.joinedRows.eq_1	proof	0	E628.Spread.joinedRows	E628.Spread.joinedRows
+E628.Spread.rejectAll	proof	1109	E628.Mixed.Scene E628.Block.rk E628.Partners.common E628.Spread.Few E628.Global.feasible E628.Global.Witness E628.Global.witnessOf E628.Sync.Target E628.Turn.strip E628.Mixed.Scene.sd E628.Plateau.anchorMem E628.Mixed.repin E628.Mixed.Scene.cap E628.Global.Witness.proper E628.Global.Witness.size E628.Coherent.fresh E628.Coherent.volume E628.Coherent.Pass E628.Coherent.testMono E628.Block.Proper E628.Spread.failOuter E628.Spread.rejectAll._proof_1_1	E628.Mixed.Scene E628.Block.rk E628.Partners.common E628.Spread.Few E628.Global.feasible
+E628.Spread.budget	def	27		
+E628.Spread.jointFloor._proof_1_2	proof	0	E628.Plateau.multiple E628.Mixed.reserve E628.Block.rk E628.Global.subtotal E628.Trio.score E628.Global.total E628.Mixed.refuge	E628.Plateau.multiple E628.Mixed.reserve
+E628.Spread.jointFloor._proof_1_3	proof	0	E628.Plateau.multiple E628.Mixed.reserve E628.Block.rk E628.Global.subtotal E628.Trio.score E628.Global.total E628.Mixed.refuge	E628.Plateau.multiple E628.Mixed.reserve
+E628.Spread.mass	def	110		
+E628.Spread.recover	proof	447		
+E628.Spread.reject._simp_1_1	proof	0		
+E628.Spread.joinedRows	def	191		
+E628.Spread.slackTest._proof_1_1	proof	0	E628.Spread.need E628.Plateau.multiple E628.Spread.top E628.Spread.domain E628.Block.rk	E628.Spread.need E628.Plateau.multiple E628.Spread.top E628.Spread.domain
+E628.Spread.slackTest._proof_1_2	proof	0	E628.Block.rk E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.multiple	
+E628.Spread.jointFloor._proof_1_1	proof	0	E628.Plateau.multiple E628.Global.total E628.Block.rk E628.Global.subtotal E628.Trio.score E628.Mixed.reserve E628.Mixed.refuge	E628.Plateau.multiple E628.Global.total
+E628.Spread.Screen.mk	aux	273		E628.Partners.common E628.Spread.Screen
+E628.Spread.bestPositive	proof	925	E628.Spread.budget E628.Spread.best E628.Spread.bestPositive._proof_1_2	E628.Spread.budget
+E628.Spread.Screen	ind	271		
+E628.Spread.countTwice	proof	452	E628.Spread.Screen E628.Spread.omitCore E628.Spread.Twice E628.Plateau.pins E628.Spread.joinedRows E628.Spread.Screen.size E628.Spread.countTwice._proof_1_3 E628.Spread.countTwice._proof_1_1 E628.Spread.countTwice._proof_1_2 E628.Spread.recover	E628.Spread.Screen E628.Spread.omitCore E628.Spread.Twice E628.Plateau.multiple E628.Spread.mass E628.Spread.joinedRows
+E628.Spread.columns._simp_1_1	proof	0		
+E628.Spread.edgeSlack	proof	358	E628.Spread.Screen E628.Partners.common E628.Spread.Screen.test E628.Spread.Screen.inP	E628.Spread.Screen SumnerNeighbour.diff
+E628.Spread.costly	proof	611	E628.Spread.loss E628.Spread.penalty E628.Spread.costly._proof_1_1	E628.Spread.loss
+E628.Spread.joinLoad._simp_1_2	proof	0		
+E628.Spread.penalty	def	29		
+E628.Spread.failOuter	proof	1046	E628.Spread.Few E628.Plateau.Miss E628.Coherent.hard E628.Spread.allowed E628.Coherent.Pass E628.Spread.outer	E628.Spread.Few E628.Coherent.Pass
+E628.Spread.horizontal._proof_1_3	proof	0	E628.Spread.across	
+E628.Spread.Screen.casesOn	def	271	E628.Spread.Screen E628.Partners.common E628.Spread.Screen.mk E628.Spread.Screen.rec	E628.Spread.Screen E628.Partners.common E628.Spread.Screen.mk
+E628.Spread.below	proof	305	E628.Spread.Screen E628.Partners.common E628.Spread.Screen.test	E628.Spread.Screen E628.Partners.common E628.Spread.need E628.Spread.across
+E628.Spread.Few	def	1043	E628.Plateau.Miss E628.Coherent.hard E628.Spread.allowed	
+E628.Spread.bid._proof_1_4	proof	0		
+E628.Spread.horizontal	proof	124	E628.Spread.across E628.Spread.horizontal._simp_1_1 E628.Spread.horizontal._simp_1_2 Derived.loadAt Derived.loadAt.eq_1 E628.Spread.horizontal._proof_1_3	E628.Spread.across Derived.loadAt
+E628.Spread.Screen.sub	proof	276	E628.Spread.Screen	E628.Spread.Screen
+E628.Spread.allCores	proof	1164	E628.Mixed.Scene E628.Plateau.Ready E628.Spread.Twice SumnerNeighbour.diff E628.Spread.omitCore E628.Spread.need E628.Spread.top E628.Plateau.multiple E628.Spread.chooseTwice E628.Global.triangles E628.Sync.Target E628.Global.triangleMem E628.Turn.strip E628.Partners.common E628.Mixed.Scene.sd E628.Global.feasible E628.Plateau.pins Varredura.distancias Varredura.dispersao Derived.loadAt E628.Spread.sharp E628.Spread.screenOf E628.Spread.fullBound	E628.Mixed.Scene E628.Plateau.Ready E628.Spread.Twice SumnerNeighbour.diff E628.Spread.omitCore E628.Spread.need E628.Spread.top E628.Plateau.multiple
+E628.Spread.countTwice._proof_1_3	proof	0	E628.Spread.omitCore E628.Spread.joinedRows E628.Plateau.pins	E628.Spread.omitCore E628.Spread.joinedRows
+E628.Spread.reject._simp_1_3	proof	0		
+E628.Spread.countTwice._proof_1_2	proof	0	E628.Spread.omitCore E628.Spread.joinedRows E628.Plateau.pins	E628.Spread.omitCore E628.Spread.joinedRows
+E628.Spread.bestPositive._proof_1_2	proof	0		
+E628.Spread.penaltyGap._proof_1_1	proof	0		
+E628.Spread.screenMass	proof	300	E628.Spread.Screen E628.Spread.mass E628.Spread.Screen.size	E628.Spread.Screen E628.Spread.mass
+E628.Spread.omitCore.eq_1	proof	0	E628.Spread.omitCore	E628.Spread.omitCore
+E628.Spread.paired	proof	222	E628.Spread.mass E628.Spread.across E628.Spread.joinedRows Derived.loadAt E628.Spread.loss E628.Spread.pairLoss E628.Spread.budget E628.Spread.paired._proof_1_1 E628.Spread.account E628.Spread.columns	E628.Spread.mass E628.Spread.across E628.Spread.joinedRows E628.Spread.budget
+E628.Spread.horizontal._simp_1_2	proof	0		
+E628.Spread.loss	def	148	E628.Spread.penalty	
+E628.Spread.triggerSecond._proof_1_1	proof	0	E628.Plateau.pins E628.Block.rk	E628.Plateau.pins
+E628.Spread.singletonPass	proof	859	E628.Mixed.Scene E628.Block.rk E628.Plateau.pins E628.Global.feasible E628.Coherent.Pass E628.Partners.common E628.Global.Witness E628.Global.witnessOf E628.Plateau.Paint E628.Block.Proper E628.Global.Witness.proper E628.Global.Witness.size E628.Plateau.Frozen E628.Plateau.fixed E628.Mixed.Scene.cap E628.Sync.Target E628.Turn.strip E628.Mixed.Scene.sd E628.Coherent.testMono E628.Global.Witness.inside E628.Plateau.injective	E628.Mixed.Scene E628.Block.rk E628.Plateau.pins E628.Coherent.Pass E628.Partners.common
+E628.Spread.optimum._proof_1_1	proof	0		
+E628.Spread.blockScreen	proof	764	E628.Mixed.Scene E628.Spread.blocks E628.Partners.common E628.Coherent.pruned E628.Sieve.region E628.Global.Distances E628.Spread.Screen.mk E628.Spread.domain E628.Global.triangles E628.Sync.Target E628.Global.triangleMem E628.Turn.strip E628.Mixed.Scene.sd E628.Plateau.anchorMem	E628.Mixed.Scene E628.Spread.blocks E628.Spread.Screen E628.Spread.domain
+E628.Spread.Screen.inP	proof	277	E628.Spread.Screen	E628.Spread.Screen E628.Partners.common
+E628.Spread.sharp._simp_1_1	proof	0	E628.Spread.penalty E628.Spread.penaltyZero	E628.Spread.penalty
+E628.Spread.drift	def	347	E628.Spread.penalty Derived.loadAt	
+E628.Spread.slackTest	proof	941	E628.Mixed.Scene E628.Block.rk E628.Spread.Trigger E628.Spread.top E628.Spread.domain E628.Spread.need E628.Global.feasible E628.Plateau.Ready E628.Plateau.ready E628.Spread.Twice E628.Plateau.multiple E628.Spread.coherent E628.Plateau.pins E628.Spread.triggerSecond E628.Spread.slackTest._proof_1_1 E628.Spread.slackTest._proof_1_2 E628.Spread.noSecond	E628.Mixed.Scene E628.Block.rk E628.Spread.Trigger E628.Spread.top E628.Spread.domain E628.Spread.need E628.Global.feasible
+E628.Spread.reject._proof_1_4	proof	0	E628.Plateau.pins E628.Block.rk E628.Partners.common	E628.Plateau.pins
+E628.Spread.penaltyZero	proof	37	E628.Spread.penalty	E628.Spread.penalty
+E628.Spread.paired._proof_1_1	proof	0	E628.Spread.mass E628.Spread.across E628.Spread.joinedRows E628.Spread.budget	E628.Spread.mass E628.Spread.across E628.Spread.joinedRows E628.Spread.budget
+E628.Spread.complete	proof	535	E628.Mixed.Scene E628.Plateau.pins E628.Sieve.region E628.Spread.blocks E628.Plateau.wing E628.Global.feasible E628.Global.Witness E628.Global.witnessOf E628.Coherent.pruned E628.Global.Distances E628.Partners.common E628.Global.Witness.inside E628.Plateau.part E628.Plateau.row E628.Plateau.partRow E628.Coherent.filtered E628.Mixed.pivot E628.Global.costDistances E628.Global.costOfWitness E628.Global.Witness.count	E628.Mixed.Scene E628.Plateau.pins E628.Spread.blocks
+E628.Spread.sharp	proof	363	E628.Spread.Screen E628.Spread.need E628.Spread.across E628.Spread.below E628.Spread.Screen.inP E628.Spread.drift E628.Spread.penalty Derived.loadAt E628.Spread.penaltyPos E628.Spread.top E628.Spread.exactSlack SumnerNeighbour.diff E628.Spread.edgeSlack E628.Spread.sharp._simp_1_1 E628.Spread.sharp._proof_1_2	E628.Spread.Screen E628.Spread.need E628.Spread.top SumnerNeighbour.diff Derived.loadAt
+E628.Spread.bid._proof_1_2	proof	0		
+E628.Spread.noSecond	proof	709	E628.Mixed.Scene E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.Ready E628.Plateau.multiple E628.Plateau.pins E628.Spread.recover E628.Global.feasible E628.Partners.common E628.Spread.rigid	E628.Mixed.Scene E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.Ready E628.Plateau.multiple
+E628.Spread.bid._proof_1_3	proof	0		
+E628.Spread.allowed	def	1020	E628.Coherent.rest	
+E628.Spread.monotoneLoad	proof	193	Derived.loadAt	Derived.loadAt
+E628.Spread.across.congr_simp	proof	0	E628.Spread.across	E628.Spread.across
+E628.Spread.screenOf	proof	280	E628.Global.triangles E628.Global.feasible E628.Spread.Screen.mk E628.Spread.omitCore E628.Global.Witness E628.Global.witnessOf E628.Spread.omitCore.eq_1 E628.Global.Witness.count E628.Partners.common E628.Global.Witness.inside E628.Global.costDistances E628.Global.costOfWitness	E628.Global.triangles E628.Global.feasible E628.Spread.Screen E628.Spread.omitCore
+E628.Spread.subsetMultiple	proof	893	E628.Mixed.Scene E628.Block.rk E628.Plateau.Ready E628.Spread.Trigger E628.Plateau.pins E628.Spread.triggerSecond	E628.Mixed.Scene E628.Block.rk E628.Plateau.Ready E628.Spread.Trigger E628.Plateau.multiple
+E628.Spread.jointFloor	proof	972	E628.Mixed.Scene E628.Block.rk E628.Block.Split E628.Trio.Floor E628.Partners.common E628.Spread.Trigger E628.Global.subtotal E628.Trio.score E628.Global.total E628.Mixed.reserve E628.Mixed.refuge E628.Sieve.region E628.Global.support E628.Mixed.ceilingAt E628.Spread.need E628.Plateau.multiple E628.Spread.top E628.Spread.domain E628.Mixed.simultaneous E628.Sync.System E628.Sync.chooseSystem E628.Plateau.Ready E628.Plateau.ready E628.Global.feasible E628.Global.truePass E628.Mixed.Scene.cap E628.Sync.Target E628.Turn.strip E628.Mixed.Scene.sd E628.Spread.Twice E628.Spread.coherent E628.Plateau.stronger E628.Spread.subsetMultiple E628.Spread.jointFloor._proof_1_1 E628.Spread.jointFloor._proof_1_2 E628.Spread.jointFloor._proof_1_3 E628.Spread.jointFloor._proof_1_4	E628.Mixed.Scene E628.Block.rk E628.Block.Split E628.Trio.Floor E628.Partners.common E628.Spread.Trigger E628.Global.subtotal E628.Trio.score E628.Global.total E628.Mixed.reserve E628.Mixed.refuge E628.Spread.need E628.Plateau.multiple E628.Spread.top E628.Spread.domain
+E628.Spread.Screen.recOn	def	271	E628.Spread.Screen E628.Partners.common E628.Spread.Screen.mk E628.Spread.Screen.rec	E628.Spread.Screen E628.Partners.common E628.Spread.Screen.mk
+E628.Spread.fixedPalette._proof_1_1	proof	0	E628.Plateau.pins E628.Block.rk E628.Spread.top E628.Spread.domain E628.Spread.need	E628.Plateau.pins
+E628.Spread.Screen.test	proof	278	E628.Spread.Screen	E628.Spread.Screen E628.Partners.common
+E628.Spread.bid	proof	65	E628.Spread.penalty E628.Spread.penaltyPos E628.Spread.bid._proof_1_1 E628.Spread.bid._proof_1_2 E628.Spread.bid._proof_1_3 E628.Spread.bid._proof_1_4	E628.Spread.penalty
+E628.Spread.account._proof_1_1	proof	0	Derived.loadAt	Derived.loadAt
+E628.Spread.omitCore	def	269		
+E628.Spread.smallSlack	proof	616	E628.Spread.Screen Derived.loadAt E628.Spread.budget E628.Spread.mass E628.Spread.across E628.Spread.loss E628.Spread.account E628.Spread.Screen.sub E628.Spread.costly E628.Spread.lossNonneg E628.Spread.monotoneLoad E628.Spread.need E628.Spread.top E628.Spread.smallSlack._proof_1_1 E628.Spread.screenMass	E628.Spread.Screen Derived.loadAt E628.Spread.across E628.Spread.need E628.Spread.top
+E628.Spread.penaltyPos._proof_1_1	proof	0		
+E628.Spread.domainSub	proof	551	E628.Mixed.Scene E628.Plateau.pins E628.Spread.blocks E628.Spread.complete	E628.Mixed.Scene E628.Plateau.pins E628.Spread.domain
+E628.Spread.asScreen	proof	686	E628.Mixed.Scene E628.Plateau.pins E628.Spread.screenOf E628.Spread.domain E628.Global.triangles E628.Sync.Target E628.Global.triangleMem E628.Turn.strip E628.Partners.common E628.Mixed.Scene.sd E628.Global.feasible E628.Spread.domainSub	E628.Mixed.Scene E628.Plateau.pins E628.Spread.Screen E628.Spread.domain E628.Spread.omitCore
+E628.Spread.across	def	106		
+E628.Spread.fullBound	proof	478	E628.Global.triangles E628.Spread.Twice E628.Spread.Screen E628.Spread.omitCore E628.Spread.screenOf E628.Global.feasible E628.Plateau.pins E628.Spread.need E628.Plateau.multiple E628.Spread.mass E628.Spread.joinedRows E628.Spread.top E628.Spread.countTwice E628.Spread.double	E628.Global.triangles E628.Spread.Twice E628.Spread.need E628.Plateau.multiple E628.Spread.top
+E628.Spread.fixedPalette	proof	720	E628.Mixed.Scene E628.Block.rk E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.Ready E628.Plateau.pins E628.Plateau.multiple E628.Spread.noSecond E628.Plateau.fixed E628.Mixed.Scene.cap E628.Sync.Target E628.Turn.strip E628.Partners.common E628.Mixed.Scene.sd E628.Spread.fixedPalette._proof_1_1	E628.Mixed.Scene E628.Block.rk E628.Spread.top E628.Spread.domain E628.Spread.need E628.Plateau.Ready E628.Plateau.pins E628.Plateau.Frozen
+E628.Spread.Screen.size	proof	275	E628.Spread.Screen	E628.Spread.Screen
+E628.Spread.penaltyPos._proof_1_2	proof	0		
+E628.Spread.costly._proof_1_1	proof	0		
+E628.Spread.penaltyPos._proof_1_3	proof	0		
+E628.Spread.horizontal._simp_1_1	proof	0		
