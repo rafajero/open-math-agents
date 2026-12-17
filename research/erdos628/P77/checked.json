@@ -1,0 +1,72 @@
+{
+  "TightImages": {
+    "sha256": "c530ef01ff2acf119e8272790b5b1cca8addcb5aab46113a07c40d08cbc8df92",
+    "theorems": [
+      "rainbow",
+      "seen",
+      "pairMiss",
+      "coloursSub",
+      "injectDiff",
+      "tightImages",
+      "partner"
+    ]
+  },
+  "ExactParts": {
+    "sha256": "07f12c2ad869ff4aee0164ad6238389cdfaac3253057eaa8f0cc21705b060366",
+    "theorems": [
+      "inPart",
+      "partStable",
+      "partition",
+      "partZero",
+      "partOne"
+    ]
+  },
+  "ChainOutside": {
+    "sha256": "ea912780fc0e7bf49def170cb7cf0b209896cc333d76cbb21c7c9ce15990439d",
+    "theorems": [
+      "outerCover",
+      "forcePair",
+      "chainOutside"
+    ]
+  },
+  "PairBudget": {
+    "sha256": "7397a28226dec08791203947a5304f9870afeeb109537118c9ddae5dcac3f48d",
+    "theorems": [
+      "priceIdentity",
+      "priceMin",
+      "priceRigid",
+      "pairBudget",
+      "orderBound"
+    ]
+  },
+  "CoreHit": {
+    "sha256": "aca6cffc47929622e323f50cf387ed3c5e27017b1dd26effde6b297f5d605b63",
+    "theorems": [
+      "hitsCore",
+      "innerTriangle"
+    ]
+  },
+  "ThreeFaces": {
+    "sha256": "0ef08ca12901053bfb5f919270897760ad91f456207fb32092e598f2a40d2d7c",
+    "theorems": [
+      "few",
+      "fullColumn"
+    ]
+  },
+  "ExtraPart": {
+    "sha256": "2404ec52ac597d0fa6d851141d1376832619168bdab57974cca59a52bde7dfcd",
+    "theorems": [
+      "shiftColour",
+      "stay",
+      "secondRestriction",
+      "missed"
+    ]
+  },
+  "LeafCount": {
+    "sha256": "7274c862e36208e2a5607d1e758772d9d767aeb9e411d85df5684cfeb5a7cfd3",
+    "theorems": [
+      "priceLeaf",
+      "countLeaf"
+    ]
+  }
+}

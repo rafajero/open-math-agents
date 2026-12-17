@@ -1,0 +1,29 @@
+{
+  "mapping": [
+    4,
+    2,
+    1,
+    3,
+    0,
+    5,
+    5
+  ],
+  "triangles": 83,
+  "tests": {
+    "witness": 11,
+    "subset_cost": 352,
+    "all_triangles": 913,
+    "silent_mixed": 528,
+    "pruned": 7304,
+    "tight": 1152,
+    "price": 18585
+  },
+  "weak": {
+    "isolated_swap": 44,
+    "face_3": 24,
+    "face_2": 84,
+    "face_1": 87
+  },
+  "top": 60,
+  "need": 46
+}

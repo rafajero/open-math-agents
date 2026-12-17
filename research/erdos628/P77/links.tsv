@@ -1,0 +1,62 @@
+E628.Tight77.injectDiff	proof	30	E628.Global.Witness E628.Global.Witness.proper	E628.Global.Witness
+E628.Tight77.coloursSub	proof	20	E628.Global.Witness E628.Partners.common E628.Tight77.seen E628.Tight77.pairMiss E628.Partners.commonMem	E628.Global.Witness E628.Partners.common
+E628.Tight77.pairMiss	proof	17	E628.Global.Witness E628.Global.Witness.proper E628.Partners.common E628.Partners.commonMem E628.Global.Witness.inside	E628.Global.Witness
+E628.Tight77.rainbow	proof	9	E628.Global.Witness E628.Global.Witness.full E628.Global.Witness.size E628.Global.Witness.count	E628.Global.Witness
+E628.Tight77.tightImages	proof	38	E628.Global.Witness E628.Partners.common E628.Tight77.coloursSub E628.Tight77.injectDiff	E628.Global.Witness E628.Partners.common
+E628.Tight77.seen	proof	12	E628.Global.Witness E628.Global.Witness.full E628.Tight77.rainbow	E628.Global.Witness
+E628.Tight77.partner	proof	45	E628.Global.Witness E628.Partners.common E628.Tight77.tightImages E628.Tight77.injectDiff	E628.Global.Witness E628.Partners.common
+E628.Tight77.part.eq_1	proof	0	E628.Tight77.part	E628.Tight77.part
+E628.Tight77.partition	proof	25	E628.Global.Witness E628.Partners.common E628.Tight77.part E628.Tight77.seen E628.Tight77.pairMiss E628.Partners.commonMem E628.Tight77.inPart	E628.Global.Witness E628.Partners.common E628.Tight77.part
+E628.Tight77.part	def	7		
+E628.Tight77.partOne	proof	46	E628.Global.Witness E628.Partners.common E628.Tight77.part E628.Tight77.partner E628.Tight77.inPart	E628.Global.Witness E628.Partners.common E628.Tight77.part
+E628.Tight77.inPart._simp_1_2	proof	0		
+E628.Tight77.inPart	proof	11	E628.Tight77.part E628.Tight77.inPart._simp_1_2	E628.Tight77.part
+E628.Tight77.partZero	proof	39	E628.Global.Witness E628.Partners.common E628.Tight77.part E628.Tight77.inPart E628.Tight77.pairMiss E628.Partners.commonMem	E628.Global.Witness E628.Partners.common E628.Tight77.part
+E628.Tight77.partStable	proof	16	E628.Global.Witness E628.Tight77.part E628.Partners.common E628.Partners.commonMem E628.Global.Witness.inside E628.Tight77.inPart E628.Global.Witness.proper	E628.Global.Witness E628.Block.Stable E628.Tight77.part
+E628.Tight77.forcePair	proof	25	E628.Block.rk E628.Sync.Target E628.Partners.common E628.Plateau.pins E628.Plateau.Paint E628.Global.Witness E628.Global.feasible E628.Mixed.repin E628.Block.Proper E628.Tight77.partner E628.Tight77.pairMiss	E628.Block.rk E628.Sync.Target E628.Partners.common E628.Plateau.pins E628.Plateau.Paint
+E628.Tight77.outerCover	proof	9	E628.Global.Witness E628.Partners.common E628.Block.Stable E628.Tight77.part E628.Tight77.inPart E628.Tight77.partZero E628.Tight77.partStable E628.Tight77.partOne	E628.Global.Witness E628.Partners.common E628.Block.Stable
+E628.Tight77.chainOutside	proof	38	E628.Plateau.Paint E628.Kempe.Step E628.Plateau.together E628.Block.Proper	E628.Plateau.Paint
+E628.Tight77.priceRigid._proof_1_7	proof	0		
+E628.Tight77.orderBound._proof_1_1	proof	0		
+E628.Tight77.priceMin	proof	14	E628.Spread.loss E628.Tight77.priceIdentity E628.Tight77.priceMin._proof_1_1 E628.Tight77.priceMin._proof_1_2 E628.Tight77.priceMin._proof_1_3 E628.Tight77.priceMin._proof_1_4 E628.Tight77.priceMin._proof_1_5 E628.Tight77.priceMin._proof_1_6 E628.Tight77.priceMin._proof_1_7	E628.Spread.loss
+E628.Tight77.priceRigid._proof_1_5	proof	0		
+E628.Tight77.priceMin._proof_1_2	proof	0		
+E628.Tight77.priceMin._proof_1_3	proof	0		
+E628.Tight77.priceRigid._proof_1_6	proof	0		
+E628.Tight77.pairBudget._proof_1_1	proof	0	E628.Spread.loss	E628.Spread.loss
+E628.Tight77.priceRigid._proof_1_1	proof	0		
+E628.Tight77.priceRigid._proof_1_2	proof	0		
+E628.Tight77.priceRigid._proof_1_3	proof	0		
+E628.Tight77.priceMin._proof_1_7	proof	0		
+E628.Tight77.pairBudget._proof_1_2	proof	0	E628.Spread.loss	E628.Spread.loss
+E628.Tight77.pairBudget._proof_1_3	proof	0	E628.Spread.loss	E628.Spread.loss
+E628.Tight77.pairBudget	proof	37	E628.Spread.loss E628.Tight77.priceMin E628.Tight77.pairBudget._proof_1_1 E628.Tight77.priceRigid E628.Tight77.pairBudget._proof_1_2 E628.Tight77.pairBudget._proof_1_3	E628.Spread.loss
+E628.Tight77.orderBound._proof_1_4	proof	0		
+E628.Tight77.priceMin._proof_1_4	proof	0		
+E628.Tight77.priceMin._proof_1_1	proof	0		
+E628.Tight77.priceRigid	proof	24	E628.Spread.loss E628.Tight77.priceRigid._proof_1_1 E628.Tight77.priceRigid._proof_1_2 E628.Tight77.priceIdentity E628.Tight77.priceRigid._proof_1_3 E628.Tight77.priceRigid._proof_1_4 E628.Tight77.priceRigid._proof_1_5 E628.Tight77.priceRigid._proof_1_6 E628.Tight77.priceRigid._proof_1_7	E628.Spread.loss
+E628.Tight77.priceRigid._proof_1_4	proof	0		
+E628.Tight77.priceMin._proof_1_5	proof	0		
+E628.Tight77.orderBound._proof_1_2	proof	0		
+E628.Tight77.orderBound._proof_1_3	proof	0		
+E628.Tight77.priceIdentity	proof	8	E628.Spread.loss E628.Spread.penalty	E628.Spread.loss
+E628.Tight77.orderBound	proof	51	E628.Tight77.orderBound._proof_1_1 E628.Tight77.orderBound._proof_1_2 E628.Tight77.orderBound._proof_1_3 E628.Tight77.orderBound._proof_1_4	
+E628.Tight77.priceMin._proof_1_6	proof	0		
+E628.Tight77.innerTriangle._simp_1_3	proof	0		
+E628.Tight77.innerTriangle._simp_1_2	proof	0		
+E628.Tight77.hitsCore	proof	11	E628.Faces76.Frame E628.Sync.System E628.Sync.Target E628.Partners.common E628.Sync.simultaneous E628.Partners.commonMem E628.Faces76.Frame.tri E628.Faces76.star E628.Tight77.hitsCore._proof_1_1 E628.Sync.System.count E628.Sync.System.inside E628.Faces76.Frame.cut E628.Ink.stable	E628.Faces76.Frame E628.Sync.System E628.Sync.Target E628.Partners.common
+E628.Tight77.hitsCore._proof_1_1	proof	0		
+E628.Tight77.innerTriangle	proof	41	E628.Faces76.Frame E628.Sync.System E628.Faces76.edgeInside E628.Faces76.Frame.cut E628.Sync.Target E628.Faces76.Frame.tri E628.Tight77.innerTriangle._simp_1_1 E628.Tight77.innerTriangle._simp_1_2 E628.Tight77.innerTriangle._simp_1_3 E628.Partners.common E628.Tight77.hitsCore E628.Partners.commonMem	E628.Faces76.Frame E628.Sync.System
+E628.Tight77.innerTriangle._simp_1_1	proof	0		
+E628.Tight77.fullColumn._proof_1_2	proof	0		
+E628.Tight77.fullColumn	proof	28	E628.Faces76.Frame E628.Sync.System E628.Faces76.Reach E628.Tight77.fullColumn._proof_1_1 E628.Faces76.avail E628.Faces76.sameLeaf E628.Tight77.few E628.Tight77.fullColumn._proof_1_2 E628.Faces76.sameColour E628.Faces76.Frame.tri	E628.Faces76.Frame E628.Sync.System E628.Faces76.Reach
+E628.Tight77.few	proof	12	E628.Faces76.Frame E628.Sync.System E628.Faces76.avail E628.Tight77.innerTriangle E628.Faces76.allowed	E628.Faces76.Frame E628.Sync.System E628.Faces76.avail
+E628.Tight77.fullColumn._proof_1_1	proof	0		
+E628.Tight77.stay	proof	25	E628.Faces76.Reach E628.Faces76.avail E628.Faces76.allowed	E628.Faces76.Reach
+E628.Tight77.shiftColour	proof	10	E628.Faces76.avail E628.Faces76.allowed	E628.Faces76.avail
+E628.Tight77.secondRestriction	proof	40	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.avail E628.Partners.common E628.Faces76.Frame.whole E628.Partners.commonMem E628.Faces76.Frame.cut E628.Faces76.Frame.dj E628.Tight77.shiftColour E628.Tight77.stay	E628.Faces76.Frame E628.Faces76.Reach E628.Faces76.avail
+E628.Tight77.missed	proof	58	E628.Faces76.Reach E628.Faces76.avail E628.Faces76.allowed	E628.Faces76.Reach
+E628.Tight77.priceLeaf	proof	7	E628.Tight77.priceLeaf._proof_1_1 E628.Tight77.priceLeaf._proof_1_2	
+E628.Tight77.priceLeaf._proof_1_1	proof	0		
+E628.Tight77.priceLeaf._proof_1_2	proof	0		
+E628.Tight77.countLeaf	proof	14	E628.Tight77.priceLeaf	
