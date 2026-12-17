@@ -1,0 +1,278 @@
+[
+  {
+    "name": "faces1-0-False",
+    "planes": 0,
+    "contactsPerSwitch": 0,
+    "order": 177,
+    "edges": 547,
+    "triangles": 570,
+    "small": 528,
+    "chi": 5,
+    "extended": 42,
+    "sums": [
+      28,
+      28
+    ],
+    "counts": [
+      4,
+      3,
+      3,
+      2
+    ],
+    "rows": 1,
+    "links": 20
+  },
+  {
+    "name": "faces1-0-True",
+    "planes": 10,
+    "contactsPerSwitch": 205,
+    "order": 2677,
+    "edges": 6587,
+    "triangles": 5150,
+    "small": 4688,
+    "chi": 5,
+    "extended": 42,
+    "sums": [
+      28,
+      28
+    ],
+    "counts": [
+      4,
+      3,
+      3,
+      2
+    ],
+    "rows": 1,
+    "links": 20
+  },
+  {
+    "name": "faces1-1-False",
+    "planes": 0,
+    "contactsPerSwitch": 0,
+    "order": 177,
+    "edges": 547,
+    "triangles": 570,
+    "small": 528,
+    "chi": 5,
+    "extended": 42,
+    "sums": [
+      28,
+      28
+    ],
+    "counts": [
+      4,
+      3,
+      3,
+      2
+    ],
+    "rows": 1,
+    "links": 20
+  },
+  {
+    "name": "faces1-1-True",
+    "planes": 10,
+    "contactsPerSwitch": 205,
+    "order": 2677,
+    "edges": 6587,
+    "triangles": 5150,
+    "small": 4688,
+    "chi": 5,
+    "extended": 42,
+    "sums": [
+      28,
+      28
+    ],
+    "counts": [
+      4,
+      3,
+      3,
+      2
+    ],
+    "rows": 1,
+    "links": 20
+  },
+  {
+    "name": "faces1-2-False",
+    "planes": 0,
+    "contactsPerSwitch": 0,
+    "order": 177,
+    "edges": 547,
+    "triangles": 570,
+    "small": 528,
+    "chi": 5,
+    "extended": 42,
+    "sums": [
+      28,
+      28
+    ],
+    "counts": [
+      4,
+      3,
+      3,
+      2
+    ],
+    "rows": 1,
+    "links": 20
+  },
+  {
+    "name": "faces1-2-True",
+    "planes": 10,
+    "contactsPerSwitch": 205,
+    "order": 2677,
+    "edges": 6587,
+    "triangles": 5150,
+    "small": 4688,
+    "chi": 5,
+    "extended": 42,
+    "sums": [
+      28,
+      28
+    ],
+    "counts": [
+      4,
+      3,
+      3,
+      2
+    ],
+    "rows": 1,
+    "links": 20
+  },
+  {
+    "name": "faces22-0-False",
+    "planes": 0,
+    "contactsPerSwitch": 0,
+    "order": 3159,
+    "edges": 9899,
+    "triangles": 10391,
+    "small": 9662,
+    "chi": 5,
+    "extended": 728,
+    "sums": [
+      504,
+      504
+    ],
+    "counts": [
+      88,
+      66,
+      66,
+      44
+    ],
+    "rows": 22,
+    "links": 440
+  },
+  {
+    "name": "faces22-0-True",
+    "planes": 220,
+    "contactsPerSwitch": 205,
+    "order": 58159,
+    "edges": 142779,
+    "triangles": 111151,
+    "small": 101182,
+    "chi": 5,
+    "extended": 728,
+    "sums": [
+      504,
+      504
+    ],
+    "counts": [
+      88,
+      66,
+      66,
+      44
+    ],
+    "rows": 22,
+    "links": 440
+  },
+  {
+    "name": "faces22-1-False",
+    "planes": 0,
+    "contactsPerSwitch": 0,
+    "order": 3159,
+    "edges": 9899,
+    "triangles": 10391,
+    "small": 9662,
+    "chi": 5,
+    "extended": 728,
+    "sums": [
+      504,
+      504
+    ],
+    "counts": [
+      88,
+      66,
+      66,
+      44
+    ],
+    "rows": 22,
+    "links": 440
+  },
+  {
+    "name": "faces22-1-True",
+    "planes": 220,
+    "contactsPerSwitch": 205,
+    "order": 58159,
+    "edges": 142779,
+    "triangles": 111151,
+    "small": 101182,
+    "chi": 5,
+    "extended": 728,
+    "sums": [
+      504,
+      504
+    ],
+    "counts": [
+      88,
+      66,
+      66,
+      44
+    ],
+    "rows": 22,
+    "links": 440
+  },
+  {
+    "name": "faces22-2-False",
+    "planes": 0,
+    "contactsPerSwitch": 0,
+    "order": 3159,
+    "edges": 9899,
+    "triangles": 10391,
+    "small": 9662,
+    "chi": 5,
+    "extended": 728,
+    "sums": [
+      504,
+      504
+    ],
+    "counts": [
+      88,
+      66,
+      66,
+      44
+    ],
+    "rows": 22,
+    "links": 440
+  },
+  {
+    "name": "faces22-2-True",
+    "planes": 220,
+    "contactsPerSwitch": 205,
+    "order": 58159,
+    "edges": 142779,
+    "triangles": 111151,
+    "small": 101182,
+    "chi": 5,
+    "extended": 728,
+    "sums": [
+      504,
+      504
+    ],
+    "counts": [
+      88,
+      66,
+      66,
+      44
+    ],
+    "rows": 22,
+    "links": 440
+  }
+]

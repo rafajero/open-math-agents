@@ -1,0 +1,37 @@
+{
+  "FibreCuts": {
+    "sha256": "2176e475466baa56a3cc9e4de01a053827a8ac068166dbaaeabf0731ea61e805",
+    "theorems": [
+      "boundary",
+      "project",
+      "budget",
+      "outsideSub",
+      "criterion",
+      "shrinkSafe",
+      "flipSafe",
+      "extract",
+      "transversal",
+      "reduceCore",
+      "isolate",
+      "localHall",
+      "actual",
+      "packing",
+      "singleCover",
+      "pairLink",
+      "patternOf",
+      "conflict",
+      "meetsBase",
+      "rejectPatterns",
+      "five",
+      "forcedPattern",
+      "more",
+      "bySize",
+      "newSlack",
+      "newCeilings",
+      "newFloor",
+      "privateOrTouch",
+      "switched",
+      "coreSwitch"
+    ]
+  }
+}
