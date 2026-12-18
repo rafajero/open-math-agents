@@ -6,7 +6,8 @@ Partial results for chromatic number 8. New statements in E628.P87.
 See smallSeparator (two anticomplete nonbipartite sides, cut of size
 at most ten), elevenCells, redOrBlue, activeCover, privateDistinguish,
 rectangleCount, charged and coverContact. The latter uses a minimum
-order hypothesis. The general (6,3) problem remains open here.
+order hypothesis. See activeSplit and lowAgree for connected witnesses.
+The general (6,3) problem remains open here.
 Includes the preceding consolidated file for standalone replay.
 -/
 /-
@@ -5834,6 +5835,112 @@ theorem activeCover (big : rk G (X ∪ Y) = 8) (sep : Separated G X Y)
   · refine (rmono G ?_).trans (Nat.le_of_lt_succ (r.2 _ v))
     intro z h
     exact mem_erase.mpr ⟨fun e => (mem_filter.mp h).2 (e.symm ▸ j),(mem_filter.mp h).1⟩
+
+end E628.P87
+
+
+
+namespace E628.P87
+open Finset Block P83 P84 P85 P86 Matched Partners
+  OMA.R_Erdos628_erdos_628_R2
+variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  {W U D F A B L R J X Y Z T Q S C H : Finset V}
+  {P I K : Finset ℕ} {f g : V → ℕ}
+
+
+open P84
+variable {z v u : V}
+
+noncomputable def active (G : SimpleGraph V) (H T : Finset V) : Finset V := by
+  classical
+  exact H.filter fun x => 3 ≤ rk G (insert x T)
+
+omit [Fintype V] in
+theorem activeMem : z ∈ active G H T ↔ z ∈ H ∧ 3 ≤ rk G (insert z T) := by
+  classical
+  simp [active]
+
+/-- If a connected set T in the bipartite remainder forms an odd
+cycle with z, all five exterior colours occur on neighbours of z in
+the core which form an odd cycle with the very same T. -/
+theorem activePalette (big : rk G W = 8) (hw : H ⊆ W) (r : rk G (W \ H) ≤ 2)
+    (t : T ⊆ W \ H) (b : v ∈ T) (con : ∀ x ∈ T, Inside G T v x)
+    (zH : z ∈ H) (p : Paint G (W \ insert z T) f P) (size : P.card = 5) :
+    (nb G (active G H T) z).image f = P := by
+  have nz : z ∉ T := fun i => (mem_sdiff.mp (t i)).2 zH
+  have e : (insert z T).erase z = T := erase_insert nz
+  have s : rk G T ≤ 2 := (rmono G t).trans r
+  have bal : 6 + 3 = rk G W + 1 := by omega
+  have hit (i : ℕ) (h : i ∈ P) : ∃ x ∈ nb G (active G H T) z, f x = i := by
+    obtain ⟨x,a,j,k,_,l⟩ := pinnedOne bal (mem_insert_self z T) p (by omega) h
+      (v := v) (by rw [e];exact b) (by rw [e];exact con) (by rw [e];exact s)
+    rw [e] at l
+    have xh : x ∈ H := by
+      by_contra y
+      have d := rmono G (insert_subset (mem_sdiff.mpr ⟨(mem_sdiff.mp a).1,y⟩) t)
+      omega
+    exact ⟨x,(nbMem G).mpr ⟨activeMem.mpr ⟨xh,l⟩,j⟩,k⟩
+  apply Subset.antisymm
+  · intro i h
+    obtain ⟨x,a,rfl⟩ := mem_image.mp h
+    obtain ⟨j,k⟩ := (nbMem G).mp a
+    have xh := (activeMem.mp j).1
+    have xw : x ∈ W := hw xh
+    exact p.1 x (mem_sdiff.mpr ⟨xw,fun m => (mem_insert.mp m).elim k.ne.symm
+      (fun i => (mem_sdiff.mp (t i)).2 xh)⟩)
+  exact fun _ h => mem_image.mpr (hit _ h)
+
+theorem activeDegree (big : rk G W = 8) (n : ¬ Split G W 6 3)
+    (hw : H ⊆ W) (r : rk G (W \ H) ≤ 2)
+    (t : T ⊆ W \ H) (b : v ∈ T) (con : ∀ x ∈ T, Inside G T v x)
+    (a : z ∈ active G H T) : 5 ≤ (nb G (active G H T) z).card := by
+  obtain ⟨h,k⟩ := activeMem.mp a
+  have y := lowOutside G n (insert_subset (hw h) (t.trans sdiff_subset)) k
+  obtain ⟨f,p⟩ := paletteExists (P := range 5) (G := G) (X := W \ insert z T)
+    (by rw [card_range];omega)
+  have j := card_image_le (s := nb G (active G H T) z) (f := f)
+  rwa [activePalette big hw r t b con h p (card_range _),card_range] at j
+
+theorem lowTransfer (big : rk G W = 8) (n : ¬ Split G W 6 3)
+    (hw : H ⊆ W) (r : rk G (W \ H) ≤ 2)
+    (t : T ⊆ W \ H) (b : v ∈ T) (con : ∀ x ∈ T, Inside G T v x)
+    (zH : z ∈ H) (uH : u ∈ H) (e : G.Adj z u)
+    (deg : (nb G H z).card ≤ 5) (q : 3 ≤ rk G (insert z T)) :
+    3 ≤ rk G (insert u T) := by
+  have j := activeDegree big n hw r t b con (activeMem.mpr ⟨zH,q⟩)
+  have h : nb G (active G H T) z = nb G H z := by
+    apply eq_of_subset_of_card_le _ (deg.trans j)
+    intro y hy
+    obtain ⟨l,i⟩ := (nbMem G).mp hy
+    exact (nbMem G).mpr ⟨(activeMem.mp l).1,i⟩
+  have i : u ∈ nb G (active G H T) z := h.symm ▸ (nbMem G).mpr ⟨uH,e⟩
+  exact (activeMem.mp ((nbMem G).mp i).1).2
+
+/-- Adjacent low vertices have the same family of connected witnesses,
+with no choice of colouring in the statement. -/
+theorem lowAgree (big : rk G W = 8) (n : ¬ Split G W 6 3)
+    (hw : H ⊆ W) (r : rk G (W \ H) ≤ 2)
+    (zH : z ∈ H) (uH : u ∈ H) (e : G.Adj z u)
+    (dz : (nb G H z).card ≤ 5) (du : (nb G H u).card ≤ 5)
+    (t : T ⊆ W \ H) (b : v ∈ T) (con : ∀ x ∈ T, Inside G T v x) :
+    3 ≤ rk G (insert z T) ↔ 3 ≤ rk G (insert u T) :=
+  ⟨lowTransfer big n hw r t b con zH uH e dz, lowTransfer big n hw r t b con uH zH e.symm du⟩
+
+theorem activeSplit (big : rk G W = 8) (hw : H ⊆ W) (r : rk G (W \ H) ≤ 2)
+    (t : T ⊆ W \ H) (b : v ∈ T) (con : ∀ x ∈ T, Inside G T v x)
+    (a : z ∈ active G H T) (s : (nb G (active G H T) z).card < 5) :
+    6 ≤ rk G (W \ insert z T) ∧ Split G W 6 3 := by
+  have u := (activeMem.mp a)
+  have h : 6 ≤ rk G (W \ insert z T) := by
+    by_contra! low
+    obtain ⟨f,p⟩ := paletteExists (P := range 5) (G := G) (X := W \ insert z T)
+      (by rw [card_range];omega)
+    have j := card_image_le (s := nb G (active G H T) z) (f := f)
+    rw [activePalette big hw r t b con u.1 p (card_range _),card_range] at j
+    omega
+  refine ⟨h,_,sdiff_subset,h,?_⟩
+  rw [Finset.sdiff_sdiff_eq_self (insert_subset (hw u.1) (t.trans sdiff_subset))]
+  exact u.2
 
 end E628.P87
 
