@@ -4,7 +4,7 @@ Rafael Jerônimo de Lima e Silva (@rafajero) with Codex, 18 December 2026.
 
 Partial result only. All new declarations are under E628.P85.
 See dual, traceExact, intersection, allFive, corePaths, rowObstruction,
-localCut, singled, mirror and mirrorCut. The palette and its two spare
+localCut, singled, mirror, mirrorCut, transfer and narrow. The palette and its two spare
 colours in mirror are chosen before varying the private vertex and the
 critical subgraph. A path may depend on that subgraph.
 The base file below is included to keep the result reproducible.
@@ -3737,6 +3737,115 @@ theorem mirrorCut (r : rk G W = 8)
       (mem_erase.mp (d u e).1).1 c⟩,j⟩
   obtain ⟨u,e,b'⟩ := cut x y p g fun u e => (d u e).2
   exact (mem_sdiff.mp (h.1 (mem_of_mem_erase (d u e).1))).2 (mem_union_right _ b')
+
+end E628.P85
+
+
+namespace E628.P85
+open Finset Block P83 P84 Matched Partners Derived03 SimpleGraph SimpleGraph.Walk
+  OMA.R_Erdos628_erdos_628_R2
+variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  {W F A K D H U R S O Q X Y J : Finset V} {z u v w : V}
+  {f g : V → ℕ} {P B : Finset ℕ} {i j : ℕ}
+
+
+/-- One can move a stable set S to H-z exactly when it meets every
+five-colour signature. The statement is independent of a nonsplitting
+assumption. -/
+theorem transfer (tight : 5 ≤ rk G U) (dis : Disjoint U S) (st : Stable G S) :
+    6 ≤ rk G (U ∪ S) ↔
+    ∀ f, Proper G U f → (U.image f).card ≤ 5 → (sig G U S f).Nonempty := by
+  constructor
+  · intro l f p e
+    by_contra! k
+    have a := absorb G p st dis
+    rw [k,sdiff_empty] at a
+    omega
+  intro v
+  by_contra! l
+  obtain ⟨f,p,e⟩ := (color_minimum G (U ∪ S)).1
+  change ((U ∪ S).image f).card = rk G (U ∪ S) at e
+  have i : U ⊆ U ∪ S := subset_union_left
+  have x : Proper G U f := fun _ a _ b => p _ (i a) _ (i b)
+  have m := card_le_card (image_subset_image (f := f) i)
+  obtain ⟨z,r⟩ := v f x (by omega)
+  obtain ⟨a,b⟩ := (sigMem G).mp r
+  by_cases t : f z ∈ U.image f
+  · obtain ⟨y,h,g,k⟩ := b _ t
+    exact p _ (mem_union_right _ a) _ (i h) g k.symm
+  -- For a non-tight U the palette may acquire a new colour on S.
+  -- Tightness supplies the reverse implication.
+  have q := (color_minimum G U).2 ⟨f,x,rfl⟩
+  change rk G U ≤ (U.image f).card at q
+  have eq := eq_of_subset_of_card_le (image_subset_image (f := f) i) (by omega)
+  exact t (by rw [eq];exact mem_image_of_mem _ (mem_union_right _ a))
+
+theorem exchange (tight : 5 ≤ rk G U) (ow : O ⊆ W) (b : 3 ≤ rk G O)
+    (u : U ⊆ W \ O) (s : S ⊆ W \ O) (dis : Disjoint U S) (st : Stable G S)
+    (hit : ∀ f, Proper G U f → (U.image f).card ≤ 5 → (sig G U S f).Nonempty) :
+    Split G W 6 3 := by
+  have sub := union_subset u s
+  have m : O ⊆ W \ (U ∪ S) := fun _ j => mem_sdiff.mpr
+    ⟨ow j,fun l => (mem_sdiff.mp (sub l)).2 j⟩
+  exact ⟨_,sub.trans sdiff_subset,(transfer tight dis st).mpr hit,b.trans (rmono G m)⟩
+
+/-- A single exterior colouring constrains every compatible core.
+Its signature on the complementary bipartite graph hits both sides,
+and has no vertices off the prescribed odd path. -/
+theorem narrow (r : rk G W = 8) 
+    (p : Paint G (W \ O) f P) (e : P.card = 5)
+    (h : Away G W (O.erase z) H) :
+    sig G (H.erase z) (W \ H) f ⊆ O.erase z ∧
+    ∀ S ⊆ W \ H, Stable G S → Stable G ((W \ H) \ S) →
+      ∃ u ∈ S, u ∈ sig G (H.erase z) (W \ H) f := by
+  have sub : H.erase z ⊆ W \ O := by
+    intro v j
+    obtain ⟨n,t⟩ := mem_erase.mp j
+    obtain ⟨k,m⟩ := mem_sdiff.mp (h.1 t)
+    exact mem_sdiff.mpr ⟨k,fun i => m (mem_erase.mpr ⟨n,i⟩)⟩
+  have cols : (H.erase z).image f ⊆ P := by
+    intro i j
+    obtain ⟨_,k,rfl⟩ := mem_image.mp j
+    exact p.1 _ (sub k)
+  have pr : Proper G (H.erase z) f := fun _ a _ b => p.2 _ (sub a) _ (sub b)
+  have a := P83.cover (G := G) (show H ⊆ H.erase z ∪ {z} by
+    intro x hx;simp only [mem_union,mem_erase,mem_singleton];tauto)
+  have l := stableLow G (show Stable G {z} by simp [Stable])
+  have j := (color_minimum G (H.erase z)).2 ⟨f,pr,rfl⟩
+  change rk G (H.erase z) ≤ ((H.erase z).image f).card at j
+  have b := h.2.1
+  have sz := card_le_card cols
+  have eq := eq_of_subset_of_card_le cols (by omega)
+  have zh : z ∈ H := by
+    by_contra no
+    have d : H ⊆ H.erase z := fun _ x => mem_erase.mpr ⟨fun n => no (n ▸ x),x⟩
+    have y := rmono G d
+    omega
+  constructor
+  · intro x k
+    obtain ⟨w,d⟩ := (sigMem G).mp k
+    obtain ⟨m,u⟩ := mem_sdiff.mp w
+    refine mem_erase.mpr ⟨fun n => u (n.symm ▸ zh),?_⟩
+    by_contra xo
+    have t := mem_sdiff.mpr ⟨m,xo⟩
+    obtain ⟨y,q,g,v⟩ := d (f x) (by rw [eq];exact p.1 _ t)
+    exact p.2 _ t _ (sub q) g v.symm
+  intro S s ind comp
+  by_contra! miss
+  have empty : sig G (H.erase z) S f = ∅ := by
+    apply eq_empty_iff_forall_notMem.mpr
+    intro x k
+    obtain ⟨j',k'⟩ := (sigMem G).mp k
+    exact miss x j' ((sigMem G).mpr ⟨s j',k'⟩)
+  have v := absorb G pr ind (disjoint_left.mpr fun x k t =>
+    (mem_sdiff.mp (s t)).2 (mem_of_mem_erase k))
+  rw [empty,sdiff_empty] at v
+  have y := P83.cover (G := G)
+    (show W ⊆ H.erase z ∪ S ∪ ((W \ H) \ S) ∪ {z} by
+      intro x hx;simp only [mem_union,mem_erase,mem_sdiff,mem_singleton];tauto)
+  have d := runion G (H.erase z ∪ S) ((W \ H) \ S)
+  have g := stableLow G comp
+  omega
 
 end E628.P85
 
