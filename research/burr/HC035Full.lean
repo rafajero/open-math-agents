@@ -5991,3 +5991,166 @@ theorem commonMiss (ori : ∀ v w, A v w → ¬ A w v)
   exact nv (mem_union_right _ (mem_filter.mpr ⟨mem_sdiff.mpr ⟨m,fun h =>
     nv (mem_union_left _ h)⟩,z⟩))
 end HallColor
+/- Burr HC03.5. Internal destinations when the predecessor of u is exposed.
+   Rafael Jerônimo de Lima e Silva (@rafajero) with Codex. Reduction #290001
+   by @zxcipo753. All results below use the normalized local premises only. -/
+open Finset SimpleGraph
+open OMA.S_opg_oriented_trees_in_n_chromatic_digraphs
+namespace HallColor
+open scoped Classical
+variable {V E : Type} {A : V → V → Prop} {n : ℕ} {T : Digraph (Fin n)}
+  {r u : Fin n} {I J : Finset (Fin n)} {S W : Finset V} {Q : Finset E}
+  {c x d : V} {i j : E} {f : Fin n → V} {b : E → Fin n} {idx : Fin n → E}
+
+namespace Pivot
+variable (P : Pivot A T J I S W f Q b idx i j u c x)
+include P
+
+/-- Any entry in the old image, whether usable or not, must occupy a row
+    other than a child of u. If it is not the old head it is paid by a third row. -/
+theorem insidePayer (ori : ∀ v w, A v w → ¬ A w v)
+    (ent : Entry A T I S f (b j) u c d) (dw : d ∈ W) :
+    d = f (b j) ∨ ∃ t ∈ Q, t ≠ i ∧ t ≠ j ∧ ¬ T.Adj u (b t) ∧
+      d ∈ (rows A S (I.image f) (f ∘ b) t).erase c := by
+  by_cases e : d = f (b j)
+  · exact Or.inl e
+  right
+  rw [P.frame] at dw
+  rcases mem_union.mp dw with h|h
+  · obtain ⟨v,hv,z⟩ := mem_image.mp h
+    have a : v ≠ u := fun m => P.defect (by rw [← m,z];exact ent.2.2.1)
+    have t : v ≠ b j := fun m => e (z.symm.trans (congrArg _ m))
+    exact (ent.2.1 (mem_image.mpr ⟨v,mem_erase.mpr ⟨a,hv⟩,(if_neg t).trans z⟩)).elim
+  have dc : d ≠ c := fun m => ori _ _ ent.2.2.1 (by subst d;exact ent.2.2.1)
+  let L := rows A S (I.image f) (f ∘ b)
+  obtain ⟨ij,g,pay⟩ := (twoVacancies P.cut P.hi P.hj).mp P.sep
+  have sub : ((Q.erase i).erase j).image g ⊆ (Q.biUnion L).erase c := by
+    intro z hz
+    obtain ⟨t,m,rfl⟩ := mem_image.mp hz
+    obtain ⟨ne,mem⟩ := mem_erase.mp (pay.2 t m)
+    exact mem_erase.mpr ⟨ne,mem_biUnion.mpr ⟨t,(mem_erase.mp (mem_erase.mp m).2).2,mem⟩⟩
+  have eq := eq_of_subset_of_card_le sub (by
+    rw [card_image_of_injOn pay.1]
+    have h₁ := card_erase_add_one (mem_erase.mpr ⟨ij.symm,P.hj⟩)
+    have h₂ := card_erase_add_one P.hi
+    have h₃ : (Q.biUnion L).card + 1 = Q.card := P.cut.1
+    have h₄ : ((Q.biUnion L).erase c).card + 1 = (Q.biUnion L).card :=
+      card_erase_add_one P.hc
+    omega)
+  obtain ⟨t,m,gt⟩ := mem_image.mp (eq.symm ▸ mem_erase.mpr ⟨dc,h⟩ :
+    d ∈ ((Q.erase i).erase j).image g)
+  obtain ⟨nj,k⟩ := mem_erase.mp m
+  obtain ⟨ni,tq⟩ := mem_erase.mp k
+  have row : d ∈ (L t).erase c := gt ▸ pay.2 t m
+  refine ⟨t,tq,ni,nj,?_,row⟩
+  intro child
+  have old : d ∈ L t := (mem_erase.mp row).2
+  by_cases a : b t = b j
+  · exact ori _ _ ent.2.2.1 (P.sib t tq nj a d old dc)
+  exact ori _ _ (ent.2.2.2.2 _ (P.base _ tq) a child) (mem_filter.mp old).2
+
+/-- Exact test with one row above u and all remaining parents among its
+    children. The number of requests at any of those children is unrestricted. -/
+theorem insideIff (ori : ∀ v w, A v w → ¬ A w v)
+    (tree : IsOrientedTree T) (root : ∀ v, Relation.ReflTransGen T.Adj r v)
+    (top : T.Adj (b i) u) (below : ∀ t ∈ Q, t ≠ i → T.Adj u (b t)) :
+    Shift A T J I S f (b j) u c d ↔
+      d = f (b j) ∧ A (f (b j)) c ∧
+      ∀ w ∈ I, w ≠ b j → T.Adj u w → A (f (b j)) (f w) := by
+  constructor
+  · intro sh
+    have ent := (P.required tree sh).1
+    have m := P.exposedAbove (P.base _ P.hi) top (mem_image_of_mem b P.hi) ent
+    rcases P.insidePayer ori ent m with e|⟨t,ht,ne,_,no,_⟩
+    · subst d
+      exact ⟨rfl,ent.2.2.1,ent.2.2.2.2⟩
+    exact (no (below t ht ne)).elim
+  rintro ⟨rfl,pay,side⟩
+  exact P.recycle ori tree root
+    (fun _ _ e => ((OutwardChain.parents tree root).2 _ _ _ e top).symm ▸ P.arc)
+    side pay (P.fit.2.2 _ (P.base _ P.hi) _ P.hu top)
+
+/-- No hypothesis on the number of siblings at p. In particular this
+    decides the two-row instance with an exposed grandparent. -/
+theorem siblingsIff (ori : ∀ v w, A v w → ¬ A w v)
+    (tree : IsOrientedTree T) (root : ∀ v, Relation.ReflTransGen T.Adj r v)
+    (top : T.Adj (b i) u) (same : ∀ t ∈ Q, t ≠ i → b t = b j) :
+    Shift A T J I S f (b j) u c d ↔
+      d = f (b j) ∧ ∀ w ∈ I, w ≠ b j → T.Adj u w → A (f (b j)) (f w) := by
+  have h := P.hc
+  rw [← P.cut.2.2 _ P.hi] at h
+  obtain ⟨t,ht,z⟩ := mem_biUnion.mp h
+  have eq := same t (mem_erase.mp ht).2 (mem_erase.mp ht).1
+  have a : A (f (b j)) c := eq ▸ (show A (f (b t)) c from (mem_filter.mp z).2)
+  rw [P.insideIff ori tree root top (fun t ht ne => (same t ht ne).symm ▸ P.pred)]
+  exact ⟨fun h => ⟨h.1,h.2.2⟩,fun h => ⟨h.1,a,h.2⟩⟩
+
+/-- Exposure and the two distinct incoming arcs leave n-4 possible outputs.
+    Equality forces every one of them. -/
+theorem headCap (ori : ∀ v w, A v w → ¬ A w v) :
+    (S.filter (A (f (b j)))).card + 4 ≤ J.card ∧
+    (J.card ≤ (S.filter (A (f (b j)))).card + 4 →
+      ∀ z ∈ W, z ≠ f (b j) → z ≠ f u → z ≠ f (b i) → A (f (b j)) z) := by
+  have hw (v) (m : v ∈ I) : f v ∈ W := by
+    rw [P.frame]
+    exact mem_union_left _ (mem_image_of_mem f m)
+  have vi := P.base _ P.hi
+  have vj := P.base _ P.hj
+  have nju : f u ≠ f (b j) := fun e => P.different _ P.hj (P.fit.2.1 vj P.hu e.symm)
+  have niu : f (b i) ≠ f u := fun e => P.different _ P.hi (P.fit.2.1 vi P.hu e)
+  have arc := P.arc
+  have nij : f (b i) ≠ f (b j) := fun e => by rw [e] at arc; exact ori _ _ arc arc
+  let D := ((W.erase (f (b j))).erase (f u)).erase (f (b i))
+  have h₁ := card_erase_add_one (hw _ vj)
+  have h₂ := card_erase_add_one (mem_erase.mpr ⟨nju,hw _ P.hu⟩)
+  have h₃ := card_erase_add_one (mem_erase.mpr ⟨niu,mem_erase.mpr ⟨nij,hw _ vi⟩⟩)
+  have dc : D.card + 4 = J.card := by unfold D; have := P.oldSize; omega
+  have sub : S.filter (A (f (b j))) ⊆ D := by
+    intro z hz
+    obtain ⟨s,e⟩ := mem_filter.mp hz
+    have m : z ∈ W := by
+      rw [P.frame]
+      by_cases m : z ∈ I.image f
+      · exact mem_union_left _ m
+      exact mem_union_right _ (mem_biUnion.mpr ⟨j,P.hj,
+        mem_filter.mpr ⟨mem_sdiff.mpr ⟨s,m⟩,e⟩⟩)
+    exact mem_erase.mpr ⟨fun a => ori _ _ arc (a ▸ e),mem_erase.mpr
+      ⟨fun a => ori _ _ (P.fit.2.2 _ P.hu _ vj P.pred) (a ▸ e),
+       mem_erase.mpr ⟨fun a => by subst z;exact ori _ _ e e,m⟩⟩⟩
+  constructor
+  · have := card_le_card sub
+    omega
+  intro high z m nj nu ni
+  have eq := eq_of_subset_of_card_le sub (by omega)
+  have mem : z ∈ D := mem_erase.mpr ⟨ni,mem_erase.mpr ⟨nu,mem_erase.mpr ⟨nj,m⟩⟩⟩
+  exact (mem_filter.mp (eq.symm ▸ mem : z ∈ S.filter (A (f (b j))))).2
+
+/-- An actual simultaneous shift forced by maximal degree. There is no
+    restriction on the other parents or on the number of fixed children. -/
+theorem saturated (ori : ∀ v w, A v w → ¬ A w v)
+    (tree : IsOrientedTree T) (root : ∀ v, Relation.ReflTransGen T.Adj r v)
+    (top : T.Adj (b i) u)
+    (high : J.card ≤ (S.filter (A (f (b j)))).card + 4) :
+    Shift A T J I S f (b j) u c (f (b j)) := by
+  have pay := (P.headCap ori).2 high
+  have vi := P.base _ P.hi
+  have vj := P.base _ P.hj
+  have avoid (v) (hv : v ∈ I) : c ≠ f v := fun h =>
+    P.freeC.2 (h.symm ▸ mem_image_of_mem f hv)
+  refine P.recycle ori tree root
+    (fun _ _ e => ((OutwardChain.parents tree root).2 _ _ _ e top).symm ▸ P.arc)
+    ?_ (pay c (P.frame.symm ▸ mem_union_right _ P.hc) (avoid _ vj)
+      (avoid _ P.hu) (avoid _ vi)) (P.fit.2.2 _ vi _ P.hu top)
+  intro w hw ne edge
+  have h : f w ∈ W := by rw [P.frame];exact mem_union_left _ (mem_image_of_mem f hw)
+  apply pay _ h (fun e => ne (P.fit.2.1 hw vj e))
+  · intro e
+    have a := P.fit.2.2 _ P.hu _ hw edge
+    rw [e] at a
+    exact ori _ _ a a
+  intro e
+  have a := P.fit.2.2 _ P.hu _ hw edge
+  rw [e] at a
+  exact ori _ _ a (P.fit.2.2 _ vi _ P.hu top)
+end Pivot
+end HallColor
