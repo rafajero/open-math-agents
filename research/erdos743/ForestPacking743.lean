@@ -181,3 +181,55 @@ theorem forestEquivalence :
   ⟨treesOfForests, forestsOfTrees⟩
 
 end GCL743
+
+namespace GCL743
+open SimpleGraph Filter Erdos743
+open scoped Classical
+
+/-- A single arbitrary guest of a packing in a complete host can be prescribed in full. -/
+theorem pinOne {n : ℕ} {S : Set ℕ} {F : (k : ℕ) → SimpleGraph (Fin k)}
+    (h : IsPacking n S F) (j : S) (a : Fin j ↪ Fin n) :
+    ∃ f : (k : S) → Fin k → Fin n, f j = a ∧ (∀ k, Function.Injective (f k)) ∧
+      ∀ k l : S, (k : ℕ) < (l : ℕ) →
+        Disjoint ((F k).map (f k)).edgeSet ((F l).map (f l)).edgeSet := by
+  obtain ⟨f,inj,sep⟩ := h
+  obtain ⟨σ,agree⟩ := Equiv.Perm.exists_extending_pair (f j) a (inj j) a.injective
+  refine ⟨fun k => σ.toEmbedding ∘ f k, funext agree,
+    fun k => σ.injective.comp (inj k), fun k l lt => ?_⟩
+  rw [← SimpleGraph.map_map, ← SimpleGraph.map_map, edgeSet_map, edgeSet_map]
+  exact Set.disjoint_image_of_injective σ.toEmbedding.sym2Map.injective (sep k l lt)
+
+/-- Use order j for a prescribed labelled forest. All the other chosen orders then
+pack in the complete graph minus those edges. No simultaneous prescriptions are assumed. -/
+def ForestReserve : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, ∀ (S : Set ℕ) (F : (k : ℕ) → SimpleGraph (Fin k))
+    (j : ℕ) (a : Fin j ↪ Fin n), j ∉ S →
+    (∀ k ∈ insert j S, k ≤ n ∧ (F k).IsAcyclic ∧
+      ((F k).maxDegree : ℝ) ≤ c * n / Real.log n) →
+    ∃ f : (k : S) → Fin k → Fin n, (∀ k, Function.Injective (f k)) ∧
+      (∀ k l : S, (k : ℕ) < (l : ℕ) →
+        Disjoint ((F k).map (f k)).edgeSet ((F l).map (f l)).edgeSet) ∧
+      ∀ k : S, Disjoint ((F k).map (f k)).edgeSet ((F j).map a).edgeSet
+
+theorem reserveOfForests (h : ForestPacking) : ForestReserve := by
+  obtain ⟨c,hc,pack⟩ := h
+  refine ⟨c,hc,?_⟩
+  filter_upwards [pack] with n hp
+  intro S F j a miss good
+  let z : ↥(insert j S) := ⟨j, Set.mem_insert j S⟩
+  let e (k : S) : ↥(insert j S) := ⟨k, Set.mem_insert_of_mem j k.property⟩
+  obtain ⟨f,hz,inj,sep⟩ := pinOne (hp _ F good) z a
+  refine ⟨fun k => f (e k), fun k => inj (e k),
+    fun k l lt => sep (e k) (e l) lt, fun k => ?_⟩
+  have ne : k.val ≠ j := by rintro rfl; exact miss k.property
+  change Disjoint ((F (e k)).map (f (e k))).edgeSet ((F z).map a).edgeSet
+  rw [← hz]
+  rcases lt_or_gt_of_ne ne with lt | gt
+  · exact sep (e k) z lt
+  · exact (sep z (e k) gt).symm
+
+theorem reserveOfTrees
+    (h : type_of% @Erdos743.erdos_743.variants.almost_linear_degree) : ForestReserve :=
+  reserveOfForests (forestsOfTrees h)
+
+end GCL743
