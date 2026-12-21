@@ -8650,3 +8650,882 @@ theorem twinBarrier (o : Asym A) (fm : p+q+r+s=m) (bn : a+b+c+d=n)
     fun h => t ((splitColors h u).mono Subset.rfl (by omega)),u,w⟩
 end ChainStar
 
+
+/- Rafael Jerônimo de Lima e Silva with Codex. Burr FC34 × FU11. -/
+namespace BurrCross
+open Finset ChainStar
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {D X : Finset V} {n : ℕ}
+
+def Touch (A : V → V → Prop) (x y : V) := A x y ∨ A y x
+
+def Full (A : V → V → Prop) (R : Finset V) (n : ℕ) (c : V → ℕ) (x : V) :=
+  ∀ i < n, ∃ y ∈ R, Touch A x y ∧ c y = i
+
+def Step (A : V → V → Prop) (X : Finset V) (x y : V) :=
+  x ∈ X ∧ y ∈ X ∧ Touch A x y
+
+/-- The two full vertices can be chosen in a single component. -/
+theorem connectedBills (bad : ¬ Paint A D (n+1)) (_sub : X ⊆ D)
+    (P : V → Prop) (bi : ∀ x ∈ X, ∀ y ∈ X, Touch A x y → (P x ↔ ¬ P y))
+    (c : V → ℕ) (bound : ∀ x ∈ D \ X, c x < n)
+    (proper : ∀ x ∈ D \ X, ∀ y ∈ D \ X, A x y → c x ≠ c y) :
+    ∃ x ∈ X, ∃ y ∈ X, P x ∧ ¬ P y ∧ Full A (D \ X) n c x ∧
+      Full A (D \ X) n c y ∧ Relation.ReflTransGen (Step A X) x y := by
+  let R := D \ X
+  let F := Full A R n c
+  let L := fun y => ∃ x ∈ X, P x ∧ F x ∧ Relation.ReflTransGen (Step A X) x y
+  by_contra no
+  let M := X.filter fun x => ¬ (P x ↔ L x)
+  have miss (x) (h : x ∈ M) : ∃ j < n, ∀ y ∈ R, Touch A x y → c y ≠ j := by
+    obtain ⟨u,v⟩ := mem_filter.mp h
+    have f : ¬ Full A R n c x := by
+      intro fx
+      apply v
+      exact ⟨fun p => ⟨x,u,p,fx,.refl⟩,fun ⟨z,w,p,g,t⟩ => by
+        by_contra b
+        exact no ⟨z,w,x,u,p,b,g,fx,t⟩⟩
+    unfold Full at f
+    push Not at f
+    exact f
+  choose k small avoid using miss
+  have swap (x) (u : x ∈ X) (y) (v : y ∈ X) (e : A x y) :
+      (x ∈ M ↔ y ∉ M) := by
+    have l : L x ↔ L y := by
+      constructor
+      · rintro ⟨z,h,p,f,t⟩
+        exact ⟨z,h,p,f,t.tail ⟨u,v,.inl e⟩⟩
+      · rintro ⟨z,h,p,f,t⟩
+        exact ⟨z,h,p,f,t.tail ⟨v,u,.inr e⟩⟩
+    have b := bi x u y v (.inl e)
+    simp only [M,mem_filter,u,v,true_and,b,l]
+    by_cases yy : P y <;> by_cases ll : L y <;> simp [yy,ll]
+  let g := fun x => if h : x ∈ M then k x h else if x ∈ X then n else c x
+  apply bad
+  refine ⟨g,?_,?_⟩
+  · intro x u
+    unfold g
+    split_ifs with h t
+    · exact (small x h).trans (Nat.lt_succ_self n)
+    · exact Nat.lt_succ_self n
+    · exact (bound x (mem_sdiff.mpr ⟨u,t⟩)).trans (Nat.lt_succ_self n)
+  intro x u y v e
+  have mx : x ∈ M → x ∈ X := fun h => (mem_filter.mp h).1
+  have my : y ∈ M → y ∈ X := fun h => (mem_filter.mp h).1
+  unfold g
+  split_ifs with a b d t j r s q
+  · exact ((swap x (mx a) y (my b) e).mp a b).elim
+  · exact (small x a).ne
+  · exact (avoid x a y (mem_sdiff.mpr ⟨v,d⟩) (.inl e)).symm
+  · exact (small y j).ne'
+  · exact (a ((swap x t y r e).mpr j)).elim
+  · exact (bound y (mem_sdiff.mpr ⟨v,r⟩)).ne'
+  · exact avoid y s x (mem_sdiff.mpr ⟨u,t⟩) (.inr e)
+  · exact (bound x (mem_sdiff.mpr ⟨u,t⟩)).ne
+  · exact proper x (mem_sdiff.mpr ⟨u,t⟩) y (mem_sdiff.mpr ⟨v,q⟩) e
+
+variable {U W : Finset V} {a b : ℕ}
+
+def Good (A : V → V → Prop) (S : Finset V) (a : ℕ) (f : V → ℕ) :=
+  (∀ x ∈ S, f x < a) ∧ ∀ x ∈ S, ∀ y ∈ S, A x y → f x ≠ f y
+
+/-- Last colors are arbitrary up to independent permutations of the palettes. -/
+theorem pairChain (bad : ¬ Paint A D (a+b+1)) (dis : Disjoint U W)
+    (f g : V → ℕ) (u : Good A (D \ W) (a+1) f) (w : Good A (D \ U) (b+1) g) :
+    ∃ X ⊆ D, ∃ c, Good A (D \ X) (a+b) c ∧
+      (∀ x ∈ X, ∀ y ∈ X, Touch A x y →
+        ((x ∈ U ∧ f x = a ∧ y ∈ W ∧ g y = b) ∨
+         (y ∈ U ∧ f y = a ∧ x ∈ W ∧ g x = b))) ∧
+      ∃ x ∈ X, ∃ y ∈ X, x ∈ U ∧ f x = a ∧ y ∈ W ∧ g y = b ∧
+        Full A (D \ X) (a+b) c x ∧ Full A (D \ X) (a+b) c y ∧
+        Relation.ReflTransGen (Step A X) x y := by
+  let I := fun x => x ∉ W ∧ f x < a
+  let J := fun x => x ∉ U ∧ g x < b
+  let X := D.filter fun x => ¬ I x ∧ ¬ J x
+  let c := fun x => if I x then f x else a + g x
+  have side (x) (t : x ∈ D \ X) : I x ∨ J x := by
+    obtain ⟨h,k⟩ := mem_sdiff.mp t
+    exact or_iff_not_imp_left.mpr fun i => by
+      by_contra j
+      exact k (mem_filter.mpr ⟨h,i,j⟩)
+  have col : Good A (D \ X) (a+b) c := by
+    constructor
+    · intro x t
+      unfold c
+      split
+      next h => exact h.2.trans_le (Nat.le_add_right _ _)
+      next h => exact Nat.add_lt_add_left ((side x t).resolve_left h).2 _
+    intro x t y s e
+    have dx := (mem_sdiff.mp t).1
+    have dy := (mem_sdiff.mp s).1
+    unfold c
+    split_ifs with i j j
+    · exact u.2 x (mem_sdiff.mpr ⟨dx,i.1⟩) y (mem_sdiff.mpr ⟨dy,j.1⟩) e
+    · exact (i.2.trans_le (Nat.le_add_right _ _)).ne
+    · exact (j.2.trans_le (Nat.le_add_right _ _)).ne'
+    · exact fun h => w.2 x (mem_sdiff.mpr ⟨dx,((side x t).resolve_left i).1⟩)
+        y (mem_sdiff.mpr ⟨dy,((side y s).resolve_left j).1⟩) e (Nat.add_left_cancel h)
+  have left (x) (t : x ∈ X) (h : x ∉ W) : f x = a := by
+    obtain ⟨d,i,_⟩ := mem_filter.mp t
+    exact le_antisymm (Nat.le_of_lt_succ (u.1 x (mem_sdiff.mpr ⟨d,h⟩)))
+      (le_of_not_gt fun l => i ⟨h,l⟩)
+  have right (x) (t : x ∈ X) (h : x ∉ U) : g x = b := by
+    obtain ⟨d,_,j⟩ := mem_filter.mp t
+    exact le_antisymm (Nat.le_of_lt_succ (w.1 x (mem_sdiff.mpr ⟨d,h⟩)))
+      (le_of_not_gt fun l => j ⟨h,l⟩)
+  have sub : X ⊆ D := filter_subset _ _
+  have edge (x) (t : x ∈ X) (y) (s : y ∈ X) (e : Touch A x y) :
+      (x ∈ U ∧ f x = a ∧ y ∈ W ∧ g y = b) ∨ (y ∈ U ∧ f y = a ∧ x ∈ W ∧ g x = b) := by
+    have l : x ∈ W ∨ y ∈ W := by
+      by_contra! h
+      have i := mem_sdiff.mpr ⟨sub t,h.1⟩
+      have j := mem_sdiff.mpr ⟨sub s,h.2⟩
+      have z := (left x t h.1).trans (left y s h.2).symm
+      exact e.elim (fun k => u.2 _ i _ j k z) (fun k => u.2 _ j _ i k z.symm)
+    have r : x ∈ U ∨ y ∈ U := by
+      by_contra! h
+      have i := mem_sdiff.mpr ⟨sub t,h.1⟩
+      have j := mem_sdiff.mpr ⟨sub s,h.2⟩
+      have z := (right x t h.1).trans (right y s h.2).symm
+      exact e.elim (fun k => w.2 _ i _ j k z) (fun k => w.2 _ j _ i k z.symm)
+    rcases r with h|h
+    · have j := l.resolve_left (disjoint_left.mp dis h)
+      exact .inl ⟨h,left x t (disjoint_left.mp dis h),j,right y s (disjoint_left.mp dis.symm j)⟩
+    have j := l.resolve_right (disjoint_left.mp dis h)
+    exact .inr ⟨h,left y s (disjoint_left.mp dis h),j,right x t (disjoint_left.mp dis.symm j)⟩
+  have bi (x) (t : x ∈ X) (y) (s : y ∈ X) (e : Touch A x y) : x ∈ U ↔ y ∉ U := by
+    rcases edge x t y s e with h|h
+    · exact iff_of_true h.1 (disjoint_left.mp dis.symm h.2.2.1)
+    exact iff_of_false (disjoint_left.mp dis.symm h.2.2.1) (not_not.mpr h.1)
+  obtain ⟨x,t,y,s,i,j,p,q,path⟩ := connectedBills bad sub (fun x => x ∈ U) bi c col.1 col.2
+  have endW : y ∈ W := by
+    cases path with
+    | refl => exact (j i).elim
+    | tail _ h =>
+      rcases edge _ h.1 _ h.2.1 h.2.2 with z|z
+      · exact z.2.2.1
+      exact (j z.1).elim
+  exact ⟨X,sub,c,col,edge,x,t,y,s,i,left x t (disjoint_left.mp dis i),endW,
+    right y s j,p,q,path⟩
+
+/-- FC34 with the exterior parts already painted using disjoint palettes.
+Only the groups outside the painted union are needed. -/
+theorem groupChain {H G R : Finset V} (h : Paint A H 1) (g : Paint A G 1)
+    (bad : ¬ Paint A (R ∪ (H ∪ G)) (n+1)) (c : V → ℕ) (col : Good A R n c) :
+    ∃ x ∈ (H ∪ G) \ R, ∃ y ∈ (H ∪ G) \ R, x ∈ H ∧ y ∈ G ∧
+      Full A R n c x ∧ Full A R n c y ∧
+      Relation.ReflTransGen (Step A ((H ∪ G) \ R)) x y := by
+  let X := (H ∪ G) \ R
+  let S := R ∪ (H ∪ G)
+  have sub : X ⊆ S := fun _ t => mem_union_right _ (mem_sdiff.mp t).1
+  have eq : S \ X = R := by
+    ext z
+    simp only [S,X,mem_sdiff,mem_union]
+    by_cases i : z ∈ R <;> simp [i]
+    exact fun h k => h.resolve_left k
+  have ind (B : Finset V) (b : Paint A B 1) (x y) (i : x ∈ B) (j : y ∈ B)
+      (e : Touch A x y) : False := by
+    obtain ⟨f,l,p⟩ := b
+    have := l x i
+    have := l y j
+    exact e.elim (fun t => p x i y j t (by omega)) (fun t => p y j x i t (by omega))
+  have bi (x) (u : x ∈ X) (y) (v : y ∈ X) (e : Touch A x y) : x ∈ H ↔ y ∉ H := by
+    refine ⟨fun i j => ind H h x y i j e,fun j => ?_⟩
+    by_contra i
+    exact ind G g x y ((mem_union.mp (mem_sdiff.mp u).1).resolve_left i)
+      ((mem_union.mp (mem_sdiff.mp v).1).resolve_left j) e
+  have k := connectedBills bad sub (fun x => x ∈ H) bi c (by rw [eq]; exact col.1)
+    (by rw [eq]; exact col.2)
+  rw [eq] at k
+  obtain ⟨x,t,y,s,i,j,p,q,l⟩ := k
+  exact ⟨x,t,y,s,i,(mem_union.mp (mem_sdiff.mp s).1).resolve_left j,p,q,l⟩
+
+def Linked (A : V → V → Prop) (D U W : Finset V) (a b : ℕ) :=
+  ∀ f g, Good A (D \ W) (a+1) f → Good A (D \ U) (b+1) g →
+    ∃ x ∈ U, ∃ y ∈ W, f x = a ∧ g y = b ∧ Touch A x y
+
+theorem allPairs (bad : ¬ Paint A D (a+b+1)) (dis : Disjoint U W) :
+    Linked A D U W a b := by
+  intro f g i j
+  obtain ⟨X,_,_,_,edges,x,_,y,_,hx,_,hy,_,_,_,p⟩ := pairChain bad dis f g i j
+  cases p with
+  | refl => exact (disjoint_left.mp dis hx hy).elim
+  | tail _ h =>
+    rcases edges _ h.1 _ h.2.1 h.2.2 with e|e
+    · exact ⟨_,e.1,_,hy,e.2.1,e.2.2.2,h.2.2⟩
+    exact (disjoint_left.mp dis e.1 hy).elim
+
+/-- Preserve the original noncolorability of D during the FU11 split. -/
+theorem linkedBarrier {S : Finset V} {m n p q r s i j k l : ℕ}
+    (o : Asym A) (fm : p+q+r+s=m) (bn : i+j+k+l=n)
+    (high : ¬ Paint A S (2*(m+n)+5)) (no : ¬ BendRealized A S p q r s i j k l) :
+    ∃ D ⊆ S, ∃ U ⊆ D, ∃ W ⊆ D, Disjoint U W ∧
+      (∀ x ∈ U, (D.filter (A x)).card ≤ m+n+2) ∧
+      (∀ x ∈ W, (D.filter (flip A x)).card ≤ m+n+2) ∧
+      Paint A (D \ W) (2*m+3) ∧ Paint A (D \ U) (2*n+3) ∧
+      ¬ Paint A D (2*m+2+(2*n+2)+1) ∧ Linked A D U W (2*m+2) (2*n+2) := by
+  obtain ⟨D,h,t,g⟩ := colorCore o high
+  obtain ⟨U,W,u,w,dis,e,f,c,d⟩ := terminalSplit o fm bn no h g
+  have z : ¬ Paint A D (2*m+2+(2*n+2)+1) := fun b => t (b.mono Subset.rfl (by omega))
+  exact ⟨D,h,U,u,W,w,dis,e,f,c,d,z,allPairs z dis⟩
+end BurrCross
+
+/- Rafael Jerônimo de Lima e Silva with Codex, building on BurrCross.
+   At the exact Burr bound for x → y → z ← w, with at least one incoming leaf at w.
+   The remaining profiles are specified by residualTwelve. -/
+
+namespace ChainStar
+open Finset BurrCross
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {D U W S B K X Y Z : Finset V}
+  {x y z w t : V} {a b c d p q r s m n : ℕ}
+
+theorem lastSwap {f : V → ℕ} (h : Good A D (a+1) f) (i : ℕ) (hi : i < a+1) :
+    Good A D (a+1) (fun x => Equiv.swap i a (f x)) := by
+  constructor
+  · intro x u
+    by_cases k : f x = i
+    · simp [k]
+    by_cases l : f x = a
+    · simpa [l] using hi
+    dsimp only
+    rw [Equiv.swap_apply_of_ne_of_ne k l]
+    exact h.1 x u
+  intro x u y v e h'
+  exact h.2 x u y v e ((Equiv.swap i a).injective h')
+
+theorem contactPair (link : Linked A D U W a b) {f g : V → ℕ}
+    (hf : Good A (D \ W) (a+1) f) (hg : Good A (D \ U) (b+1) g)
+    {i j : ℕ} (hi : i < a+1) (hj : j < b+1) :
+    ∃ x ∈ U, ∃ y ∈ W, f x = i ∧ g y = j ∧ Touch A x y := by
+  obtain ⟨x,u,y,v,l,r,e⟩ := link _ _ (lastSwap hf i hi) (lastSwap hg j hj)
+  exact ⟨x,u,y,v,(Equiv.swap i a).injective (l.trans (Equiv.swap_apply_left i a).symm),
+    (Equiv.swap j b).injective (r.trans (Equiv.swap_apply_left j b).symm),e⟩
+
+noncomputable def contacts (A : V → V → Prop) (U W : Finset V) :=
+  (U ×ˢ W).filter fun t => Touch A t.1 t.2
+
+theorem contactCount (link : Linked A D U W a b) (u : Paint A (D \ W) (a+1))
+    (v : Paint A (D \ U) (b+1)) : (a+1)*(b+1) ≤ (contacts A U W).card := by
+  obtain ⟨f,h⟩ := u
+  obtain ⟨g,k⟩ := v
+  have sub : range (a+1) ×ˢ range (b+1) ⊆
+      (contacts A U W).image (fun t => (f t.1,g t.2)) := by
+    rintro ⟨i,j⟩ t
+    obtain ⟨l,r⟩ := mem_product.mp t
+    obtain ⟨x,ux,y,vy,s,t',e⟩ := contactPair (f := f) (g := g) link h k
+      (mem_range.mp l) (mem_range.mp r)
+    exact mem_image.mpr ⟨(x,y),mem_filter.mpr ⟨mem_product.mpr ⟨ux,vy⟩,e⟩,Prod.ext s t'⟩
+  simpa only [card_product,card_range] using (card_le_card sub).trans card_image_le
+
+theorem saveByGap (dis : Disjoint U W) {f g : V → ℕ}
+    (hf : Good A (D \ W) (a+1) f) (hg : Good A (D \ U) (b+1) g)
+    {i j : ℕ} (hi : i < a+1) (hj : j < b+1)
+    (gap : ∀ x ∈ U, ∀ y ∈ W, f x = i → g y = j → ¬Touch A x y) :
+    Paint A D (a+b+1) := by
+  by_contra bad
+  obtain ⟨x,u,y,v,l,r,e⟩ := contactPair (allPairs bad dis) hf hg hi hj
+  exact gap x u y v l r e
+end ChainStar
+
+namespace ChainStar
+open Finset BurrCross
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {D U W S B K X Y Z : Finset V}
+  {x y z w t : V} {a b c d p q r s m n : ℕ}
+
+theorem fourRoom (o : Asym A) {v : V} (i : v ∈ D) (sz : D.card ≤ 4)
+    (h : m+3 ≤ (S.filter (A v)).card) : m ≤ (S.filter (A v) \ D).card := by
+  apply quadRoom (T := D.erase v)
+  · rw [card_erase_of_mem i];omega
+  intro t j e
+  exact mem_erase.mpr ⟨(o.ne e).symm,j⟩
+
+theorem centralContact (o : Asym A) (u : U ⊆ S) (v : W ⊆ S) (dis : Disjoint U W)
+    (out : ∀ t ∈ W, p+q+s+(b+c+d)+3 ≤ (S.filter (A t)).card)
+    (inc : ∀ t ∈ U, p+q+s+(b+c+d)+3 ≤ (S.filter (flip A t)).card)
+    (hy : y ∈ W) (hw : w ∈ U) (yz : A y z) (wz : A w z)
+    (dy : b+1 ≤ (W.filter (flip A y)).card)
+    (hz : (z ∈ U ∧ s+1 ≤ (U.filter (A w)).card) ∨
+      (z ∈ W ∧ b+c+2 ≤ (W.filter (flip A z)).card ∧ s ≤ (U.filter (A w)).card)) :
+    BendRealized A S p q 0 s 0 b c d := by
+  have rev : Asym (flip A) := fun i j => o j i
+  obtain ⟨x,i⟩ := card_pos.mp (show 0 < (W.filter (flip A y)).card by omega)
+  obtain ⟨hx,xy⟩ := mem_filter.mp i
+  have h : z ∈ S := hz.elim (fun l => u l.1) (fun l => v l.1)
+  let F : Finset V := {x,y,z,w}
+  have sz : F.card ≤ 4 := by
+    have := card_insert_le x {y,z,w}
+    have := card_insert_le y {z,w}
+    have := card_insert_le z {w}
+    rw [card_singleton] at this
+    unfold F;omega
+  have ji : b ≤ ((W.filter (flip A y)).erase x).card := by
+    rw [card_erase_of_mem (mem_filter.mpr ⟨hx,xy⟩)];omega
+  obtain ⟨J,j,jc⟩ := exists_subset_card_eq ji
+  have jj : J ⊆ S.filter (flip A y) \ F := by
+    intro t k
+    obtain ⟨e,r⟩ := mem_erase.mp (j k)
+    obtain ⟨l,g⟩ := mem_filter.mp r
+    refine mem_sdiff.mpr ⟨mem_filter.mpr ⟨v l,g⟩,?_⟩
+    simp only [F,mem_insert,mem_singleton,not_or]
+    exact ⟨e,o.ne (show A t y from g),fun f => o _ _ yz (f ▸ g),
+      fun f => disjoint_left.mp dis hw (f ▸ l)⟩
+  have jw : J ⊆ W := j.trans ((erase_subset _ _).trans (filter_subset _ _))
+  have ti : s ≤ ((U.filter (A w)).erase z).card := by
+    rcases hz with l|l
+    · rw [card_erase_of_mem (mem_filter.mpr ⟨l.1,wz⟩)];exact Nat.le_sub_one_of_lt l.2
+    rw [erase_eq_of_notMem (fun g => disjoint_left.mp dis (mem_filter.mp g).1 l.1)]
+    exact l.2.2
+  obtain ⟨T,t,tc⟩ := exists_subset_card_eq ti
+  have tu : T ⊆ U := t.trans ((erase_subset _ _).trans (filter_subset _ _))
+  have tt : T ⊆ S.filter (A w) \ F := by
+    intro a k
+    obtain ⟨e,r⟩ := mem_erase.mp (t k)
+    obtain ⟨l,g⟩ := mem_filter.mp r
+    refine mem_sdiff.mpr ⟨mem_filter.mpr ⟨u l,g⟩,?_⟩
+    simp only [F,mem_insert,mem_singleton,not_or]
+    exact ⟨fun f => disjoint_left.mp dis (f ▸ l) hx,fun f => disjoint_left.mp dis (f ▸ l) hy,
+      e,(o.ne g).symm⟩
+  have tj := card_union_of_disjoint (dis.mono tu jw)
+  have block : ∃ K ⊆ S.filter (flip A z) \ F, K.card = c ∧ (T ∪ J ∪ K).card = s+b+c := by
+    rcases hz with l|l
+    · have cap := fourRoom rev (D := F) (by simp [F]) sz (inc z l.1)
+      obtain ⟨K,k,kc,a⟩ := selectBlock (S.filter (flip A z) \ F) (T ∪ J) c (by omega)
+      exact ⟨K,k,kc,by omega⟩
+    have cap : b+c ≤ (W.filter (flip A z) \ F).card := by
+      have cut : (W.filter (flip A z)) ∩ F ⊆ {x,y} := by
+        intro a k
+        obtain ⟨r,f⟩ := mem_inter.mp k
+        obtain ⟨i,e⟩ := mem_filter.mp r
+        simp only [F,mem_insert,mem_singleton] at f ⊢
+        rcases f with g|g|rfl|rfl
+        · exact .inl g
+        · exact .inr g
+        · exact (o.ne (show A _ _ from e) rfl).elim
+        exact (disjoint_left.mp dis hw i).elim
+      have := card_insert_le x {y}
+      rw [card_singleton] at this
+      have := l.2.1
+      have := card_le_card cut
+      have := card_sdiff_add_card_inter (W.filter (flip A z)) F
+      omega
+    obtain ⟨K,k,kc,a⟩ := selectBlock (W.filter (flip A z) \ F) J c (by omega)
+    have kw := k.trans (sdiff_subset.trans (filter_subset _ _))
+    refine ⟨K,k.trans (sdiff_subset_sdiff (filter_subset_filter _ v) Subset.rfl),kc,?_⟩
+    rw [union_assoc,card_union_of_disjoint (dis.mono tu (union_subset jw kw))]
+    omega
+  obtain ⟨K,k,kc,a⟩ := block
+  have l₀ := fourRoom rev (D := F) (by simp [F]) sz (inc w hw)
+  have p₀ := fourRoom o (D := F) (by simp [F]) sz (out x hx)
+  have q₀ := fourRoom o (D := F) (by simp [F]) sz (out y hy)
+  obtain ⟨L,l,lc,e⟩ := selectBlock (S.filter (flip A w) \ F) (T ∪ J ∪ K) d (by omega)
+  obtain ⟨P,r,pc,f⟩ := selectBlock (S.filter (A x) \ F) (T ∪ J ∪ K ∪ L) p (by omega)
+  obtain ⟨Q,g,qc,h'⟩ := selectBlock (S.filter (A y) \ F) (T ∪ J ∪ K ∪ L ∪ P) q (by omega)
+  refine ⟨x,v hx,y,v hy,z,h,w,u hw,xy,yz,wz,fun r => disjoint_left.mp dis hw (r ▸ hx),
+    fun r => disjoint_left.mp dis hw (r ▸ hy),P,Q,∅,T,∅,J,K,L,r,g,empty_subset _,tt,empty_subset _,
+    jj,k,l,pc,qc,rfl,tc,rfl,jc,kc,lc,?_⟩
+  simp only [union_empty]
+  rw [show P ∪ Q ∪ T ∪ J ∪ K ∪ L = T ∪ J ∪ K ∪ L ∪ P ∪ Q by ac_rfl]
+  omega
+end ChainStar
+
+namespace ChainStar
+open Finset BurrCross
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {D U W S B K X Y Z : Finset V}
+  {x y z w t : V} {a b c d p q r s m n : ℕ}
+
+/-- Two independent colorings can share the selected color when their
+vertices in U and W can each pay for the opposite orientation. -/
+theorem contactSaving (o : Asym A) (u : U ⊆ S) (v : W ⊆ S) (dis : Disjoint U W)
+    (out : ∀ t ∈ W, p+q+s+(b+c+d)+3 ≤ (S.filter (A t)).card)
+    (inc : ∀ t ∈ U, p+q+s+(b+c+d)+3 ≤ (S.filter (flip A t)).card)
+    {f g : V → ℕ} (hf : Good A (D \ W) (2*m+2+1) f) (hg : Good A (D \ U) (2*n+2+1) g)
+    {i j : ℕ} (hi : i < 2*m+2+1) (hj : j < 2*n+2+1)
+    (left : ∀ z ∈ U, f z = i → s ≤ (U.filter (A z)).card ∧
+      ∃ w ∈ U, A w z ∧ s+1 ≤ (U.filter (A w)).card)
+    (right : ∀ y ∈ W, g y = j → b+c+2 ≤ (W.filter (flip A y)).card ∧
+      ∃ t ∈ W, A t y ∧ b+1 ≤ (W.filter (flip A t)).card)
+    (no : ¬BendRealized A S p q 0 s 0 b c d) : Paint A D (2*(m+n)+5) := by
+  rw [show 2*(m+n)+5 = 2*m+2+(2*n+2)+1 by omega]
+  apply saveByGap dis hf hg hi hj
+  intro z l y k fi gj e
+  obtain ⟨sz,w,r,wz,sw⟩ := left z l fi
+  obtain ⟨dy,t,a,ty,dt⟩ := right y k gj
+  apply no
+  rcases e with zy|yz
+  · exact centralContact o u v dis out inc a l ty zy dt (.inr ⟨k,dy,sz⟩)
+  exact centralContact o u v dis out inc k r yz wz (by omega) (.inl ⟨l,sw⟩)
+
+theorem countedBarrier (o : Asym A) (fm : p+q+r+s=m) (bn : a+b+c+d=n)
+    (high : ¬Paint A S (2*(m+n)+5)) (no : ¬BendRealized A S p q r s a b c d) :
+    ∃ D ⊆ S, ∃ U ⊆ D, ∃ W ⊆ D, Disjoint U W ∧
+      ¬Paint A D (2*(m+n)+5) ∧ Linked A D U W (2*m+2) (2*n+2) ∧
+      (2*m+3)*(2*n+3) ≤ (contacts A U W).card := by
+  obtain ⟨D,k,U,l,W,h,j,_,_,u,v,t,z⟩ := linkedBarrier o fm bn high no
+  exact ⟨D,k,U,l,W,h,j,fun f => t (f.mono Subset.rfl (by omega)),z,contactCount z u v⟩
+end ChainStar
+
+namespace ChainStar
+open Finset BurrCross
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {D U W S B K X Y Z : Finset V}
+  {x y z w t : V} {a b c d p q r s m n : ℕ}
+
+theorem reserveEither (sum : p+q+r=m) (hp : 0 < p) (hr : 0 < r)
+    (hx : m ≤ X.card+1) (hy : q ≤ Y.card) (hz : m ≤ Z.card+1)
+    (j : t ∈ X) (k : t ∉ Z) : Blocks X Y Z p q r := by
+  by_cases a : t ∈ Y
+  · by_cases h : 0 < q
+    · have u : Blocks X Z Y p r q := Blocks.reserve (by omega) (by omega) hy h a k
+      exact u.rotate.swapXZ
+    have : q = 0 := by omega
+    subst q
+    have u : Blocks X (∅ : Finset V) Z p 0 r :=
+      Blocks.extra (by omega) (by simp) (by omega) hp j (notMem_empty _) k
+    obtain ⟨P,Q,R,s,_,v,b,c,d,e⟩ := u
+    rw [card_eq_zero.mp c] at e
+    exact ⟨P,∅,R,s,empty_subset _,v,b,rfl,d,e⟩
+  exact Blocks.extra (by omega) hy (by omega) hp j a k
+
+noncomputable def completeLow (A : V → V → Prop) (U B : Finset V) (m : ℕ) :=
+  (U \ B).filter fun z => m ≤ ((U \ B).filter (A z)).card+1
+
+theorem forkLock (o : Asym A) (sum : p+q+r=m) (hp : 0 < p) (hr : 0 < r)
+    (no : ¬ OutFork A U p q r)
+    (sub : B ⊆ U) (big : ∀ i ∈ B, m ≤ (U.filter (A i)).card)
+    (low : ∀ i ∈ U \ B, (U.filter (A i)).card < m)
+    (u : x ∈ B) (v : y ∈ B) (e : A y x)
+    (i : z ∈ completeLow A U B m) (g : A y z) :
+    A x z ∧ ∀ t ∈ U, A x t → t ≠ z → A z t := by
+  obtain ⟨j,l⟩ := mem_filter.mp i
+  obtain ⟨k,nz⟩ := mem_sdiff.mp j
+  have d : x ≠ z := fun a => nz (a ▸ u)
+  have f := big x u
+  have b := big y v
+  have inc := filter_subset_filter (A z) (show U \ B ⊆ U from sdiff_subset)
+  have c := card_le_card inc
+  have a := low z j
+  have nt : ¬A z x := by
+    intro t
+    have eq := eq_of_subset_of_card_le inc (by omega)
+    have h : x ∈ U.filter (A z) := mem_filter.mpr ⟨sub u,t⟩
+    rw [← eq] at h
+    exact (mem_sdiff.mp (mem_filter.mp h).1).2 u
+  constructor
+  · by_contra r
+    exact no (forkStrong o sum hp hr (sub u) (sub v) k d e g f b (by omega) r (fun _ => nt))
+  intro t it xt tz
+  by_contra zt
+  have xi : m-1 ≤ (U.filter (A x) \ {z,x,y}).card := threeRoom o e (by omega) (by omega)
+  have yi : q ≤ (U.filter (A y) \ {z,x,y}).card := by
+    rw [show ({z,x,y} : Finset V) = {z,y,x} by ext; simp; tauto]
+    exact roomTwo o q (by omega)
+  have zi : m-1 ≤ (U.filter (A z) \ {z,x,y}).card := by
+    rw [insert_comm z x]
+    exact threeRoom o g (by omega) (fun _ => nt)
+  have ty : t ≠ y := fun h => o _ _ e (h ▸ xt)
+  have h : t ∈ U.filter (A x) \ {z,x,y} :=
+    mem_sdiff.mpr ⟨mem_filter.mpr ⟨it,xt⟩,by simp [tz,ty,(o.ne xt).symm]⟩
+  exact no ⟨x,sub u,y,sub v,z,k,d,e,g,reserveEither sum hp hr (by omega) yi (by omega)
+    h (fun j => zt (mem_filter.mp (mem_sdiff.mp j).1).2)⟩
+end ChainStar
+
+namespace ChainStar
+open Finset BurrCross
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {D U W S B K X Y Z : Finset V}
+  {x y z w t : V} {a b c d p q r s m n : ℕ}
+
+def scopedColor (A : V → V → Prop) (B : Finset V) (f : V → ℕ) (n : ℕ) (C : Finset V) := ∃ g : V → ℕ, (∀ x ∈ C, g x < n) ∧
+    (∀ x ∈ C, ∀ y ∈ C, A x y → g x ≠ g y) ∧
+    ∀ x ∈ C, ∀ y ∈ B, A x y ∨ A y x → g x ≠ f y
+
+theorem scopedCore (o : Asym A) {f : V → ℕ} (no : ¬scopedColor A B f n S) :
+    ∃ K ⊆ S, ¬scopedColor A B f n K ∧ K.Nonempty ∧ ∀ x ∈ K, ∀ T : Finset ℕ,
+      (∀ y ∈ B, A x y ∨ A y x → f y ∈ T) → n ≤ bothDeg A K x + T.card := by
+  let col := scopedColor A B f n
+  obtain ⟨C,u,mini⟩ := exists_min_image ((S).powerset.filter fun Z => ¬col Z)
+    Finset.card ⟨_,mem_filter.mpr ⟨mem_powerset.mpr Subset.rfl,no⟩⟩
+  obtain ⟨s,q⟩ := mem_filter.mp u
+  have inc := mem_powerset.mp s
+  refine ⟨C,inc,q,?_,?_⟩
+  · by_contra! h
+    subst C
+    exact q ⟨fun _ => 0,by simp,by simp,by simp⟩
+  intro x m T cover
+  have small : col (C.erase x) := by
+    by_contra h
+    have := mini _ (mem_filter.mpr ⟨mem_powerset.mpr ((erase_subset _ _).trans inc),h⟩)
+    exact (not_lt.mpr this) (card_lt_card (erase_ssubset m))
+  obtain ⟨g,b,h,e⟩ := small
+  let D := C.filter (A x) ∪ C.filter (flip A x)
+  by_contra! a
+  have bound : (D.image g ∪ T).card < (range n).card := by
+    rw [card_range]
+    exact lt_of_le_of_lt ((card_union_le _ _).trans
+      (Nat.add_le_add_right (card_image_le.trans (card_union_le _ _)) _)) a
+  obtain ⟨j,t,k⟩ := exists_mem_notMem_of_card_lt_card bound
+  have ok (z) (v : z ∈ D) : g z ≠ j := fun eq =>
+    k (mem_union_left _ (mem_image.mpr ⟨z,v,eq⟩))
+  apply q
+  refine ⟨Function.update g x j,?_,?_,?_⟩
+  · intro y u
+    by_cases d : y = x
+    · subst y; rw [Function.update_self]; exact mem_range.mp t
+    rw [Function.update_of_ne d]
+    exact b _ (mem_erase.mpr ⟨d,u⟩)
+  · intro y u z v r
+    by_cases d : y = x
+    · subst y
+      rw [Function.update_self,Function.update_of_ne (o.ne r).symm]
+      exact (ok z (mem_union_left _ (mem_filter.mpr ⟨v,r⟩))).symm
+    rw [Function.update_of_ne d]
+    by_cases i : z = x
+    · subst z
+      rw [Function.update_self]
+      exact ok y (mem_union_right _ (mem_filter.mpr ⟨u,r⟩))
+    rw [Function.update_of_ne i]
+    exact h _ (mem_erase.mpr ⟨d,u⟩) _ (mem_erase.mpr ⟨i,v⟩) r
+  intro y u z v r
+  by_cases d : y = x
+  · subst y
+    rw [Function.update_self]
+    exact fun eq => k (mem_union_right _ (eq.symm ▸ cover z v r))
+  rw [Function.update_of_ne d]
+  exact e _ (mem_erase.mpr ⟨d,u⟩) z v r
+
+
+
+theorem mergeScoped {f : V → ℕ} (g : Good A B n f)
+    (col : scopedColor A B f n (U \ B)) :
+    ∃ h, Good A U n h ∧ ∀ x ∈ B, h x = f x := by
+  obtain ⟨lim,good⟩ := g
+  obtain ⟨g,h,e,b⟩ := col
+
+  refine ⟨fun x => if x ∈ B then f x else g x,⟨?_,?_⟩,fun x i => if_pos i⟩
+  · intro x u
+    dsimp only
+    split
+    next i => exact lim x i
+    next i => exact h x (mem_sdiff.mpr ⟨u,i⟩)
+  intro x u y v a
+  dsimp only
+  split_ifs with i j j
+  · exact good x i y j a
+  · exact (b y (mem_sdiff.mpr ⟨v,j⟩) x i (.inr a)).symm
+  · exact b x (mem_sdiff.mpr ⟨u,i⟩) y j (.inl a)
+  exact e x (mem_sdiff.mpr ⟨u,i⟩) y (mem_sdiff.mpr ⟨v,j⟩) a
+
+end ChainStar
+
+namespace ChainStar
+open Finset BurrCross
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {D U W S B K X Y Z : Finset V}
+  {x y z w t : V} {a b c d p q r s m n : ℕ}
+
+theorem extendSparse (o : Asym A) (sub : X ⊆ B)
+    (small : ∀ x ∈ B, (B.filter (A x)).card ≤ 1)
+    (closed : ∀ x ∈ X, ∀ y ∈ B, A x y → y ∈ X)
+    {f : V → ℕ} (col : Good A X 3 f) : ∃ h, Good A B 3 h ∧ ∀ x ∈ X, h x = f x := by
+  apply mergeScoped col
+  by_contra bad
+  obtain ⟨K,k,_,live,deg⟩ := scopedCore o bad
+  have lt (x) (u : x ∈ K) : 2*(K.filter (A x)).card < bothDeg A K x := by
+    obtain ⟨i,e⟩ := mem_sdiff.mp (k u)
+    have s := small x i
+    have b := (card_le_card (filter_subset_filter (A x) (k.trans sdiff_subset))).trans s
+    by_cases h : ∃ y ∈ X, A x y
+    · obtain ⟨y,j,r⟩ := h
+      have z : K.filter (A x) = ∅ := by
+        apply eq_empty_of_forall_notMem
+        intro t l
+        obtain ⟨v,g⟩ := mem_filter.mp l
+        have a := card_le_one.mp s y (mem_filter.mpr ⟨sub j,r⟩) t
+          (mem_filter.mpr ⟨(mem_sdiff.mp (k v)).1,g⟩)
+        exact (mem_sdiff.mp (k v)).2 (a ▸ j)
+      have d := deg x u {f y} (by
+        intro t l g
+        have a := card_le_one.mp s y (mem_filter.mpr ⟨sub j,r⟩) t
+          (mem_filter.mpr ⟨sub l,g.resolve_right (fun tx => e (closed t l x i tx))⟩)
+        simp [a])
+      rw [card_singleton] at d
+      rw [z,card_empty];omega
+    have d := deg x u ∅ (fun y v g => (h ⟨y,v,g.resolve_right
+      (fun yx => e (closed y v x i yx))⟩).elim)
+    rw [card_empty] at d
+    omega
+  have h := sum_lt_sum_of_nonempty live lt
+  rw [← mul_sum,bothMass] at h
+  exact (lt_irrefl _ h)
+
+def sinksAt (A : V → V → Prop) (B : Finset V) (x : V) := ∀ y ∈ B, ¬A x y
+
+theorem sinkPalette (o : Asym A) (small : ∀ x ∈ B, (B.filter (A x)).card ≤ 1)
+    (request : V → ℕ) (valid : ∀ x, request x = 1 ∨ request x = 2) :
+    ∃ h, Good A B 3 h ∧ (∀ x ∈ B, sinksAt A B x → h x = 0) ∧
+      (∀ x ∈ B, ∀ y ∈ B, A x y → sinksAt A B y → h x = request x) := by
+  let X := B.filter fun x => sinksAt A B x ∨ ∃ y ∈ B, A x y ∧ sinksAt A B y
+  let f (x : V) := if sinksAt A B x then 0 else request x
+  have sub : X ⊆ B := filter_subset _ _
+  have lock (x) (u : x ∈ X) (y) (v : y ∈ B) (e : A x y) : sinksAt A B y := by
+    obtain ⟨i,j⟩ := mem_filter.mp u
+    obtain ⟨z,k,g,h⟩ := j.resolve_left (fun t => t y v e)
+    have d := card_le_one.mp (small x i) z (mem_filter.mpr ⟨k,g⟩) y (mem_filter.mpr ⟨v,e⟩)
+    exact d ▸ h
+  have col : Good A X 3 f := by
+    constructor
+    · intro x _
+      have := valid x
+      unfold f;split <;> omega
+    intro x u y v e
+    have t : ¬sinksAt A B x := fun b => b y (sub v) e
+    have := valid x
+    unfold f
+    rw [if_neg t,if_pos (lock x u y (sub v) e)]
+    omega
+  obtain ⟨h,c,j⟩ := extendSparse o sub small (fun x u y v e =>
+    mem_filter.mpr ⟨v,.inl (lock x u y v e)⟩) col
+  refine ⟨h,c,?_,?_⟩
+  · intro x i b
+    exact (j x (mem_filter.mpr ⟨i,.inl b⟩)).trans (if_pos b)
+  intro x i y k e b
+  exact (j x (mem_filter.mpr ⟨i,.inr ⟨y,k,e,b⟩⟩)).trans
+    (if_neg (show ¬sinksAt A B x from fun t => t y k e))
+end ChainStar
+
+namespace ChainStar
+open Finset BurrCross
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {D U W S B K X Y Z : Finset V}
+  {x y z w t : V} {a b c d p q r s m n : ℕ}
+
+theorem forkConstraints (o : Asym A) (sum : p+q+r=m) (hp : 0 < p) (hr : 0 < r)
+    (no : ¬OutFork A U p q r)
+    (sub : B ⊆ U) (big : ∀ i ∈ B, m ≤ (U.filter (A i)).card)
+    (low : ∀ i ∈ U \ B, (U.filter (A i)).card < m) :
+    (∀ y ∈ B, (B.filter (A y)).card ≤ 1) ∧
+    (∀ y ∈ B, ¬sinksAt A B y → ∀ z ∈ completeLow A U B m, A y z →
+      (∃ x ∈ B, A y x ∧ sinksAt A B x) ∧
+      ∀ t ∈ completeLow A U B m, A y t → z = t) := by
+  constructor
+  · intro y j
+    apply card_le_one.mpr
+    intro x l z t
+    obtain ⟨i,e⟩ := mem_filter.mp l
+    obtain ⟨k,g⟩ := mem_filter.mp t
+    by_contra d
+    have xx := big x i
+    have yy := big y j
+    have zz := big z k
+    by_cases a : A x z
+    · exact no (forkStrong o sum hp hr (sub k) (sub j) (sub i) (Ne.symm d) g e zz yy
+        (by omega) (o _ _ a) (by omega))
+    exact no (forkStrong o sum hp hr (sub i) (sub j) (sub k) d e g xx yy
+      (by omega) a (by omega))
+  intro y v h z i g
+  unfold sinksAt at h
+  push Not at h
+  obtain ⟨x,u,e⟩ := h
+  have key := forkLock o sum hp hr no sub big low u v e i g
+  obtain ⟨j,l⟩ := mem_filter.mp i
+  obtain ⟨k,nz⟩ := mem_sdiff.mp j
+  constructor
+  · refine ⟨x,u,e,?_⟩
+    intro t r xt
+    have zt := key.2 t (sub r) xt (fun f => nz (f ▸ r))
+    have inc := filter_subset_filter (A z) (show U \ B ⊆ U from sdiff_subset)
+    have := card_le_card inc
+    have := low z j
+    have eq := eq_of_subset_of_card_le inc (by omega)
+    have a : t ∈ U.filter (A z) := mem_filter.mpr ⟨sub r,zt⟩
+    rw [← eq] at a
+    exact (mem_sdiff.mp (mem_filter.mp a).1).2 r
+  intro t r yt
+  have key' := forkLock o sum hp hr no sub big low u v e r yt
+  have ti := (mem_sdiff.mp (mem_filter.mp r).1).1
+  by_contra d
+  exact o z t (key.2 t ti key'.1 (Ne.symm d)) (key'.2 z k key.1 d)
+
+theorem lowExtension (o : Asym A) (hm : 2 ≤ m) (sub : B ⊆ U)
+    (low : ∀ i ∈ U \ B, (U.filter (A i)).card < m)
+    {f g : V → ℕ} (col : Good A B 3 f) (paint : Good A (U \ B) (2*m-1) g)
+    (budget : ∀ x ∈ completeLow A U B m, ∃ j : ℕ, ∀ y ∈ B, A y x → f y = 0 ∨ f y = j)
+    (avoid : ∀ x ∈ completeLow A U B m, ∀ y ∈ B, A y x → g x+1 ≠ f y) :
+    Paint A U (2*m) := by
+  by_contra bad
+  have fail : ¬scopedColor A B f (2*m) (U \ B) := by
+    intro t
+    have hf : Good A B (2*m) f := ⟨fun x i => by have := col.1 x i;omega,col.2⟩
+    obtain ⟨h,k,_⟩ := mergeScoped hf t
+    exact bad ⟨h,k⟩
+  obtain ⟨K,k,no,_,deg⟩ := scopedCore o fail
+  have full (x) (i : x ∈ K) (a : m ≤ (K.filter (A x)).card+1) :
+      x ∈ completeLow A U B m ∧ ∀ y ∈ B, ¬A x y := by
+    have s := filter_subset_filter (A x) k
+    have t := filter_subset_filter (A x) (show U \ B ⊆ U from sdiff_subset)
+    have := card_le_card s
+    have := low x (k i)
+    have e := eq_of_subset_of_card_le t (by omega)
+    refine ⟨mem_filter.mpr ⟨k i,by omega⟩,?_⟩
+    intro y v xy
+    by_cases yU : y ∈ U
+    · have h : y ∈ U.filter (A x) := mem_filter.mpr ⟨yU,xy⟩
+      rw [← e] at h
+      exact (mem_sdiff.mp (mem_filter.mp h).1).2 v
+    exact yU (sub v)
+  have cap (x) (i : x ∈ K) : (K.filter (A x)).card < m :=
+    lt_of_le_of_lt (card_le_card (filter_subset_filter _ (k.trans sdiff_subset))) (low x (k i))
+  have cost (x) (i : x ∈ K) : 2*(K.filter (A x)).card ≤ bothDeg A K x := by
+    by_cases a : m ≤ (K.filter (A x)).card+1
+    · obtain ⟨j,b⟩ := budget x (full x i a).1
+      have h := deg x i {0,j} (fun y v e => by
+        simpa only [mem_insert,mem_singleton] using b y v (e.resolve_left ((full x i a).2 y v)))
+      have := card_insert_le 0 {j}
+      rw [card_singleton] at this
+      have := cap x i
+      omega
+    have t := deg x i (range 3) (fun y v _ => mem_range.mpr (col.1 y v))
+    rw [card_range] at t
+    omega
+  have eq := (sum_eq_sum_iff_of_le cost).mp (by rw [← mul_sum,bothMass];rfl)
+  apply no
+  refine ⟨fun x => g x+1,fun x i => by dsimp only;have := paint.1 x (k i);omega,
+    fun x i y v e h => paint.2 x (k i) y (k v) e (Nat.add_right_cancel h),?_⟩
+  intro x i y v e
+  have t := deg x i (range 3) (fun y v _ => mem_range.mpr (col.1 y v))
+  rw [card_range] at t
+  have := eq x i
+  obtain ⟨a,b⟩ := full x i (by omega)
+  exact avoid x a y v (e.resolve_left (b y v))
+end ChainStar
+
+namespace ChainStar
+open Finset BurrCross
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {D U W S B K X Y Z : Finset V}
+  {x y z w t : V} {a b c d p q r s m n : ℕ}
+
+theorem forkSaving (o : Asym A) (sum : p+q+r=m) (hp : 0 < p) (hr : 0 < r)
+    (no : ¬OutFork A U p q r) : Paint A U (2*m) := by
+  let B := U.filter fun y => m ≤ (U.filter (A y)).card
+  have sub : B ⊆ U := filter_subset _ _
+  have big (y) (i : y ∈ B) : m ≤ (U.filter (A y)).card := (mem_filter.mp i).2
+  have low (i) (u : i ∈ U \ B) : (U.filter (A i)).card < m :=
+    lt_of_not_ge fun h => (mem_sdiff.mp u).2 (mem_filter.mpr ⟨(mem_sdiff.mp u).1,h⟩)
+  obtain ⟨small,key⟩ := forkConstraints o sum hp hr no sub big low
+  have pc : Paint A (U \ B) (2*m-1) := by
+    apply Paint.mono (boundedOutPaint (U := U \ B) (m := m-1) o ?_) Subset.rfl (by omega)
+    intro i u
+    have := low i u
+    have := card_le_card (filter_subset_filter (A i) (show U \ B ⊆ U from sdiff_subset))
+    omega
+  obtain ⟨g,paint⟩ := pc
+  let choose (y : V) := if ∃ z ∈ completeLow A U B m, A y z ∧ g z = 0 then 2 else 1
+  obtain ⟨f,col,base,step⟩ := sinkPalette o small choose (by intro y;unfold choose;split <;> simp)
+  have bill (x) (i : x ∈ completeLow A U B m) (y) (v : y ∈ B) (e : A y x) :
+      f y = 0 ∨ f y = if g x = 0 then 2 else 1 := by
+    by_cases h : sinksAt A B y
+    · exact .inl (base y v h)
+    obtain ⟨⟨t,k,yt,b⟩,unique⟩ := key y v h x i e
+    right
+    rw [step y v t k yt b]
+    unfold choose
+    by_cases a : g x = 0
+    · rw [if_pos (show ∃ z ∈ completeLow A U B m, A y z ∧ g z = 0 from ⟨x,i,e,a⟩),if_pos a]
+    rw [if_neg _,if_neg a]
+    rintro ⟨z,j,r,p⟩
+    exact a ((unique z j r).symm ▸ p)
+  apply lowExtension o (by omega : 2 ≤ m) sub low col (g := g) paint
+  · exact fun x i => ⟨_,bill x i⟩
+  intro x i y v e
+  rcases bill x i y v e with h|h
+  · omega
+  split at h <;> omega
+
+theorem reverseSaving (o : Asym A) (hd : 0 < d)
+    (no : ¬BendOut A U true 0 b c d) : Paint A U (2*(b+c+d)+2) := by
+  have miss : ¬OutFork A U (b+1) c d := by
+    rintro ⟨x,u,y,v,z,t,e,g,l,P,Q,R,i,j,k,hp,hq,hr,size⟩
+    have f : SourceRealized (flip (flip A)) U (b+1) c d 0 0 0 :=
+      ⟨x,u,y,v,z,t,e,g,l,P,Q,R,∅,∅,∅,i,j,k,empty_subset _,empty_subset _,empty_subset _,
+        hp,hq,hr,rfl,rfl,rfl,by simpa only [union_empty,Nat.add_zero] using size⟩
+    exact no (bendOutBack (SourceRealized.extractFirst (A := flip A) f))
+  exact (forkSaving o rfl (by omega) hd miss).mono Subset.rfl (by omega)
+
+theorem terminalIncoming (o : Asym A) (hd : 0 < d)
+    (high : ¬Paint A S (2*(p+q+r+s+(a+b+c+d))+5)) :
+    BendRealized A S p q r s a b c d := by
+  by_cases h : a = 0
+  · subst a
+    have rev : Asym (flip A) := fun i j => o j i
+    exact bendLayer o (fun _ => universalFront o) (fun _ => reverseSaving rev hd) (by omega) high
+  exact bendFinal o _ _ _ _ _ _ _ _ (by unfold BendKnownC BackCheap;omega) high
+end ChainStar
+
+namespace ChainStar
+open Finset BurrCross
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {D U W S B K X Y Z : Finset V}
+  {x y z w t : V} {a b c d p q r s m n : ℕ}
+
+theorem terminalGap (o : Asym A) (hd : 0 < d)
+    (high : ¬Paint A S (2*(p+q+r+s+(0+b+c+d))+5)) :
+    BendRealized A S p q r s 0 b c d := by
+  obtain ⟨D,sub,h,deg⟩ := colorCore o high
+  let U := D.filter (fun x => (D.filter (A x)).card ≤ p+q+r+s+(0+b+c+d)+2)
+  have rev : Asym (flip A) := fun i j => o j i
+  by_contra no
+  have start : Paint A U (2*(p+q+r+s)+3) := by
+    apply universalFront (p:=p) (q:=q) (r:=r) (s:=s) o
+    intro copied
+    apply no
+    apply bendFront o ((filter_subset _ _).trans sub) copied
+    intro x l
+    obtain ⟨u,t⟩ := mem_filter.mp l
+    have i := deg x u
+    unfold bothDeg at i
+    have := card_le_card (filter_subset_filter (flip A x) sub)
+    omega
+  have finish : Paint (flip A) (D \ U) (2*(b+c+d)+2) := by
+    apply reverseSaving (b:=b) (c:=c) rev hd
+    intro copied
+    apply no
+    apply bendBack o (sdiff_subset.trans sub) copied
+    intro x l
+    obtain ⟨u,t⟩ := mem_sdiff.mp l
+    have i : ¬(D.filter (A x)).card ≤ p+q+r+s+(0+b+c+d)+2 :=
+      fun e => t (mem_filter.mpr ⟨u,e⟩)
+    have := card_le_card (filter_subset_filter (A x) sub)
+
+    omega
+  have cut : D \ (D \ U) ⊆ U := by
+    intro x i
+    exact Classical.byContradiction fun k => (mem_sdiff.mp i).2 (mem_sdiff.mpr ⟨(mem_sdiff.mp i).1,k⟩)
+  obtain ⟨f,hf⟩ := start.mono cut (le_refl _)
+  obtain ⟨g,hg,cg⟩ := finish.rev
+  have cheap := saveByGap (D := D) (U := U) (W := D \ U) (a := 2*(p+q+r+s)+2)
+    (b := 2*(b+c+d)+2) (f := f) (g := g) (disjoint_left.mpr (fun _ i j => (mem_sdiff.mp j).2 i)) hf
+    ⟨fun x u => Nat.lt_succ_of_lt (hg x u),cg⟩ (Nat.lt_succ_self _) (Nat.lt_succ_self _)
+    (fun _ _ y i _ eq => False.elim ((hg y i).ne eq))
+  exact h (cheap.mono Subset.rfl (by omega))
+
+def BendKnown12 (p q r s a b c d : ℕ) : Prop :=
+  BendKnownC p q r s a b c d ∨ 0 < d
+
+theorem bendTwelve (o : Asym A) (p q r s a b c d : ℕ) (ok : BendKnown12 p q r s a b c d)
+    (high : ¬Paint A S (2*(p+q+r+s+(a+b+c+d))+5)) :
+    BendRealized A S p q r s a b c d := by
+  rcases ok with ok|hd
+  · exact bendFinal o _ _ _ _ _ _ _ _ ok high
+  exact terminalIncoming o hd high
+
+theorem residualTwelve (o : Asym A) (high : ¬Paint A S (2*(p+q+r+s+(a+b+c+d))+5))
+    (no : ¬BendRealized A S p q r s a b c d) :
+    r=0 ∧ d=0 ∧ s>0 ∧ ((a=0 ∧ p>0 ∧ 0<b+c) ∨ (a=1 ∧ b=0)) := by
+  have h : ¬BendKnown12 p q r s a b c d := fun k => no (bendTwelve o _ _ _ _ _ _ _ _ k high)
+  unfold BendKnown12 BendKnownC BackCheap at h
+  omega
+end ChainStar
