@@ -1941,3 +1941,297 @@ theorem centerDominant (o : Asym A) (ha : 0 < a) (hc : 0 < c) (hb : q < b)
       (by omega) t (us u) (us v) (us w))
   exact h ((splitColors top lo.rev).mono Subset.rfl (by omega))
 end ChainStar
+
+/-!
+# Overlapping palettes for the remaining source profile of Burr's H2
+
+Rafael Jerônimo de Lima e Silva (@rafajero) with Codex.
+A source at the center with outgoing leaves only there and incoming
+demands at all three positions. This is a partial result for Burr.
+-/
+namespace ChainStar
+open Finset
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {S U B K R : Finset V}
+  {x y z w : V} {a b c q n r : ℕ}
+
+/-- Extend r colors on B to n colors on a disjoint set U with contacts
+only from U into B. Charge at most r colors for the contacts of a vertex. -/
+theorem shareColors (o : Asym A) (col : Paint A B r) (budget : r ≤ n)
+    (dis : Disjoint U B) (away : ∀ t ∈ B, ∀ i ∈ U, ¬A t i)
+    (cost : ∀ i ∈ U, 2*(U.filter (A i)).card + min r (B.filter (A i)).card < n) :
+    Paint A (U ∪ B) n := by
+  have extend (K : Finset V) (s : K ⊆ U) :
+      ∃ f : V → ℕ, (∀ i ∈ B, f i < r) ∧ (∀ i ∈ K ∪ B, f i < n) ∧
+      ∀ i ∈ K ∪ B, ∀ j ∈ K ∪ B, A i j → f i ≠ f j := by
+    induction K using Finset.strongInductionOn with
+    | _ K ih =>
+      by_cases h : K.Nonempty
+      case neg =>
+        rw [not_nonempty_iff_eq_empty.mp h,empty_union]
+        obtain ⟨f,l,g⟩ := col
+        exact ⟨f,l,fun i u => (l i u).trans_le budget,g⟩
+      have point : ∃ i ∈ K, bothDeg A K i ≤ 2*(K.filter (A i)).card := by
+        by_contra! bad
+        have d := sum_lt_sum_of_nonempty h bad
+        rw [← mul_sum,bothMass] at d
+        exact lt_irrefl _ d
+      obtain ⟨i,u,d⟩ := point
+      obtain ⟨f,l,t,g⟩ := ih _ (erase_ssubset u) ((erase_subset _ _).trans s)
+      let X := (K.filter (A i) ∪ K.filter (flip A i)).image f
+      let Y := (B.filter (A i)).image f
+      have dx : X.card ≤ bothDeg A K i := card_image_le.trans (card_union_le _ _)
+      have dy : Y.card ≤ min r (B.filter (A i)).card := by
+        refine le_min ?_ card_image_le
+        have sy : Y ⊆ range r := by
+          intro j m
+          obtain ⟨a,v,rfl⟩ := mem_image.mp m
+          exact mem_range.mpr (l a (mem_filter.mp v).1)
+        simpa only [card_range] using card_le_card sy
+      have bd := card_le_card (filter_subset_filter (A i) s)
+      have lim : (X ∪ Y).card < (range n).card := by
+        rw [card_range]
+        have := cost i (s u)
+        have := card_union_le X Y
+        omega
+      obtain ⟨k,p,bad⟩ := exists_mem_notMem_of_card_lt_card lim
+      have safe (j) (v : j ∈ K ∪ B) (e : A i j ∨ A j i) : f j ≠ k := by
+        intro eq
+        apply bad
+        rcases mem_union.mp v with w|w
+        · apply mem_union_left
+          exact mem_image.mpr ⟨j,e.elim (fun a => mem_union_left _ (mem_filter.mpr ⟨w,a⟩))
+            (fun a => mem_union_right _ (mem_filter.mpr ⟨w,a⟩)),eq⟩
+        exact mem_union_right _ (mem_image.mpr
+          ⟨j,mem_filter.mpr ⟨w,e.resolve_right (away j w i (s u))⟩,eq⟩)
+      have old {j} (v : j ∈ K ∪ B) (hj : j ≠ i) : j ∈ K.erase i ∪ B :=
+        (mem_union.mp v).elim (fun w => mem_union_left _ (mem_erase.mpr ⟨hj,w⟩))
+          (mem_union_right _)
+      refine ⟨Function.update f i k,?_,?_,?_⟩
+      · intro j v
+        have hj : j ≠ i := by rintro rfl; exact disjoint_left.mp dis (s u) v
+        rw [Function.update_of_ne hj]
+        exact l j v
+      · intro j v
+        by_cases e : j = i
+        · subst j; rw [Function.update_self]; exact mem_range.mp p
+        rw [Function.update_of_ne e]
+        exact t _ (old v e)
+      intro j v a w e
+      by_cases ji : j = i
+      · subst j
+        rw [Function.update_self,Function.update_of_ne (o.ne e).symm]
+        exact (safe a w (.inl e)).symm
+      rw [Function.update_of_ne ji]
+      by_cases ai : a = i
+      · subst a
+        rw [Function.update_self]
+        exact safe j v (.inr e)
+      rw [Function.update_of_ne ai]
+      exact g j (old v ji) a (old w ai) e
+  obtain ⟨f,_,l,g⟩ := extend U Subset.rfl
+  exact ⟨f,l,g⟩
+
+theorem highCenterOut (o : Asym A) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (u : x ∈ S) (v : y ∈ S) (t : z ∈ S) (d : x ≠ z) (e : A y x) (g : A y z)
+    (dx : a+b+c ≤ (S.filter (flip A x)).card)
+    (dy : a+b+c ≤ (S.filter (flip A y)).card)
+    (dz : a+b+c ≤ (S.filter (flip A z)).card)
+    (big : q+(a+b+c)+2 ≤ (S.filter (A y)).card) :
+    SourceRealized A S 0 q 0 a b c := by
+  have rev : Asym (flip A) := fun i j => o j i
+  have lists : Blocks (S.filter (flip A x) \ {z,x,y}) (S.filter (flip A y) \ {z,x,y})
+      (S.filter (flip A z) \ {z,x,y}) a b c := by
+    by_cases h : A z x
+    · have l := sinkSelect (U := S) (A := flip A) (x := z) (y := y) (z := x)
+        (p := c) (q := b) (r := a) rev hb g e (o _ _ h) (.inl hc)
+        (by omega) (by omega) (by omega)
+      rw [insert_comm x z] at l
+      exact l.swapXZ
+    exact sinkSelect (A := flip A) rev hb e g h (.inl ha) dx dy dz
+  obtain ⟨I,J,K,si,sj,sk,ai,bj,ck,tot⟩ := lists
+  have cap : q+(a+b+c) ≤ (S.filter (A y) \ {z,x,y}).card := by
+    rw [show ({z,x,y} : Finset V) = {z,y,x} by ext; simp; tauto]
+    exact roomTwo o _ big
+  obtain ⟨Q,sq,eq,sz⟩ := selectBlock (S.filter (A y) \ {z,x,y}) (I ∪ J ∪ K) q (by omega)
+  refine ⟨x,u,y,v,z,t,d,e,g,∅,Q,∅,I,J,K,empty_subset _,sq,empty_subset _,si,sj,sk,
+    rfl,eq,rfl,ai,bj,ck,?_⟩
+  simp only [empty_union,union_empty]
+  rw [show Q ∪ I ∪ J ∪ K = I ∪ J ∪ K ∪ Q by ac_rfl]
+  omega
+
+/-- If only two high-indegree positions are known, an incoming block
+at the third position disjoint from the chosen outward leaves suffices. -/
+theorem highCenterIn (o : Asym A)
+    (u : x ∈ S) (v : y ∈ S) (t : z ∈ S) (d : x ≠ z) (e : A y x) (g : A y z)
+    (dx : q+(a+b+c)+2 ≤ (S.filter (flip A x)).card)
+    (dy : q+(a+b+c)+2 ≤ (S.filter (flip A y)).card)
+    {Q : Finset V} (sq : Q ⊆ S.filter (A y) \ {z,x,y}) (eq : Q.card = q)
+    (space : c ≤ ((S.filter (flip A z) \ {z,x,y}) \ Q).card) :
+    SourceRealized A S 0 q 0 a b c := by
+  have rev : Asym (flip A) := fun i j => o j i
+  have cx : q+(a+b+c) ≤ (S.filter (flip A x) \ {z,x,y}).card := roomTwo rev _ dx
+  have cy : q+(a+b+c) ≤ (S.filter (flip A y) \ {z,x,y}).card := by
+    rw [show ({z,x,y} : Finset V) = {z,y,x} by ext; simp; tauto]
+    exact roomTwo rev _ dy
+  obtain ⟨K,h,ck⟩ := exists_subset_card_eq space
+  have dis : Disjoint Q K := disjoint_left.mpr fun _ i j => (mem_sdiff.mp (h j)).2 i
+  have cl := card_union_of_disjoint dis
+  obtain ⟨I,si,ai,j⟩ := selectBlock (S.filter (flip A x) \ {z,x,y}) (Q ∪ K) a (by omega)
+  obtain ⟨J,sj,bj,l⟩ := selectBlock (S.filter (flip A y) \ {z,x,y}) (Q ∪ K ∪ I) b (by omega)
+  refine ⟨x,u,y,v,z,t,d,e,g,∅,Q,∅,I,J,K,empty_subset _,sq,empty_subset _,si,sj,
+    h.trans sdiff_subset,rfl,eq,rfl,ai,bj,ck,?_⟩
+  simp only [empty_union,union_empty]
+  rw [show Q ∪ I ∪ J ∪ K = Q ∪ K ∪ I ∪ J by ac_rfl]
+  omega
+
+theorem fullTriple (o : Asym A)
+    (u : x ∈ S) (v : y ∈ S) (t : z ∈ S) (d : x ≠ z) (e : A y x) (g : A y z)
+    (dx : q+(a+b+c)+2 ≤ (S.filter (flip A x)).card)
+    (dy : q+(a+b+c)+2 ≤ (S.filter (flip A y)).card)
+    (dz : q+(a+b+c)+2 ≤ (S.filter (flip A z)).card)
+    (hi : q+2 ≤ (S.filter (A y)).card) :
+    SourceRealized A S 0 q 0 a b c := by
+  have cap : q ≤ (S.filter (A y) \ {z,x,y}).card := by
+    rw [show ({z,x,y} : Finset V) = {z,y,x} by ext; simp; tauto]
+    exact roomTwo o _ hi
+  obtain ⟨Q,sq,eq⟩ := exists_subset_card_eq cap
+  apply highCenterIn o u v t d e g dx dy sq eq
+  have h : q+(a+b+c) ≤ (S.filter (flip A z) \ {z,x,y}).card := by
+    rw [insert_comm z x]
+    exact roomTwo (A := flip A) (fun i j => o j i) _ dz
+  have := card_sdiff_add_card_inter (S.filter (flip A z) \ {z,x,y}) Q
+  have := card_le_card (show (S.filter (flip A z) \ {z,x,y}) ∩ Q ⊆ Q from inter_subset_right)
+  omega
+
+theorem unitContact (o : Asym A) (ha : 0 < a) (hb : 0 < b)
+    (u : x ∈ S) (v : y ∈ S) (t : z ∈ S) (d : x ≠ z) (e : A y x) (g : A y z)
+    (dx : 1+(a+b+c)+2 ≤ (S.filter (flip A x)).card)
+    (dy : 1+(a+b+c)+2 ≤ (S.filter (flip A y)).card)
+    (dz : a+b+c ≤ (S.filter (flip A z)).card)
+    (l : w ∈ S) (f : A y w) (wx : w ≠ x) (wz : w ≠ z) (nz : ¬A w z) :
+    SourceRealized A S 0 1 0 a b c := by
+  have sq : ({w} : Finset V) ⊆ S.filter (A y) \ {z,x,y} :=
+    singleton_subset_iff.mpr (mem_sdiff.mpr ⟨mem_filter.mpr ⟨l,f⟩,
+      by simp [wx,wz,(o.ne f).symm]⟩)
+  apply highCenterIn o u v t d e g dx dy sq (card_singleton _)
+  have dis : Disjoint (S.filter (flip A z) \ {z,x,y}) ({w} : Finset V) := by
+    apply disjoint_left.mpr
+    intro j i k
+    obtain rfl := mem_singleton.mp k
+    exact nz (mem_filter.mp (mem_sdiff.mp i).1).2
+  rw [sdiff_eq_self_of_disjoint dis,insert_comm z x]
+  exact roomTwo (A := flip A) (fun i j => o j i) c (by omega)
+
+/-- With no copy, three common colors suffice for R. A vertex of U with
+two successors in U has low global outdegree. The one-leaf tie is broken
+by choosing the two contacts in the order allowed by asymmetry. -/
+theorem sharedSource (o : Asym A) (hq : 0 < q) (ha : 0 < a) (hb : 0 < b)
+    (us : U ⊆ S) (rs : R ⊆ S) (dis : Disjoint U R)
+    (hi : ∀ i ∈ U, q+(a+b+c)+2 ≤ (S.filter (flip A i)).card)
+    (lo : ∀ i ∈ R, a+b+c ≤ (S.filter (flip A i)).card)
+    (col : Paint A R 3) (away : ∀ i ∈ R, ∀ j ∈ U, ¬A i j)
+    (no : ¬SourceRealized A S 0 q 0 a b c) :
+    Paint A (U ∪ R) (2*q+3) := by
+  apply shareColors o col (by omega) dis away
+  intro y v
+  by_cases many : 2 ≤ (U.filter (A y)).card
+  · obtain ⟨x,m,z,j,d⟩ := doublePick many
+    obtain ⟨u,e⟩ := mem_filter.mp m
+    obtain ⟨t,g⟩ := mem_filter.mp j
+    have bd : ¬q+2 ≤ (S.filter (A y)).card := fun h =>
+      no (fullTriple o (us u) (us v) (us t) d.symm e g (hi _ u) (hi _ v) (hi _ t) h)
+    have dj : Disjoint (U.filter (A y)) (R.filter (A y)) :=
+      dis.mono (filter_subset _ _) (filter_subset _ _)
+    have sub := union_subset (filter_subset_filter (A y) us) (filter_subset_filter (A y) rs)
+    have sum := card_le_card sub
+    rw [card_union_of_disjoint dj] at sum
+    omega
+  by_cases extra : q = 1
+  case neg => omega
+  subst q
+  by_cases empty : (U.filter (A y)).card = 0
+  · omega
+  obtain ⟨x,m⟩ := card_pos.mp (Nat.pos_of_ne_zero empty)
+  obtain ⟨u,e⟩ := mem_filter.mp m
+  by_contra! bad
+  obtain ⟨z,j,w,l,d⟩ := doublePick (show 2 ≤ (R.filter (A y)).card by omega)
+  obtain ⟨t,g⟩ := mem_filter.mp j
+  obtain ⟨i,f⟩ := mem_filter.mp l
+  have xz : x ≠ z := by rintro rfl; exact disjoint_left.mp dis u t
+  have xw : x ≠ w := by rintro rfl; exact disjoint_left.mp dis u i
+  by_cases z1 : A w z
+  · exact no (unitContact o ha hb (us u) (us v) (rs i) xw e f (hi _ u) (hi _ v)
+      (lo _ i) (rs t) g xz.symm d.symm (o _ _ z1))
+  exact no (unitContact o ha hb (us u) (us v) (rs t) xz e g (hi _ u) (hi _ v)
+    (lo _ t) (rs i) f xw.symm d z1)
+
+/-- Separate the vertices of low indegree. Among the remaining vertices
+whose outdegree is large, only those pointing to U need an exclusive color. -/
+theorem extraSpine (o : Asym A) (q a b c : ℕ)
+    (hq : 0 < q) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (high : ¬Paint A S (2*(0+q+0+(a+b+c))+3)) :
+    SourceRealized A S 0 q 0 a b c := by
+  obtain ⟨D,s,h,deg⟩ := colorCore o high
+  let K := D.filter fun i => a+b+c ≤ (S.filter (flip A i)).card
+  let U := K.filter fun i => q+(a+b+c)+2 ≤ (S.filter (flip A i)).card
+  let W := K \ U
+  have kd : K ⊆ D := filter_subset _ _
+  have uk : U ⊆ K := filter_subset _ _
+  have wk : W ⊆ K := sdiff_subset
+  have ks : K ⊆ S := kd.trans s
+  have lo (i) (v : i ∈ K) : a+b+c ≤ (S.filter (flip A i)).card := (mem_filter.mp v).2
+  have hi (i) (v : i ∈ U) : q+(a+b+c)+2 ≤ (S.filter (flip A i)).card := (mem_filter.mp v).2
+  have rev : Asym (flip A) := fun i j => o j i
+  have low : Paint (flip A) (D \ K) (2*(a+b+c-1)+1) := by
+    apply boundedOutPaint rev
+    intro i v
+    obtain ⟨j,t⟩ := mem_sdiff.mp v
+    have l : ¬a+b+c ≤ (S.filter (flip A i)).card := fun e => t (mem_filter.mpr ⟨j,e⟩)
+    exact (card_le_card (filter_subset_filter (flip A i) (sdiff_subset.trans s))).trans
+      (by omega)
+  by_contra no
+  have scarce (y) (v : y ∈ W) : (K.filter (A y)).card ≤ 1 := by
+    by_contra! many
+    obtain ⟨x,l,z,j,d⟩ := doublePick (show 2 ≤ (K.filter (A y)).card from many)
+    obtain ⟨u,e⟩ := mem_filter.mp l
+    obtain ⟨t,g⟩ := mem_filter.mp j
+    have highOut : q+(a+b+c)+2 ≤ (S.filter (A y)).card := by
+      have m := deg _ (kd (wk v))
+      have l := card_le_card (filter_subset_filter (flip A y) s)
+      have r := card_le_card (filter_subset_filter (A y) s)
+      have fail : ¬q+(a+b+c)+2 ≤ (S.filter (flip A y)).card :=
+        fun d => (mem_sdiff.mp v).2 (mem_filter.mpr ⟨wk v,d⟩)
+      unfold bothDeg at m
+      omega
+    exact no (highCenterOut o ha hb hc (ks u) (ks (wk v)) (ks t) d.symm e g
+      (lo _ u) (lo _ (wk v)) (lo _ t) highOut)
+  let B := W.filter fun i => ∃ j ∈ U, A i j
+  let R := W \ B
+  have bw : B ⊆ W := filter_subset _ _
+  have rw' : R ⊆ W := sdiff_subset
+  have single : Paint A B 1 := by
+    refine ⟨fun _ => 0,fun _ _ => Nat.zero_lt_one,?_⟩
+    intro i v j t e
+    obtain ⟨x,u,g⟩ := (mem_filter.mp v).2
+    have eq := card_le_one.mp (scarce i (bw v)) j (mem_filter.mpr ⟨wk (bw t),e⟩)
+      x (mem_filter.mpr ⟨uk u,g⟩)
+    exact ((mem_sdiff.mp (bw t)).2 (eq.symm ▸ u)).elim
+  have col : Paint A R 3 := boundedOutPaint (m := 1) o fun i v =>
+    (card_le_card (filter_subset_filter (A i) (rw'.trans wk))).trans (scarce i (rw' v))
+  have dis : Disjoint U R :=
+    disjoint_left.mpr fun _ i j => (mem_sdiff.mp (rw' j)).2 i
+  have away (i) (v : i ∈ R) (j) (t : j ∈ U) (e : A i j) : False :=
+    (mem_sdiff.mp v).2 (mem_filter.mpr ⟨rw' v,j,t,e⟩)
+  have common := sharedSource o hq ha hb (uk.trans ks) (rw'.trans (wk.trans ks))
+    dis hi (fun i m => lo i (wk (rw' m))) col away no
+  have sub : K \ B ⊆ U ∪ R := by
+    intro i v
+    by_cases t : i ∈ U
+    · exact mem_union_left _ t
+    obtain ⟨m,w⟩ := mem_sdiff.mp v
+    exact mem_union_right _ (mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨m,t⟩,w⟩)
+  have top := splitColors single (common.mono sub le_rfl)
+  exact h ((splitColors top low.rev).mono Subset.rfl (by omega))
+
+end ChainStar
