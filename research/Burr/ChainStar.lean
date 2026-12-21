@@ -576,6 +576,59 @@ theorem sparseChainPaint (o : Asym A) (sz : 0 < n)
   omega
 
 
+/-- The length-three case of the path coloring principle (Gallai–Roy).
+A directed triangle with an outside neighbor already gives a path. -/
+theorem unitChainPaint (o : Asym A)
+    (miss : ∀ x ∈ U, ∀ y ∈ U, ∀ z ∈ U, A y x → A z y →
+      (U.filter (A x)).card ≤ 1 ∧ (1 ≤ (U.filter (A x)).card → A x z)) :
+    Paint A U 3 := by
+  by_contra b
+  obtain ⟨C,s,q,h⟩ := colorCore o b
+  have terminal (x) (u : x ∈ C) (y) (v : y ∈ C) (z) (w : z ∈ C)
+      (e : A y x) (g : A z y) (t) (m : t ∈ C) (a : A x t) : False := by
+    have row := miss x (s u) y (s v) z (s w) e g
+    have r := card_pos.mpr (show (U.filter (A x)).Nonempty from
+      ⟨t,mem_filter.mpr ⟨s m,a⟩⟩)
+    have d := row.2 r
+    have lim : (C.filter (flip A z)).card ≤ 1 := by
+      have one (i) (p : i ∈ C.filter (flip A z)) : i = x := by
+        obtain ⟨i',j⟩ := mem_filter.mp p
+        have u' := (miss y (s v) z (s w) i (s i') g j).2
+          (card_pos.mpr ⟨x,mem_filter.mpr ⟨s u,e⟩⟩)
+        exact card_le_one.mp (miss y (s v) z (s w) x (s u) g d).1
+          i (mem_filter.mpr ⟨s i',u'⟩) x (mem_filter.mpr ⟨s u,e⟩)
+      exact card_le_one.mpr fun _ a _ b => (one _ a).trans (one _ b).symm
+    have l := (card_le_card (filter_subset_filter (A z) s)).trans
+      (miss z (s w) x (s u) y (s v) d e).1
+    have hd := h z w
+    unfold bothDeg at hd
+    omega
+  let first (x : V) := ∃ y ∈ C, A y x
+  let second (x : V) := ∃ y ∈ C, A y x ∧ first y
+  apply q
+  refine ⟨fun x => if second x then 2 else if first x then 1 else 0,?_,?_⟩
+  · intro x _
+    dsimp
+    split_ifs <;> decide
+  intro x u y v e
+  have a : ¬second x := by
+    rintro ⟨i,m,g,j,t,f⟩
+    exact terminal _ u _ m _ t g f y v e
+  have l : first y := ⟨x,u,e⟩
+  have d : first x → second y := fun p => ⟨x,u,e,p⟩
+  dsimp only
+  split_ifs <;> first | decide | (exfalso; solve_by_elim)
+
+theorem chainPaintPositive (o : Asym A) (sz : 1 ≤ n)
+    (miss : ∀ x ∈ U, ∀ y ∈ U, ∀ z ∈ U, A y x → A z y →
+      (U.filter (A x)).card ≤ n ∧ (n ≤ (U.filter (A x)).card → A x z)) :
+    Paint A U (2*n+1) := by
+  by_cases a : n = 1
+  · subst n
+    exact unitChainPaint o miss
+  exact chainPaint o (by omega) miss
+
+
 /-- A chain z → y → x, with p outgoing leaves at x, and a,b,c incoming
 leaves respectively at x,y,z. Equality for the union enforces disjointness. -/
 def Realized (A : V → V → Prop) (S : Finset V) (p a b c : ℕ) : Prop :=
@@ -614,7 +667,7 @@ theorem roomTwo (o : Asym A) (n : ℕ) (d : n+2 ≤ (S.filter (A x)).card) :
 
 /-- The two coloring bounds give a direct embedding. The threshold is
 2k-2 for k = p+a+b+c+3. No assumption on the degrees of the host. -/
-theorem directedSpine (o : Asym A) (p a b c : ℕ) (hp : 2 ≤ p) (hc : 1 ≤ c)
+theorem directedSpine (o : Asym A) (p a b c : ℕ) (hp : 1 ≤ p) (hc : 1 ≤ c)
     (high : ¬Paint A S (2*(p+a+b+c)+3)) : Realized A S p a b c := by
   obtain ⟨D,s,h,deg⟩ := colorCore o high
   let U := D.filter (fun x => (D.filter (A x)).card ≤ p+a+b+c+1)
@@ -622,7 +675,7 @@ theorem directedSpine (o : Asym A) (p a b c : ℕ) (hp : 2 ≤ p) (hc : 1 ≤ c)
   have rev : Asym (flip A) := fun i j => o j i
   by_contra no
   have first : Paint A U (2*p+1) := by
-    apply chainPaint o hp
+    apply chainPaintPositive o hp
     intro x u y v z w e g
     have low (t) (m : t ∈ U) : p+a+b+c+2 ≤ (S.filter (flip A t)).card := by
       obtain ⟨r,d⟩ := mem_filter.mp m
