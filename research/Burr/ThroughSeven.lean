@@ -1,7 +1,21 @@
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Tactic.Linarith
 import OMAReductions.R_opg_oriented_trees_in_n_chromatic_digraphs_R2_H2_R3
+/-!
+# Order seven from two path hypotheses
+Rafael Jerônimo de Lima e Silva (@rafajero), with Codex and Claude.
+For the final theorem see BurrSeven.burrThroughSevenTwo at the end.
+The intermediate theorems with seven and six assumptions are retained.
+The final theorem has no dependency on Karneeb or any AP5 assumption.
+
+The AP5 proof and the bridge to Inputs6 are by Claude (CL-20261223-002).
+Their original proof bodies are included verbatim, imports consolidated
+and inspection commands moved to a separate audit. The level and
+terminal-vertex arguments and final assembly are by Rafael with Codex.
+Build the companion OMAReductions module first with Lean/Mathlib 4.33.1.
+-/
 /-!
 # Burr's bound for all oriented trees of orders two through six
 
@@ -19116,5 +19130,652 @@ theorem burrThroughSeven (inp : Inputs) (k : ℕ) (hk : 2 ≤ k) (small : k ≤ 
   rintro ⟨f,_,a⟩
   exact no ⟨f,fun _ _ => mem_univ _,a⟩
 
+end BurrSeven
+end
+
+section
+/-!
+# CL-BURR-R14: the antidirected path on five vertices in every 6-chromatic oriented graph
+
+`ap5_of_degree`: a nonempty finite oriented graph of minimum degree at least five contains
+`r → s ← t → u ← v`. `ap5` is the chromatic consequence, with the exact shape of the field
+`BurrSeven.Inputs.ap5`. No Brooks, no Gallai, no external preprint.
+-/
+
+namespace CLBurr
+open Finset
+open scoped Classical
+
+variable {V : Type} {A : V → V → Prop} {B S : Finset V}
+
+structure AP (A : V → V → Prop) (S : Finset V) (r s t u v : V) : Prop where
+  nodup : [r, s, t, u, v].Nodup
+  mr : r ∈ S
+  ms : s ∈ S
+  mt : t ∈ S
+  mu : u ∈ S
+  mv : v ∈ S
+  rs : A r s
+  ts : A t s
+  tu : A t u
+  vu : A v u
+
+theorem ap5_of_degree (o : ∀ x y, A x y → ¬ A y x) (ne : B.Nonempty)
+    (deg : ∀ x ∈ B, 5 ≤ (B.filter (A x)).card + (B.filter (fun y => A y x)).card) :
+    ∃ r s t u v, AP A B r s t u v := by
+  by_contra no
+  have irr : ∀ x y, A x y → x ≠ y := by
+    rintro x y h rfl
+    exact o _ _ h h
+  have mk : ∀ a b c d e, a ∈ B → b ∈ B → c ∈ B → d ∈ B → e ∈ B →
+      a ≠ c → a ≠ d → a ≠ e → b ≠ d → b ≠ e → c ≠ e →
+      A a b → A c b → A c d → A e d → False := by
+    intro a b c d e ha hb hc hd he ac ad ae bd be ce h1 h2 h3 h4
+    refine no ⟨a, b, c, d, e, ⟨?_, ha, hb, hc, hd, he, h1, h2, h3, h4⟩⟩
+    simp [irr _ _ h1, (irr _ _ h2).symm, irr _ _ h3, (irr _ _ h4).symm, ac, ad, ae, bd, be, ce]
+  set H := B.filter (fun v => 3 ≤ (B.filter (fun y => A y v)).card) with hH
+  set L := B.filter (fun v => ¬ 3 ≤ (B.filter (fun y => A y v)).card) with hL
+  have few : ∀ c ∈ B, (H.filter (A c)).card ≤ 1 := by
+    intro c hc
+    by_contra two
+    obtain ⟨b, hb, d, hd, bd⟩ := one_lt_card.mp (Nat.lt_of_not_le two)
+    have key : ∀ b d, b ∈ H → d ∈ H → A c b → A c d → b ≠ d → ¬ A b d → False := by
+      intro b d hb hd cb cd bd nbd
+      obtain ⟨bB, b3⟩ := mem_filter.mp hb
+      obtain ⟨dB, d3⟩ := mem_filter.mp hd
+      have E : (((B.filter (fun y => A y b)).erase c).erase d).Nonempty := by
+        rw [← card_pos]
+        have h1 := pred_card_le_card_erase (s := B.filter (fun y => A y b)) (a := c)
+        have h2 := pred_card_le_card_erase (s := (B.filter (fun y => A y b)).erase c) (a := d)
+        omega
+      obtain ⟨a, ha⟩ := E
+      obtain ⟨ad, ha⟩ := mem_erase.mp ha
+      obtain ⟨ac, ha⟩ := mem_erase.mp ha
+      obtain ⟨aB, ab⟩ := mem_filter.mp ha
+      have nb : b ∉ (B.filter (fun y => A y d)).erase c := by
+        intro h
+        exact nbd (mem_filter.mp (mem_erase.mp h).2).2
+      have F : (((B.filter (fun y => A y d)).erase c).erase a).Nonempty := by
+        rw [← card_pos]
+        have h1 := pred_card_le_card_erase (s := B.filter (fun y => A y d)) (a := c)
+        have h2 := pred_card_le_card_erase (s := (B.filter (fun y => A y d)).erase c) (a := a)
+        omega
+      obtain ⟨e, he⟩ := F
+      obtain ⟨ea, he⟩ := mem_erase.mp he
+      have eb : e ≠ b := fun h => nb (h ▸ he)
+      obtain ⟨ec, he⟩ := mem_erase.mp he
+      obtain ⟨eB, ed⟩ := mem_filter.mp he
+      exact mk a b c d e aB bB (hc) dB eB ac ad ea.symm bd eb.symm ec.symm ab cb cd ed
+    obtain ⟨bH, cb⟩ := mem_filter.mp hb
+    obtain ⟨dH, cd⟩ := mem_filter.mp hd
+    by_cases h : A b d
+    · exact key d b dH bH cd cb bd.symm (o _ _ h)
+    · exact key b d bH dH cb cd bd h
+  have split : ∀ x, (B.filter (A x)).card = (H.filter (A x)).card + (L.filter (A x)).card := by
+    intro x
+    have := card_filter_add_card_filter_not (s := B.filter (A x))
+      (fun v => 3 ≤ (B.filter (fun y => A y v)).card)
+    rw [hH, hL, filter_comm, filter_comm (s := B) (p := fun v => ¬ 3 ≤ (B.filter (fun y => A y v)).card)]
+    omega
+  have lowin : ∀ v ∈ L, (B.filter (fun y => A y v)).card ≤ 2 := by
+    intro v hv
+    have := (mem_filter.mp hv).2
+    omega
+  have subin : ∀ v, L.filter (fun y => A y v) ⊆ B.filter (fun y => A y v) := by
+    intro v
+    exact filter_subset_filter _ (filter_subset _ _)
+  have lowout : ∀ v ∈ L, 2 ≤ (L.filter (A v)).card := by
+    intro v hv
+    have vB := (mem_filter.mp hv).1
+    have := deg v vB
+    have := lowin v hv
+    have := few v vB
+    have := split v
+    omega
+  have count : ∑ v ∈ L, (L.filter (A v)).card = ∑ v ∈ L, (L.filter (fun y => A y v)).card := by
+    simp only [card_filter]
+    exact sum_comm
+  have Lne : L.Nonempty := by
+    rw [nonempty_iff_ne_empty]
+    intro empty
+    have HB : H = B := by
+      apply filter_true_of_mem
+      intro v vB
+      by_contra h
+      have : v ∈ L := mem_filter.mpr ⟨vB, h⟩
+      rw [empty] at this
+      exact notMem_empty _ this
+    have c2 : ∑ v ∈ B, (B.filter (A v)).card = ∑ v ∈ B, (B.filter (fun y => A y v)).card := by
+      simp only [card_filter]
+      exact sum_comm
+    have up : ∑ v ∈ B, (B.filter (A v)).card ≤ ∑ _v ∈ B, 1 := by
+      apply sum_le_sum
+      intro v vB
+      have := few v vB
+      rwa [HB] at this
+    have lo : ∑ _v ∈ B, 3 ≤ ∑ v ∈ B, (B.filter (fun y => A y v)).card := by
+      apply sum_le_sum
+      intro v vB
+      have : v ∈ H := by rwa [HB]
+      exact (mem_filter.mp this).2
+    simp only [sum_const, smul_eq_mul] at up lo
+    have := card_pos.mpr ne
+    omega
+  have inle : ∀ v ∈ L, (L.filter (fun y => A y v)).card ≤ 2 :=
+    fun v hv => (card_le_card (subin v)).trans (lowin v hv)
+  have sin : ∑ v ∈ L, (L.filter (fun y => A y v)).card ≤ ∑ _v ∈ L, 2 := sum_le_sum inle
+  have sout : ∑ _v ∈ L, 2 ≤ ∑ v ∈ L, (L.filter (A v)).card := sum_le_sum lowout
+  have ineq : ∀ v ∈ L, (L.filter (fun y => A y v)).card = 2 :=
+    (sum_eq_sum_iff_of_le inle).mp (le_antisymm sin (count ▸ sout))
+  have outeq : ∀ v ∈ L, 2 = (L.filter (A v)).card :=
+    (sum_eq_sum_iff_of_le lowout).mp (le_antisymm sout (count ▸ sin))
+  obtain ⟨q, hq⟩ := Lne
+  have qB := (mem_filter.mp hq).1
+  have hne : (H.filter (A q)).Nonempty := by
+    rw [← card_pos]
+    have := deg q qB
+    have := lowin q hq
+    have := outeq q hq
+    have := split q
+    omega
+  obtain ⟨h, hh⟩ := hne
+  obtain ⟨hH', qh⟩ := mem_filter.mp hh
+  obtain ⟨hB, h3⟩ := mem_filter.mp hH'
+  have two : 1 < (L.filter (A q)).card := by
+    have := outeq q hq
+    omega
+  obtain ⟨d1, hd1, d2, hd2, d12⟩ := one_lt_card.mp two
+  have other : ∀ d ∈ L, ∃ e ∈ L, e ≠ q ∧ A e d := by
+    intro d hd
+    have : ((L.filter (fun y => A y d)).erase q).Nonempty := by
+      rw [← card_pos]
+      have := pred_card_le_card_erase (s := L.filter (fun y => A y d)) (a := q)
+      have := ineq d hd
+      omega
+    obtain ⟨e, he⟩ := this
+    obtain ⟨eq', he⟩ := mem_erase.mp he
+    obtain ⟨eL, ed⟩ := mem_filter.mp he
+    exact ⟨e, eL, eq', ed⟩
+  have HnL : ∀ x ∈ L, h ≠ x := by
+    rintro x hx rfl
+    exact (mem_filter.mp hx).2 h3
+  have finish : ∀ d ∈ L, A q d → ∀ e ∈ L, e ≠ q → A e d →
+      B.filter (fun y => A y h) ⊆ {q, d, e} := by
+    intro d dL qd e eL eq' ed a ha
+    obtain ⟨aB, ah⟩ := mem_filter.mp ha
+    by_contra out
+    simp only [mem_insert, mem_singleton, not_or] at out
+    obtain ⟨aq, ad, ae⟩ := out
+    exact mk a h q d e aB hB qB (mem_filter.mp dL).1 (mem_filter.mp eL).1 aq ad ae
+      (HnL d dL) (HnL e eL) eq'.symm ah qh qd ed
+  obtain ⟨d1L, q1⟩ := mem_filter.mp hd1
+  obtain ⟨d2L, q2⟩ := mem_filter.mp hd2
+  obtain ⟨e1, e1L, e1q, a1⟩ := other d1 d1L
+  obtain ⟨e2, e2L, e2q, a2⟩ := other d2 d2L
+  have s1 := finish d1 d1L q1 e1 e1L e1q a1
+  have s2 := finish d2 d2L q2 e2 e2L e2q a2
+  have full : ∀ d e : V, B.filter (fun y => A y h) ⊆ {q, d, e} →
+      B.filter (fun y => A y h) = {q, d, e} := by
+    intro d e sub
+    exact eq_of_subset_of_card_le sub (card_le_three.trans h3)
+  have same : ({q, d1, e1} : Finset V) = {q, d2, e2} := (full _ _ s1).symm.trans (full _ _ s2)
+  have m1 : d1 ∈ ({q, d2, e2} : Finset V) := same ▸ by simp
+  have m2 : d2 ∈ ({q, d1, e1} : Finset V) := same.symm ▸ by simp
+  simp only [mem_insert, mem_singleton] at m1 m2
+  have f1 : d1 = e2 := by
+    rcases m1 with x | x | x
+    · exact ((irr _ _ q1) x.symm).elim
+    · exact (d12 x).elim
+    · exact x
+  have f2 : d2 = e1 := by
+    rcases m2 with x | x | x
+    · exact ((irr _ _ q2) x.symm).elim
+    · exact (d12 x.symm).elim
+    · exact x
+  exact o _ _ (f1 ▸ a2) (f2 ▸ a1)
+
+theorem ap5 (A : V → V → Prop) (S : Finset V) (o : ∀ x y, A x y → ¬ A y x)
+    (high : ¬ ∃ f : V → ℕ, (∀ x ∈ S, f x < 5) ∧ ∀ x ∈ S, ∀ y ∈ S, A x y → f x ≠ f y) :
+    ∃ r s t u v, AP A S r s t u v := by
+  set P : Finset V → Prop := fun C =>
+    ∃ f : V → ℕ, (∀ x ∈ C, f x < 5) ∧ ∀ x ∈ C, ∀ y ∈ C, A x y → f x ≠ f y with hP
+  obtain ⟨B, hB, mini⟩ := exists_min_image (S.powerset.filter (fun C => ¬ P C)) card
+    ⟨S, mem_filter.mpr ⟨mem_powerset_self _, high⟩⟩
+  obtain ⟨sub, bad⟩ := mem_filter.mp hB
+  rw [mem_powerset] at sub
+  have ne : B.Nonempty := by
+    rw [nonempty_iff_ne_empty]
+    rintro rfl
+    exact bad ⟨fun _ => 0, by simp, by simp⟩
+  have deg : ∀ x ∈ B, 5 ≤ (B.filter (A x)).card + (B.filter (fun y => A y x)).card := by
+    intro x hx
+    by_contra low
+    have small : P (B.erase x) := by
+      by_contra h
+      have := mini (B.erase x) (mem_filter.mpr ⟨mem_powerset.mpr ((erase_subset _ _).trans sub), h⟩)
+      have := card_erase_lt_of_mem hx
+      omega
+    obtain ⟨f, lt, pr⟩ := small
+    set N := B.filter (A x) ∪ B.filter (fun y => A y x) with hN
+    have Nc : (N.image f).card < (range 5).card := by
+      have h1 := card_image_le (s := N) (f := f)
+      have h2 := card_union_le (B.filter (A x)) (B.filter (fun y => A y x))
+      rw [← hN] at h2
+      rw [card_range]
+      omega
+    obtain ⟨c, c5, cn⟩ := exists_mem_notMem_of_card_lt_card Nc
+    rw [mem_range] at c5
+    refine bad ⟨Function.update f x c, ?_, ?_⟩
+    · intro y hy
+      by_cases h : y = x
+      · subst h
+        simpa using c5
+      · rw [Function.update_of_ne h]
+        exact lt y (mem_erase.mpr ⟨h, hy⟩)
+    · intro y hy z hz a
+      have yz : y ≠ z := by
+        rintro rfl
+        exact o _ _ a a
+      by_cases h : y = x
+      · subst h
+        rw [Function.update_self, Function.update_of_ne yz.symm]
+        intro eq'
+        exact cn (mem_image.mpr ⟨z, mem_union_left _ (mem_filter.mpr ⟨hz, a⟩), eq'.symm⟩)
+      · by_cases h' : z = x
+        · subst h'
+          rw [Function.update_self, Function.update_of_ne h]
+          intro eq'
+          exact cn (mem_image.mpr ⟨y, mem_union_right _ (mem_filter.mpr ⟨hy, a⟩), eq'⟩)
+        · rw [Function.update_of_ne h, Function.update_of_ne h']
+          exact pr y (mem_erase.mpr ⟨h, hy⟩) z (mem_erase.mpr ⟨h', hz⟩) a
+  obtain ⟨r, s, t, u, v, p⟩ := ap5_of_degree o ne deg
+  exact ⟨r, s, t, u, v, p.nodup, sub p.mr, sub p.ms, sub p.mt, sub p.mu, sub p.mv,
+    p.rs, p.ts, p.tu, p.vu⟩
+
+end CLBurr
+end
+
+section
+/-! CL-BURR-R14: `BurrSeven.burrThroughSeven` without the AP5 input. -/
+
+namespace BurrSeven
+open Finset SimpleGraph BurrMixed BurrRenew BurrEighteen BurrTri BurrSix
+open OMA.S_opg_oriented_trees_in_n_chromatic_digraphs
+open scoped Classical
+
+/-- The AP5 field of `Inputs`, now a theorem. -/
+theorem ap5Field {V : Type} (A : V → V → Prop) (S : Finset V) (o : Asym A) (h : ¬ Paint A S 5) :
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A t s ∧ A t u ∧ A v u := by
+  obtain ⟨r, s, t, u, v, p⟩ := CLBurr.ap5 A S o h
+  have n := p.nodup
+  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
+    not_false_eq_true, List.nodup_nil, and_true] at n
+  obtain ⟨⟨ab, ac, ad, ae⟩, ⟨bc, bd, be⟩, ⟨cd, ce⟩, de⟩ := n
+  exact ⟨r, s, t, u, v, ⟨⟨ab, ac, ad, ae, bc, bd, be, cd, ce, de⟩, p.mr, p.ms, p.mt, p.mu, p.mv⟩,
+    p.rs, p.ts, p.tu, p.vu⟩
+
+/-- The six remaining path inputs. -/
+structure Inputs6 : Prop where
+  p4 : ∀ {V : Type} (A : V → V → Prop) (S : Finset V), Asym A → ¬ Paint A S 5 →
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A s t ∧ A t u ∧ A u v
+  p31 : ∀ {V : Type} (A : V → V → Prop) (S : Finset V), Asym A → ¬ Paint A S 5 →
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A s t ∧ A t u ∧ A v u
+  p22 : ∀ {V : Type} (A : V → V → Prop) (S : Finset V), Asym A → ¬ Paint A S 5 →
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A s t ∧ A u t ∧ A v u
+  p211 : ∀ {V : Type} (A : V → V → Prop) (S : Finset V), Asym A → ¬ Paint A S 5 →
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A s t ∧ A u t ∧ A u v
+  p121 : ∀ {V : Type} (A : V → V → Prop) (S : Finset V), Asym A → ¬ Paint A S 5 →
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A t s ∧ A u t ∧ A u v
+  p141 : ∀ {V : Type} (A : V → V → Prop) (S : Finset V), Asym A → ¬ Paint A S 11 →
+    ∃ r s t u v w x, In7 S r s t u v w x ∧ A r s ∧ A t s ∧ A u t ∧ A v u ∧ A w v ∧ A w x
+
+theorem burrThroughSevenSix (inp : Inputs6) (k : ℕ) (hk : 2 ≤ k) (small : k ≤ 7)
+    (V : Type) [Fintype V] (D : Digraph V)
+    (hc : ((2*k-2 : ℕ) : ℕ∞) ≤ (fromRel D.Adj).chromaticNumber)
+    (T : Digraph (Fin k)) (tree : IsOrientedTree T) : ContainsSubdigraph D T :=
+  burrThroughSeven
+    { p4 := inp.p4, p31 := inp.p31, p22 := inp.p22, p211 := inp.p211, p121 := inp.p121
+      ap5 := ap5Field, p141 := inp.p141 }
+    k hk small V D hc T tree
+
+end BurrSeven
+end
+
+section
+/-! A level assignment sufficient for the El-Sahili–Kouider argument.
+We maximize a sum of levels and propagate a one-level increase.
+See Addario-Berry, Havet and Thomassé, Paths with two blocks in
+n-chromatic digraphs, Section 1. -/
+namespace BurrPaths
+open Finset BurrMixed BurrSeven
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {S : Finset V} {h : V → ℕ}
+
+def Levels (A : V → V → Prop) (S : Finset V) (h : V → ℕ) :=
+  ∀ v ∈ S, 0 < h v → ∃ u ∈ S, A u v ∧ h u + 1 = h v
+
+theorem sumBound (p : Levels A S h) : ∑ x ∈ S, h x ≤ S.card * S.card := by
+  have inc (n : ℕ) (x : V) (m : x ∈ S) (e : h x = n) : range (n+1) ⊆ S.image h := by
+    induction n generalizing x with
+    | zero => simpa using (mem_image.mpr ⟨x,m,e⟩ : 0 ∈ S.image h)
+    | succ n ih =>
+      obtain ⟨u,a,_,q⟩ := p x m (by omega)
+      rw [range_add_one]
+      exact insert_subset (mem_image.mpr ⟨x,m,e⟩) (ih u a (by omega))
+  have cap (x) (m : x ∈ S) : h x ≤ S.card := by
+    have t := (card_le_card (inc _ x m rfl)).trans card_image_le
+    rw [card_range] at t
+    omega
+  simpa using sum_le_sum cap
+
+inductive Lift (S : Finset V) (A : V → V → Prop) (h : V → ℕ) (y : V) : V → Prop
+  | root : Lift S A h y y
+  | step {a b} : Lift S A h y a → a ∈ S → A a b → h a + 1 = h b → Lift S A h y b
+
+theorem levels (o : Asym A) (S : Finset V) :
+    ∃ h, Levels A S h ∧ ∀ x ∈ S, ∀ y ∈ S, A x y → h x ≠ h y := by
+  let P := fun n => ∃ h, Levels A S h ∧ ∑ x ∈ S, h x = n
+  have base : P 0 := ⟨fun _ => 0,fun _ _ q => (lt_irrefl _ q).elim,by simp⟩
+  obtain ⟨h,p,z⟩ := Nat.findGreatest_spec (Nat.zero_le (S.card*S.card)) base
+  refine ⟨h,p,?_⟩
+  intro x mx y my xy eq
+  have nx : ¬ Lift S A h y x := by
+    have l {v} (g : Lift S A h y v) : v = y ∨ h y < h v := by
+      induction g with
+      | root => exact .inl rfl
+      | step _ _ _ e ih =>
+        right
+        rcases ih with rfl|i <;> omega
+    exact fun g => (l g).elim (o.ne xy) (by omega)
+  let f := fun v => if Lift S A h y v then h v + 1 else h v
+  have pf : Levels A S f := by
+    intro v m r
+    by_cases u : v = y
+    · subst v
+      exact ⟨x,mx,xy,by simp [f,nx,Lift.root,eq]⟩
+    have hv : 0 < h v := by
+      by_cases j : Lift S A h y v
+      · cases j with
+        | root => exact (u rfl).elim
+        | step _ _ _ _ => omega
+      simpa [f,j] using r
+    by_cases j : Lift S A h y v
+    · have ex : ∃ a ∈ S, Lift S A h y a ∧ A a v ∧ h a + 1 = h v := by
+        cases j with
+        | root => exact (u rfl).elim
+        | @step a _ i ma e s => exact ⟨a,ma,i,e,s⟩
+      obtain ⟨a,ma,i,e,s⟩ := ex
+      exact ⟨a,ma,e,by simp [f,i,j,s]⟩
+    obtain ⟨b,mb,bv,eb⟩ := p v m hv
+    have nb : ¬ Lift S A h y b := fun l => j (.step l mb bv eb)
+    exact ⟨b,mb,bv,by simp [f,nb,j,eb]⟩
+  have lt : ∑ x ∈ S, h x < ∑ x ∈ S, f x :=
+    sum_lt_sum (fun i _ => by unfold f; split <;> omega) ⟨y,my,by simp [f,Lift.root]⟩
+  rw [z] at lt
+  exact lt.not_ge (Nat.le_findGreatest (sumBound pf) (show P (∑ x ∈ S, f x) from ⟨f,pf,rfl⟩))
+end BurrPaths
+end
+
+section
+namespace BurrPaths
+open Finset BurrMixed BurrSeven
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {S : Finset V} {h : V → ℕ}
+
+theorem topLevel (p : ∀ x ∈ S, ∀ y ∈ S, A x y → h x ≠ h y) {n : ℕ}
+    (no : ¬Paint A S n) : ∃ x ∈ S, n ≤ h x := by
+  by_contra! small
+  exact no ⟨h,small,p⟩
+
+theorem separated (p : ∀ x ∈ S, ∀ y ∈ S, A x y → h x ≠ h y)
+    (no : ¬Paint A S 5) (k l : ℕ) (eq : k + (l+1) = 5) :
+    ∃ x ∈ S, ∃ y ∈ S, A x y ∧ k ≤ h x ∧ k ≤ h y ∧
+      (h x + l < h y ∨ h y + l < h x) := by
+  let f := fun x => if h x < k then h x else k + h x % (l+1)
+  have cap (x) (_ : x ∈ S) : f x < 5 := by
+    have t : h x % (l+1) < l+1 := Nat.mod_lt _ (by omega)
+    unfold f
+    split <;> omega
+  have ex : ∃ x ∈ S, ∃ y ∈ S, A x y ∧ f x = f y := by
+    by_contra! a
+    exact no ⟨f,cap,a⟩
+  obtain ⟨x,m,y,n,e,w⟩ := ex
+  have ne := p x m y n e
+  have i : k ≤ h x ∧ k ≤ h y ∧ h x % (l+1) = h y % (l+1) := by
+    unfold f at w
+    split_ifs at w <;> omega
+  have u := Nat.mod_add_div (h x) (l+1)
+  have v := Nat.mod_add_div (h y) (l+1)
+  refine ⟨x,m,y,n,e,i.1,i.2.1,?_⟩
+  rcases lt_trichotomy (h x / (l+1)) (h y / (l+1)) with t|t|t
+  · have b := Nat.mul_le_mul_left (l+1) t
+    rw [Nat.mul_succ] at b
+    omega
+  · rw [t] at u
+    omega
+  have b := Nat.mul_le_mul_left (l+1) t
+  rw [Nat.mul_succ] at b
+  omega
+
+theorem diff {x y : V} (h : V → ℕ) (q : h x ≠ h y) : x ≠ y :=
+  fun e => q (congrArg h e)
+
+theorem p4Field (A : V → V → Prop) (S : Finset V) (o : Asym A)
+    (high : ¬ Paint A S 5) :
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A s t ∧ A t u ∧ A u v := by
+  obtain ⟨h,p,q⟩ := levels o S
+  obtain ⟨y,my,t⟩ := topLevel q high
+  obtain ⟨d,md,dy,ed⟩ := p y my (by omega)
+  obtain ⟨c,mc,cd,ec⟩ := p d md (by omega)
+  obtain ⟨b,mb,bc,eb⟩ := p c mc (by omega)
+  obtain ⟨a,ma,ab,ea⟩ := p b mb (by omega)
+  exact ⟨a,b,c,d,y,⟨⟨diff h (x:=a) (y:=b) (by omega),diff h (x:=a) (y:=c) (by omega),diff h (x:=a) (y:=d) (by omega),diff h (x:=a) (y:=y) (by omega),
+      diff h (x:=b) (y:=c) (by omega),diff h (x:=b) (y:=d) (by omega),diff h (x:=b) (y:=y) (by omega),
+      diff h (x:=c) (y:=d) (by omega),diff h (x:=c) (y:=y) (by omega),
+      diff h (x:=d) (y:=y) (by omega)⟩,
+    ma,mb,mc,md,my⟩,ab,bc,cd,dy⟩
+theorem p31Field (A : V → V → Prop) (S : Finset V) (o : Asym A)
+    (high : ¬ Paint A S 5) :
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A s t ∧ A t u ∧ A v u := by
+  obtain ⟨h,p,q⟩ := levels o S
+  obtain ⟨x,mx,y,my,xy,i,j,g|g⟩ := separated q high 3 1 rfl
+  · obtain ⟨b,mb,bx,eb⟩ := p x mx (by omega)
+    obtain ⟨a,ma,ab,ea⟩ := p b mb (by omega)
+    obtain ⟨c,mc,cy,ec⟩ := p y my (by omega)
+    exact ⟨a,b,x,y,c,⟨⟨diff h (x:=a) (y:=b) (by omega),diff h (x:=a) (y:=x) (by omega),diff h (x:=a) (y:=y) (by omega),diff h (x:=a) (y:=c) (by omega),
+        diff h (x:=b) (y:=x) (by omega),diff h (x:=b) (y:=y) (by omega),diff h (x:=b) (y:=c) (by omega),
+        diff h (x:=x) (y:=y) (by omega),diff h (x:=x) (y:=c) (by omega),
+        diff h (x:=y) (y:=c) (by omega)⟩,
+      ma,mb,mx,my,mc⟩,ab,bx,xy,cy⟩
+  · obtain ⟨c,mc,cy,ec⟩ := p y my (by omega)
+    obtain ⟨b,mb,bc,eb⟩ := p c mc (by omega)
+    obtain ⟨a,ma,ab,ea⟩ := p b mb (by omega)
+    exact ⟨a,b,c,y,x,⟨⟨diff h (x:=a) (y:=b) (by omega),diff h (x:=a) (y:=c) (by omega),diff h (x:=a) (y:=y) (by omega),diff h (x:=a) (y:=x) (by omega),
+        diff h (x:=b) (y:=c) (by omega),diff h (x:=b) (y:=y) (by omega),diff h (x:=b) (y:=x) (by omega),
+        diff h (x:=c) (y:=y) (by omega),diff h (x:=c) (y:=x) (by omega),
+        diff h (x:=y) (y:=x) (by omega)⟩,
+      ma,mb,mc,my,mx⟩,ab,bc,cy,xy⟩
+theorem p22Field (A : V → V → Prop) (S : Finset V) (o : Asym A)
+    (high : ¬ Paint A S 5) :
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A s t ∧ A u t ∧ A v u := by
+  obtain ⟨h,p,q⟩ := levels o S
+  obtain ⟨x,mx,y,my,xy,i,j,g|g⟩ := separated q high 2 2 rfl
+  · obtain ⟨a,ma,ax,ea⟩ := p x mx (by omega)
+    obtain ⟨c,mc,cy,ec⟩ := p y my (by omega)
+    obtain ⟨b,mb,bc,eb⟩ := p c mc (by omega)
+    exact ⟨a,x,y,c,b,⟨⟨diff h (x:=a) (y:=x) (by omega),diff h (x:=a) (y:=y) (by omega),diff h (x:=a) (y:=c) (by omega),diff h (x:=a) (y:=b) (by omega),
+        diff h (x:=x) (y:=y) (by omega),diff h (x:=x) (y:=c) (by omega),diff h (x:=x) (y:=b) (by omega),
+        diff h (x:=y) (y:=c) (by omega),diff h (x:=y) (y:=b) (by omega),
+        diff h (x:=c) (y:=b) (by omega)⟩,
+      ma,mx,my,mc,mb⟩,ax,xy,cy,bc⟩
+  · obtain ⟨c,mc,cy,ec⟩ := p y my (by omega)
+    obtain ⟨b,mb,bc,eb⟩ := p c mc (by omega)
+    obtain ⟨a,ma,ax,ea⟩ := p x mx (by omega)
+    exact ⟨b,c,y,x,a,⟨⟨diff h (x:=b) (y:=c) (by omega),diff h (x:=b) (y:=y) (by omega),diff h (x:=b) (y:=x) (by omega),diff h (x:=b) (y:=a) (by omega),
+        diff h (x:=c) (y:=y) (by omega),diff h (x:=c) (y:=x) (by omega),diff h (x:=c) (y:=a) (by omega),
+        diff h (x:=y) (y:=x) (by omega),diff h (x:=y) (y:=a) (by omega),
+        diff h (x:=x) (y:=a) (by omega)⟩,
+      mb,mc,my,mx,ma⟩,bc,cy,xy,ax⟩
+end BurrPaths
+end
+
+section
+/-! The (1,4,1) path via the terminal vertices of three-arc paths.
+The published theorem of Mortada, El Sahili and Mohsen is stronger.
+Here we need only minimum total degree eleven and the colour bound. -/
+namespace BurrPaths
+open Finset BurrMixed BurrSeven
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {S : Finset V}
+
+def LongFork (A : V → V → Prop) (S : Finset V) :=
+  ∃ r s t u v w x, In7 S r s t u v w x ∧ A r s ∧ A t s ∧ A u t ∧ A v u ∧ A w v ∧ A w x
+
+theorem LongFork.mono (h : LongFork A S) {U : Finset V} (sub : S ⊆ U) : LongFork A U := by
+  obtain ⟨a,b,c,d,e,f,g,i,l⟩ := h
+  exact ⟨a,b,c,d,e,f,g,⟨i.nd,sub i.ma,sub i.mb,sub i.mc,sub i.md,sub i.me,sub i.mf,sub i.mg⟩,l⟩
+
+theorem LongFork.reverse (h : LongFork (flip A) S) : LongFork A S := by
+  obtain ⟨a,b,c,d,e,f,g,i,h1,h2,h3,h4,h5,h6⟩ := h
+  have l := i.nd
+  exact ⟨g,f,e,d,c,b,a,⟨⟨l.fg.symm,l.eg.symm,l.dg.symm,l.cg.symm,l.bg.symm,l.ag.symm,
+    l.ef.symm,l.df.symm,l.cf.symm,l.bf.symm,l.af.symm,l.de.symm,l.ce.symm,l.be.symm,l.ae.symm,
+    l.cd.symm,l.bd.symm,l.ad.symm,l.bc.symm,l.ac.symm,l.ab.symm⟩,
+    i.mg,i.mf,i.me,i.md,i.mc,i.mb,i.ma⟩,h6,h5,h4,h3,h2,h1⟩
+
+def Rich (A : V → V → Prop) (S : Finset V) (x : V) :=
+  x ∈ S ∧ 6 ≤ (S.filter (A x)).card
+
+def Tail (A : V → V → Prop) (S : Finset V) (d : V) :=
+  ∃ a b c, Rich A S a ∧ Rich A S b ∧ Rich A S c ∧ Rich A S d ∧
+    a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ A a b ∧ A b c ∧ A c d
+
+theorem stepBound (o : Asym A) (miss : ¬ LongFork A S) {a b c d e : V}
+    (ma : Rich A S a) (mb : b ∈ S) (mc : c ∈ S) (md : d ∈ S) (me : e ∈ S)
+    (i : D5 a b c d e) (ab : A a b) (bc : A b c) (cd : A c d) (de : A d e) :
+    (S.filter (flip A e)).card ≤ 4 := by
+  have sub : S.filter (flip A e) ⊆ {a,b,c,d} := by
+    intro r m
+    obtain ⟨mr,re⟩ := mem_filter.mp m
+    change A r e at re
+    by_contra out
+    simp only [mem_insert,mem_singleton,not_or] at out
+    have le : ({b,c,d,e,r} : Finset V).card ≤ 5 := by
+      simpa using (List.toFinset_card_le (l:=[b,c,d,e,r]))
+    obtain ⟨x,mx,nx⟩ := exists_mem_notMem_of_card_lt_card (le.trans_lt ma.2)
+    obtain ⟨xS,ax⟩ := mem_filter.mp mx
+    simp only [mem_insert,mem_singleton,not_or] at nx
+    obtain ⟨ra,rb,rc,rd⟩ := out
+    obtain ⟨xb,xc,xd,xe,xr⟩ := nx
+    exact miss ⟨r,e,d,c,b,a,x,⟨⟨o.ne re,rd,rc,rb,ra,Ne.symm xr,
+      i.de.symm,i.ce.symm,i.be.symm,i.ae.symm,Ne.symm xe,i.cd.symm,i.bd.symm,i.ad.symm,Ne.symm xd,
+      i.bc.symm,i.ac.symm,Ne.symm xc,i.ab.symm,Ne.symm xb,o.ne ax⟩,mr,me,md,mc,mb,ma.1,xS⟩,
+      re,de,cd,bc,ab,ax⟩
+  exact (card_le_card sub).trans (by simpa using (List.toFinset_card_le (l:=[a,b,c,d])))
+
+noncomputable def Ends (A : V → V → Prop) (S : Finset V) :=
+  S.filter fun y => Tail A S y ∧ (S.filter (flip A y)).card ≤ 4
+
+theorem move (o : Asym A) (miss : ¬LongFork A S)
+    (deg : ∀ i ∈ S, 11 ≤ ChainStar.bothDeg A S i) {x : V} (t : Tail A S x) :
+    (S.filter (A x)).card ≤ ((Ends A S).filter (A x)).card + 2 := by
+  obtain ⟨a,b,c,ma,mb,mc,md,na,ac,ad,nb,bd,nc,ab,bc,cd⟩ := t
+  have sub : S.filter (A x) ⊆ insert a (insert b ((Ends A S).filter (A x))) := by
+    intro e m
+    obtain ⟨me,xe⟩ := mem_filter.mp m
+    by_cases ae : a = e
+    · exact mem_insert.mpr (.inl ae.symm)
+    by_cases be : b = e
+    · exact mem_insert.mpr (.inr (mem_insert.mpr (.inl be.symm)))
+    have ce : c ≠ e := fun h => o _ _ cd (h.symm ▸ xe)
+    have low := stepBound o miss ma mb.1 mc.1 md.1 me
+      ⟨na,ac,ad,ae,nb,bd,be,nc,ce,o.ne xe⟩ ab bc cd xe
+    have k := deg _ me
+    unfold ChainStar.bothDeg at k
+    have te : Tail A S e := ⟨b,c,x,mb,mc,md,⟨me,by omega⟩,nb,bd,be,nc,ce,o.ne xe,bc,cd,xe⟩
+    exact mem_insert.mpr (.inr (mem_insert.mpr (.inr
+      (mem_filter.mpr ⟨mem_filter.mpr ⟨me,te,low⟩,xe⟩))))
+  have u := card_le_card sub
+  have v := card_insert_le a (insert b ((Ends A S).filter (A x)))
+  have w := card_insert_le b ((Ends A S).filter (A x))
+  omega
+
+theorem noTail (o : Asym A) (miss : ¬LongFork A S)
+    (deg : ∀ i ∈ S, 11 ≤ ChainStar.bothDeg A S i) {x : V} (t : Tail A S x) : False := by
+  let W := Ends A S
+  have live : W.Nonempty := by
+    have l := move o miss deg t
+    obtain ⟨_,_,_,_,_,_,m,_⟩ := t
+    have := m.2
+    exact (card_pos.mp (show 0 < (W.filter (A x)).card by unfold W; omega)).mono (filter_subset ..)
+  have lt (y) (m : y ∈ W) : (W.filter (flip A y)).card < (W.filter (A y)).card := by
+    obtain ⟨my,u,low⟩ := mem_filter.mp m
+    have z := move o miss deg u
+    have j := deg y my
+    unfold ChainStar.bothDeg at j
+    have l := card_le_card (filter_subset_filter (flip A y) (show W ⊆ S from filter_subset ..))
+    change (S.filter (A y)).card ≤ (W.filter (A y)).card + 2 at z
+    omega
+  exact (sum_lt_sum_of_nonempty live lt).ne (ChainStar.reverseCount A W W).symm
+
+theorem few (o : Asym A) (miss : ¬LongFork A S)
+    (deg : ∀ i ∈ S, 11 ≤ ChainStar.bothDeg A S i)
+    {U : Finset V} (rich : ∀ x ∈ U, Rich A S x) : Paint A U 3 := by
+  by_contra bad
+  obtain ⟨h,p,q⟩ := levels o U
+  obtain ⟨d,md,l⟩ := topLevel q bad
+  obtain ⟨c,mc,cd,ec⟩ := p d md (by omega)
+  obtain ⟨b,mb,bc,eb⟩ := p c mc (by omega)
+  obtain ⟨a,ma,ab,ea⟩ := p b mb (by omega)
+  exact noTail o miss deg (x:=d) ⟨a,b,c,rich _ ma,rich _ mb,rich _ mc,rich _ md,
+    o.ne ab,diff h (x:=a) (y:=c) (by omega),diff h (x:=a) (y:=d) (by omega),
+    o.ne bc,diff h (x:=b) (y:=d) (by omega),o.ne cd,ab,bc,cd⟩
+
+theorem p141Field (A : V → V → Prop) (S : Finset V) (o : Asym A) (high : ¬ Paint A S 11) :
+    LongFork A S := by
+  by_contra bad
+  obtain ⟨U,us,big,deg⟩ := ChainStar.colorCore o high
+  have miss : ¬LongFork A U := fun t => bad (t.mono us)
+  let L := U.filter (Rich A U)
+  have left : Paint A L 3 := few o miss deg (fun _ m => (mem_filter.mp m).2)
+  have right : Paint (flip A) (U \ L) 3 := by
+    refine few (A:=flip A) (fun i j => o j i) (fun t => miss t.reverse) ?_ ?_
+    · intro i m
+      have := deg i m
+      change 11 ≤ (U.filter (flip A i)).card + (U.filter (A i)).card
+      rw [add_comm]
+      exact this
+    intro i m
+    obtain ⟨mi,ni⟩ := mem_sdiff.mp m
+    have low : ¬6 ≤ (U.filter (A i)).card := fun a => ni (mem_filter.mpr ⟨mi,mi,a⟩)
+    have d := deg i mi
+    unfold ChainStar.bothDeg at d
+    exact ⟨mi,by omega⟩
+  exact big ((BurrMixed.splitColors left right.rev).mono Subset.rfl (by decide))
+
+end BurrPaths
+end
+
+section
+namespace BurrSeven
+open Finset SimpleGraph BurrMixed BurrPaths
+open OMA.S_opg_oriented_trees_in_n_chromatic_digraphs
+open scoped Classical
+
+/-- Two remaining hypotheses, each a five-vertex path at chromatic number six. -/
+structure Inputs2 : Prop where
+  p211 : ∀ {V : Type} (A : V → V → Prop) (S : Finset V), Asym A → ¬ Paint A S 5 →
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A s t ∧ A u t ∧ A u v
+  p121 : ∀ {V : Type} (A : V → V → Prop) (S : Finset V), Asym A → ¬ Paint A S 5 →
+    ∃ r s t u v, In5 S r s t u v ∧ A r s ∧ A t s ∧ A u t ∧ A u v
+
+theorem burrThroughSevenTwo (inp : Inputs2) (k : ℕ) (hk : 2 ≤ k) (small : k ≤ 7)
+    (V : Type) [Fintype V] (D : Digraph V)
+    (hc : ((2*k-2 : ℕ) : ℕ∞) ≤ (fromRel D.Adj).chromaticNumber)
+    (T : Digraph (Fin k)) (tree : IsOrientedTree T) : ContainsSubdigraph D T :=
+  burrThroughSevenSix
+    { p4 := p4Field, p31 := p31Field, p22 := p22Field, p211 := inp.p211,
+      p121 := inp.p121, p141 := p141Field }
+    k hk small V D hc T tree
 end BurrSeven
 end
