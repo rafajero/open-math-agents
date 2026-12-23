@@ -7780,3 +7780,1357 @@ theorem wideFin (hℓ : 1 ≤ ℓ) (hr : 1 ≤ r)
   obtain ⟨f,fi,fa⟩ := wideTree hℓ hr cap budget π τ surj V D (by rw [size]; exact high)
   exact ⟨f ∘ σ,fi.comp σ.injective,fun i j h => fa _ _ ((lab i j).mp h)⟩
 end CLBurrFam
+
+/- Proof and Lean formalization by Claude, CL-BURR-R28. -/
+section
+/-!
+# CL-BURR-R28: one in-leaf at the end of a directed spine
+
+A directed spine of `ℓ` vertices ends in `e`. There are `b` out-leaves on the spine, `d` out-leaves at `e`
+and a single in-leaf, at `e`: an out-arborescence with unbranched interior, plus one opposite leaf.
+
+The rank method is by Rafael Jerônimo de Lima e Silva (@rafajero) with Codex (B490-B493). The changes:
+the ranks have no ceiling, from `ℓ+2` on a rank only asks for `d+ℓ-1` out-neighbours, and the certificate at
+`q` asks for `q/2` further ones. Without the tree every vertex of rank above `ℓ` has all its in-neighbours in
+the window of `ℓ` ranks below it. Ranks modulo `ℓ+1` are then a proper colouring.
+-/
+
+open BurrFamilyTools
+namespace CLBurrTip
+open Finset SimpleGraph CLBurrThree CLBurrFam CLBurrPath CLBurrCat
+open CLBurrMid (room2 Xcard)
+open scoped Classical
+variable {V : Type} [Fintype V] {A : V → V → Prop} {ℓ b d : ℕ}
+
+/-- Leaves on the last `s` spine vertices. -/
+def late (π : Fin b → Fin ℓ) (s : ℕ) : ℕ := (univ.filter (fun j => ℓ ≤ (π j).val + s)).card
+
+/-- The leaves are not concentrated at the start of the spine. -/
+def Slack (d : ℕ) (π : Fin b → Fin ℓ) : Prop :=
+  ℓ ≤ 2*b+2 ∧ ∀ s, 1 ≤ s → s < ℓ → s ≤ 2 * (late π s + min d 1)
+
+noncomputable def outs (A : V → V → Prop) (x : V) : Finset V := univ.filter (A x)
+noncomputable def ins (A : V → V → Prop) (x : V) : Finset V := univ.filter (fun y => A y x)
+
+theorem mem_outs {x y : V} : y ∈ outs A x ↔ A x y := by simp [outs]
+theorem mem_ins {x y : V} : y ∈ ins A x ↔ A y x := by simp [ins]
+
+/-- Leaves on the poor part of the window. -/
+abbrev Poor (π : Fin b → Fin ℓ) (s : ℕ) := {j : Fin b // (π j).val + s < ℓ}
+
+theorem poor_card (π : Fin b → Fin ℓ) (s : ℕ) : Fintype.card (Poor π s) + late π s = b := by
+  have h := card_filter_add_card_filter_not (s := (univ : Finset (Fin b))) (fun j => (π j).val + s < ℓ)
+  rw [card_univ, Fintype.card_fin] at h
+  rw [Fintype.card_subtype]
+  simpa only [late, not_lt] using h
+
+omit [Fintype V] in
+theorem imc' {ι : Type} [Fintype ι] (f : ι → V) : (univ.image f).card ≤ Fintype.card ι := by
+  simpa using card_image_le (s := (univ : Finset ι)) (f := f)
+
+section place
+variable (o : ∀ x y, A x y → ¬ A y x) (hℓ : 1 ≤ ℓ) (π : Fin b → Fin ℓ) {Q : ℕ → V} {s : ℕ}
+  (qi : Set.InjOn Q (range (ℓ+1) : Set ℕ)) (st : ∀ i < ℓ, A (Q i) (Q (i+1)))
+include o hℓ qi st
+
+/-- In-leaf, poor leaves and leaves of the end. -/
+theorem scarce (deg : 2*(ℓ+b+d+2) - 3 ≤ (outs A (Q ℓ)).card + (ins A (Q ℓ)).card)
+    (tip : d+ℓ-1 ≤ (outs A (Q ℓ)).card) {y : V} (ya : A y (Q ℓ)) (yn : y ∉ (range (ℓ+1)).image Q)
+    (poor : ∀ i < ℓ, i+s < ℓ → b+d+1 ≤ (outs A (Q i) \ (range (ℓ+1)).image Q).card + (s+1)/2)
+    (sl : 0 < Fintype.card (Poor π s) → Fintype.card (Poor π s) + (s+1)/2 ≤ b + min d 1) :
+    ∃ (u : V) (w : Poor π s → V) (v : Fin d → V), Function.Injective w ∧ Function.Injective v ∧
+      A u (Q ℓ) ∧ (∀ j, A (Q (π j.1)) (w j)) ∧ (∀ j, A (Q ℓ) (v j)) ∧
+      u ∉ (range (ℓ+1)).image Q ∧ (∀ j, w j ∉ (range (ℓ+1)).image Q) ∧
+      (∀ j, v j ∉ (range (ℓ+1)).image Q) ∧ (∀ j, u ≠ w j) ∧ (∀ j, u ≠ v j) ∧ ∀ i j, w i ≠ v j := by
+  set X := (range (ℓ+1)).image Q with hX
+  set β := Fintype.card (Poor π s) with hβ
+  have βb : β ≤ b := by have := poor_card π s; omega
+  have pos (j : Poor π s) : 0 < β := Fintype.card_pos_iff.mpr ⟨j⟩
+  have irr : ∀ x, ¬ A x x := fun x h => o _ _ h h
+  have uv : ∀ {u v}, A u (Q ℓ) → A (Q ℓ) v → u ≠ v := by
+    rintro u v a a' rfl
+    exact o _ _ a a'
+  by_cases big : β + d + 1 ≤ (outs A (Q ℓ) \ X).card
+  · -- the end has many exits: in-leaf first
+    obtain ⟨w, wi, hw⟩ := pick (fun j : Poor π s => outs A (Q (π j.1))) (X ∪ {y}) (by
+      intro j
+      have h1 := poor _ (π j.1).2 j.2
+      have h2 := sl (pos j)
+      exact shrink (n := 1) (by omega) (by simp))
+    obtain ⟨v, vi, hv⟩ := pick (fun _ : Fin d => outs A (Q ℓ)) (X ∪ univ.image w) (by
+      intro _
+      rw [Fintype.card_fin]
+      exact shrink (n := β) (by omega) (imc' w))
+    refine ⟨y, w, v, wi, vi, ya, fun j => mem_outs.mp (hw j).1, fun j => mem_outs.mp (hv j).1, yn,
+      fun j h => (hw j).2 (mem_union_left _ h), fun j h => (hv j).2 (mem_union_left _ h),
+      fun j h => (hw j).2 (mem_union_right _ (by simp [h])), fun j => uv ya (mem_outs.mp (hv j).1),
+      fun i j h => (hv j).2 (mem_union_right _ (mem_image.mpr ⟨i, mem_univ _, h⟩))⟩
+  · -- the end has few exits, so many entries: in-leaf last
+    obtain ⟨v, vi, hv⟩ := pick (fun _ : Fin d => outs A (Q ℓ)) X (by
+      intro _
+      rw [Fintype.card_fin]
+      exact extOut (B := univ) o qi st hℓ (show ℓ + d - 1 ≤ (outs A (Q ℓ)).card by omega))
+    obtain ⟨w, wi, hw⟩ := pick (fun j : Poor π s => outs A (Q (π j.1))) (X ∪ univ.image v) (by
+      intro j
+      have h1 := poor _ (π j.1).2 j.2
+      have h2 := sl (pos j)
+      exact shrink (n := d) (by omega) (imc v))
+    have many : ℓ+2*b+2*d+1 ≤ ((outs A (Q ℓ) ∪ ins A (Q ℓ)) \ X).card := by
+      refine room (x := Q ℓ) (m := ℓ) (mem_img (by omega)) ?_ (by simpa using Xcard) ?_
+      · intro h
+        rcases mem_union.mp h with h | h
+        · exact irr _ (mem_outs.mp h)
+        · exact irr _ (mem_ins.mp h)
+      · rw [card_union_of_disjoint (disjoint_left.mpr fun z h h' => o _ _ (mem_outs.mp h) (mem_ins.mp h'))]
+        omega
+    rw [union_sdiff_distrib] at many
+    have h1 := card_union_le (outs A (Q ℓ) \ X) (ins A (Q ℓ) \ X)
+    obtain ⟨u, hu⟩ := card_pos.mp (show 0 < (ins A (Q ℓ) \ (X ∪ (univ.image v ∪ univ.image w))).card from
+      shrink (m := 1) (n := d + β) (by omega) ((card_union_le _ _).trans (Nat.add_le_add (imc v) (imc' w))))
+    obtain ⟨um, un⟩ := mem_sdiff.mp hu
+    refine ⟨u, w, v, wi, vi, mem_ins.mp um, fun j => mem_outs.mp (hw j).1, fun j => mem_outs.mp (hv j).1,
+      fun h => un (mem_union_left _ h), fun j h => (hw j).2 (mem_union_left _ h), fun j => (hv j).2,
+      fun j h => un (mem_union_right _ (mem_union_right _ (mem_image.mpr ⟨j, mem_univ _, h.symm⟩))),
+      fun j => uv (mem_ins.mp um) (mem_outs.mp (hv j).1),
+      fun i j h => (hw i).2 (mem_union_right _ (mem_image.mpr ⟨j, mem_univ _, h.symm⟩))⟩
+
+/-- A window whose late positions are rich carries the tree, if the end has an outside entry. -/
+theorem place (deg : 2*(ℓ+b+d+2) - 3 ≤ (outs A (Q ℓ)).card + (ins A (Q ℓ)).card)
+    (tip : d+ℓ-1 ≤ (outs A (Q ℓ)).card) {y : V} (ya : A y (Q ℓ)) (yn : y ∉ (range (ℓ+1)).image Q)
+    (poor : ∀ i < ℓ, i+s < ℓ → b+d+1 ≤ (outs A (Q i) \ (range (ℓ+1)).image Q).card + (s+1)/2)
+    (rich : ∀ i < ℓ, ℓ ≤ i+s → ℓ+b+d+1 ≤ (outs A (Q i)).card)
+    (sl : 0 < Fintype.card (Poor π s) → Fintype.card (Poor π s) + (s+1)/2 ≤ b + min d 1) :
+    Has A 1 d π (Fin.elim0 : Fin 0 → Fin ℓ) := by
+  obtain ⟨u, w, v, wi, vi, ua, wa, va, uX, wX, vX, uw, uv, wv⟩ :=
+    scarce o hℓ π qi st deg tip ya yn poor sl
+  set X := (range (ℓ+1)).image Q with hX
+  let Y := X ∪ ({u} ∪ (univ.image w ∪ univ.image v))
+  have irr : ∀ x, ¬ A x x := fun x h => o _ _ h h
+  have cnt := poor_card π s
+  have Yc : Y.card ≤ ℓ+1+(1+(Fintype.card (Poor π s)+d)) :=
+    (card_union_le _ _).trans (Nat.add_le_add Xcard ((card_union_le _ _).trans
+      (Nat.add_le_add (by simp) ((card_union_le _ _).trans (Nat.add_le_add (imc' w) (imc v))))))
+  have rest : Fintype.card {j : Fin b // ¬ (π j).val + s < ℓ} = late π s := by
+    rw [Fintype.card_subtype]
+    simp only [late, not_lt]
+  obtain ⟨z, zi, hz⟩ := pick (fun j : {j : Fin b // ¬ (π j).val + s < ℓ} => outs A (Q (π j.1))) Y (by
+    intro j
+    rw [rest]
+    have h1 := rich _ (π j.1).2 (not_lt.mp j.2)
+    exact room (x := Q (π j.1)) (m := ℓ+1+Fintype.card (Poor π s)+d)
+      (mem_union_left _ (mem_img (by omega))) (fun h => irr _ (mem_outs.mp h)) (by omega) (by omega))
+  have zu (j) : u ≠ z j := fun h => (hz j).2 (mem_union_right _ (mem_union_left _ (by simp [h])))
+  have zw (i j) : w i ≠ z j := fun h => (hz j).2 (mem_union_right _ (mem_union_right _
+    (mem_union_left _ (mem_image.mpr ⟨i, mem_univ _, h⟩))))
+  have zv (i j) : v i ≠ z j := fun h => (hz j).2 (mem_union_right _ (mem_union_right _
+    (mem_union_right _ (mem_image.mpr ⟨i, mem_univ _, h⟩))))
+  let g : Fin b → V := fun j => if h : (π j).val + s < ℓ then w ⟨j, h⟩ else z ⟨j, h⟩
+  have g1 {j} (h : (π j).val + s < ℓ) : g j = w ⟨j, h⟩ := dif_pos h
+  have g2 {j} (h : ¬ (π j).val + s < ℓ) : g j = z ⟨j, h⟩ := dif_neg h
+  refine assemble (r := fun _ => u) (w := g) (u := Fin.elim0) (v := v) π Fin.elim0 qi st
+    (fun i j _ => Subsingleton.elim i j) ?_ (fun i => i.elim0) vi (fun _ => uX) ?_ (fun i => i.elim0) vX
+    ?_ (fun _ j => j.elim0) (fun _ => uv) (fun _ j => j.elim0) ?_ (fun i => i.elim0) (fun _ => ua) ?_
+    (fun i => i.elim0) va
+  · intro i j h
+    by_cases hi : (π i).val + s < ℓ <;> by_cases hj : (π j).val + s < ℓ
+    · rw [g1 hi, g1 hj] at h
+      exact congrArg Subtype.val (wi h)
+    · rw [g1 hi, g2 hj] at h
+      exact (zw _ _ h).elim
+    · rw [g2 hi, g1 hj] at h
+      exact (zw _ _ h.symm).elim
+    · rw [g2 hi, g2 hj] at h
+      exact congrArg Subtype.val (zi h)
+  · intro j
+    by_cases h : (π j).val + s < ℓ
+    · rw [g1 h]
+      exact wX _
+    · rw [g2 h]
+      exact fun m => (hz _).2 (mem_union_left _ m)
+  · intro _ j
+    by_cases h : (π j).val + s < ℓ
+    · rw [g1 h]
+      exact uw _
+    · rw [g2 h]
+      exact zu _
+  · intro i j
+    by_cases h : (π i).val + s < ℓ
+    · rw [g1 h]
+      exact wv _ _
+    · rw [g2 h]
+      exact (zv _ _).symm
+  · intro j
+    by_cases h : (π j).val + s < ℓ
+    · rw [g1 h]
+      exact wa ⟨j, h⟩
+    · rw [g2 h]
+      exact mem_outs.mp (hz _).1
+end place
+
+/-! ### Ranks -/
+
+/-- Every rank above one has a predecessor one below. Ranks up to `ℓ+1` need a certificate, the
+others only `d+ℓ-1` out-neighbours. -/
+def Fea (A : V → V → Prop) (ℓ b d : ℕ) (f : V → ℕ) : Prop :=
+  ∀ x, 0 < f x → (1 < f x → ∃ y, A y x ∧ f y + 1 = f x) ∧
+    (f x ≤ ℓ+1 → ∃ q < f x, ℓ+b+d+2 + q/2 ≤ (supply A f q x).card + q + 1) ∧
+    (ℓ+1 < f x → d+ℓ-1 ≤ (outs A x).card)
+
+theorem trace {f : V → ℕ} (ok : Fea A ℓ b d f) (n : ℕ) : ∀ x, f x = n+1 →
+    ∃ p : ℕ → V, p n = x ∧ (∀ i ≤ n, f (p i) = i+1) ∧ ∀ i < n, A (p i) (p (i+1)) := by
+  induction n with
+  | zero => exact fun x eq => ⟨fun _ => x, rfl, fun i hi => by simp [show i = 0 by omega, eq], fun i hi => by omega⟩
+  | succ n ih =>
+    intro x eq
+    obtain ⟨y, e, prev⟩ := (ok x (by omega)).1 (by omega)
+    obtain ⟨p, last, rank, step⟩ := ih y (by omega)
+    refine ⟨fun i => if i = n+1 then x else p i, if_pos rfl, ?_, ?_⟩
+    · intro i hi
+      dsimp only
+      split
+      · subst i; exact eq
+      · exact rank _ (by omega)
+    · intro i hi
+      by_cases z : i = n
+      · subst i; simp [last, e]
+      · simp only [if_neg (show i ≠ n+1 by omega), if_neg (show i+1 ≠ n+1 by omega)]
+        exact step _ (by omega)
+
+theorem bounded {f : V → ℕ} (ok : Fea A ℓ b d f) (x : V) : f x ≤ Fintype.card V := by
+  rcases Nat.eq_zero_or_pos (f x) with h | h
+  · omega
+  obtain ⟨p, -, rank, -⟩ := trace ok (f x - 1) x (by omega)
+  have := card_le_card_of_injOn (s := range (f x)) (t := (univ : Finset V)) p (fun _ _ => mem_coe.mpr (mem_univ _)) (by
+    intro i hi j hj e
+    have hi := mem_range.mp (mem_coe.mp hi)
+    have hj := mem_range.mp (mem_coe.mp hj)
+    have h1 := rank i (by omega)
+    have h2 := rank j (by omega)
+    rw [e] at h1
+    omega)
+  simpa using this
+
+theorem peak (A : V → V → Prop) (ℓ b d : ℕ) : ∃ f, Fea A ℓ b d f ∧
+    ∀ g, Fea A ℓ b d g → ∑ x, g x ≤ ∑ x, f x := by
+  let S := univ.filter fun g : V → Fin (Fintype.card V + 1) => Fea A ℓ b d (fun x => (g x).val)
+  have start : (fun _ => (0 : Fin (Fintype.card V + 1))) ∈ S :=
+    mem_filter.mpr ⟨mem_univ _, by simp [Fea]⟩
+  obtain ⟨g, hg, top⟩ := S.exists_max_image (fun u => ∑ x, (u x).val) ⟨_, start⟩
+  refine ⟨fun x => (g x).val, (mem_filter.mp hg).2, fun f ok => ?_⟩
+  exact top (fun x => ⟨f x, Nat.lt_succ_of_le (bounded ok x)⟩) (mem_filter.mpr ⟨mem_univ _, ok⟩)
+
+section free
+variable (o : ∀ x y, A x y → ¬ A y x) (hℓ : 1 ≤ ℓ) (π : Fin b → Fin ℓ) (slack : Slack d π)
+  (deg : ∀ x, 2*(ℓ+b+d+2) - 3 ≤ (outs A x).card + (ins A x).card)
+  (no : ¬ Has A 1 d π (Fin.elim0 : Fin 0 → Fin ℓ)) {f : V → ℕ} (ok : Fea A ℓ b d f)
+include o hℓ slack deg no ok
+
+/-- An out-neighbour `z` of a vertex of rank `n ≥ ℓ` receives arcs only from the window. -/
+theorem gate {n : ℕ} (hn : ℓ ≤ n) {x z : V} (hx : f x = n)
+    (cl : ∀ y, ℓ+1 ≤ f y → f y ≤ n → (ins A y).card ≤ ℓ) (a : A x z)
+    (hz : f z + ℓ ≤ n ∨ n < f z) (tip : d+ℓ-1 ≤ (outs A z).card) :
+    (ins A z).card ≤ ℓ ∧ ∀ y, A y z → n < f y + ℓ ∧ f y ≤ n := by
+  obtain ⟨p, last, rank, step⟩ := trace ok (n-1) x (by omega)
+  let s := n - ℓ
+  let Q : ℕ → V := fun i => if i < ℓ then p (s+i) else z
+  have Q1 {i} (h : i < ℓ) : Q i = p (s+i) := if_pos h
+  have Q2 : Q ℓ = z := if_neg (lt_irrefl _)
+  have rk {i} (h : i < ℓ) : f (Q i) = s+i+1 := by rw [Q1 h]; exact rank _ (by omega)
+  have qi : Set.InjOn Q (range (ℓ+1) : Set ℕ) := by
+    intro i hi j hj e
+    have hi := mem_range.mp (mem_coe.mp hi)
+    have hj := mem_range.mp (mem_coe.mp hj)
+    have e := congrArg f e
+    by_cases h1 : i < ℓ <;> by_cases h2 : j < ℓ
+    · rw [rk h1, rk h2] at e; omega
+    · rw [rk h1, show j = ℓ by omega, Q2] at e; omega
+    · rw [rk h2, show i = ℓ by omega, Q2] at e; omega
+    · omega
+  have st : ∀ i < ℓ, A (Q i) (Q (i+1)) := by
+    intro i hi
+    by_cases h : i+1 < ℓ
+    · rw [Q1 hi, Q1 h]
+      exact step (s+i) (by omega)
+    · rw [Q1 hi, show i+1 = ℓ by omega, Q2, show s+i = n-1 by omega, last]
+      exact a
+  have inside : ∀ y, A y z → y ∈ (range (ℓ+1)).image Q := by
+    intro y ya
+    by_contra yn
+    refine no (place (s := s) o hℓ π qi st (deg _) (by rwa [Q2]) (y := y) (by rwa [Q2]) yn ?_ ?_ ?_)
+    · intro i hi low
+      have r := rk hi
+      obtain ⟨q, qt, fee⟩ := (ok (Q i) (by omega)).2.1 (by omega)
+      let I := (range ℓ \ range (q-s)).erase i
+      have size : I.card + (q-s) + 1 = ℓ := by
+        have ci : i ∈ range ℓ \ range (q-s) := mem_sdiff.mpr ⟨mem_range.mpr hi, by simp; omega⟩
+        have h1 := card_sdiff_add_card_eq_card (range_mono (show q-s ≤ ℓ by omega))
+        rw [card_range, card_range] at h1
+        have h2 := card_erase_add_one ci
+        change ((range ℓ \ range (q-s)).erase i).card + (q-s) + 1 = ℓ
+        omega
+      have sub : supply A f q (Q i) ⊆ (outs A (Q i) \ (range (ℓ+1)).image Q) ∪ (I.image Q ∪ {Q ℓ}) := by
+        intro y hy
+        obtain ⟨-, edge, big⟩ := mem_filter.mp hy
+        by_cases used : y ∈ (range (ℓ+1)).image Q
+        · refine mem_union_right _ ?_
+          obtain ⟨j, hj, rfl⟩ := mem_image.mp used
+          have hj := mem_range.mp hj
+          by_cases jl : j < ℓ
+          · have := rk jl
+            have ne : j ≠ i := by rintro rfl; exact o _ _ edge edge
+            exact mem_union_left _ (mem_image_of_mem _ (mem_erase.mpr ⟨ne, mem_sdiff.mpr
+              ⟨mem_range.mpr jl, fun h => by have := mem_range.mp h; omega⟩⟩))
+          · rw [show j = ℓ by omega]
+            exact mem_union_right _ (mem_singleton_self _)
+        · exact mem_union_left _ (mem_sdiff.mpr ⟨mem_outs.mpr edge, used⟩)
+      have h1 := (card_le_card sub).trans (card_union_le _ _)
+      have h2 := card_union_le (I.image Q) {Q ℓ}
+      have h3 := card_image_le (s := I) (f := Q)
+      rw [card_singleton] at h2
+      omega
+    · intro i hi high
+      have r := rk hi
+      have h1 := cl (Q i) (by omega) (by omega)
+      have h2 := deg (Q i)
+      omega
+    · intro pos
+      have cnt := poor_card π s
+      obtain ⟨j⟩ := Fintype.card_pos_iff.mp pos
+      have := j.2
+      rcases Nat.eq_zero_or_pos s with h | h
+      · omega
+      · have := slack.2 s h (by omega)
+        omega
+  have nz : ∀ y, A y z → ∃ i < ℓ, Q i = y := by
+    intro y ya
+    obtain ⟨i, hi, e⟩ := mem_image.mp (inside y ya)
+    have hi := mem_range.mp hi
+    refine ⟨i, ?_, e⟩
+    by_contra h
+    rw [show i = ℓ by omega, Q2] at e
+    subst e
+    exact o _ _ ya ya
+  constructor
+  · have h : ins A z ⊆ (range ℓ).image Q := by
+      intro y hy
+      obtain ⟨i, hi, e⟩ := nz y (mem_ins.mp hy)
+      exact mem_image.mpr ⟨i, mem_range.mpr hi, e⟩
+    simpa using (card_le_card h).trans card_image_le
+  · intro y ya
+    obtain ⟨i, hi, rfl⟩ := nz y ya
+    have := rk hi
+    omega
+
+/-- Vertices of rank above `ℓ` receive arcs only from the `ℓ` ranks below. -/
+theorem closed : ∀ n, ∀ z, f z = n → ℓ+1 ≤ n →
+    (ins A z).card ≤ ℓ ∧ ∀ y, A y z → n ≤ f y + ℓ ∧ f y < n := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro z hz hn
+    obtain ⟨x, a, hx⟩ := (ok z (by omega)).1 (by omega)
+    have tip : d+ℓ-1 ≤ (outs A z).card := by
+      by_cases h : ℓ+1 < f z
+      · exact (ok z (by omega)).2.2 h
+      · obtain ⟨q, qt, fee⟩ := (ok z (by omega)).2.1 (by omega)
+        have h1 : (supply A f q z).card ≤ (outs A z).card :=
+          card_le_card fun y hy => mem_outs.mpr (mem_filter.mp hy).2.1
+        have := slack.1
+        omega
+    obtain ⟨h1, h2⟩ := gate o hℓ π slack deg no ok (n := n-1) (by omega) (x := x) (z := z) (by omega)
+      (fun y h h' => (ih (f y) (by omega) y rfl h).1) a (.inr (by omega)) tip
+    exact ⟨h1, fun y ya => by have := h2 y ya; omega⟩
+
+theorem richTop {z : V} (h : ℓ+1 ≤ f z) : d+ℓ-1 ≤ (outs A z).card := by
+  have h1 := (closed o hℓ π slack deg no ok _ z rfl h).1
+  have h2 := deg z
+  omega
+
+variable (top : ∀ g, Fea A ℓ b d g → ∑ x, g x ≤ ∑ x, f x)
+include top
+
+omit hℓ in
+theorem separate (hℓ : 1 ≤ ℓ) {a c : V} (e : A a c) (pos : 0 < f a) : f a ≠ f c := by
+  intro same
+  let R := fun x y => A x y ∧ f x + 1 = f y
+  let P y := Relation.ReflTransGen R c y
+  have reach (y) (hy : P y) : c = y ∨ f c < f y := by
+    induction hy with
+    | refl => exact .inl rfl
+    | @tail y z _ edge ih =>
+      have eq : f y + 1 = f z := edge.2
+      right
+      rcases ih with rfl | lt <;> omega
+  have pa : ¬ P a := by
+    intro h
+    rcases reach a h with rfl | lt
+    · exact o _ _ e e
+    · omega
+  let g y := if P y then f y + 1 else f y
+  have rise (y) : f y ≤ g y := by dsimp only [g]; split <;> omega
+  have zero (y) (hy : 0 < g y) : 0 < f y := by
+    by_cases py : P y
+    · rcases reach y py with rfl | lt <;> omega
+    · rwa [show g y = f y from if_neg py] at hy
+  have up : Fea A ℓ b d g := by
+    intro y hy
+    obtain ⟨prior, cert, wide⟩ := ok y (zero y hy)
+    refine ⟨?_, ?_, ?_⟩
+    · intro big
+      by_cases py : P y
+      · rcases Relation.ReflTransGen.cases_tail py with eq | ⟨x, px, arc⟩
+        · subst y
+          exact ⟨a, e, by simp only [g, if_neg pa, if_pos py, same]⟩
+        · exact ⟨x, arc.1, by simp only [g, if_pos (show P x from px), if_pos py, arc.2]⟩
+      · have gy : g y = f y := if_neg py
+        obtain ⟨x, xy, eq⟩ := prior (by omega)
+        have px : ¬ P x := fun h => py (Relation.ReflTransGen.tail h ⟨xy, eq⟩)
+        exact ⟨x, xy, by rw [gy, show g x = f x from if_neg px, eq]⟩
+    · intro le
+      obtain ⟨q, qt, paid⟩ := cert ((rise y).trans le)
+      refine ⟨q, qt.trans_le (rise y), ?_⟩
+      have sub : supply A f q y ⊆ supply A g q y := by
+        intro z hz
+        obtain ⟨zv, edge, rest⟩ := mem_filter.mp hz
+        refine mem_filter.mpr ⟨zv, edge, ?_⟩
+        rcases rest with hz | hz
+        · exact .inl (Nat.eq_zero_of_not_pos fun h => (zero z h).ne' hz)
+        · exact .inr (hz.trans_le (rise z))
+      have := card_le_card sub
+      omega
+    · intro lt
+      by_cases h : ℓ+1 ≤ f y
+      · exact richTop o hℓ π slack deg no ok h
+      · have : g y ≤ f y + 1 := by dsimp only [g]; split <;> omega
+        omega
+  have greater : ∑ y, f y < ∑ y, g y :=
+    sum_lt_sum (fun y _ => rise y) ⟨c, mem_univ _, by simp [g, show P c from Relation.ReflTransGen.refl]⟩
+  exact greater.not_ge (top g up)
+
+omit hℓ slack deg no in
+/-- A vertex of rank zero that cannot be raised. -/
+theorem zeroCut {x : V} (zero : f x = 0) : ∃ q, (∀ y, A y x → f y ≤ q) ∧
+    ((q ≤ ℓ ∧ (supply A f q x).card + q + 1 < ℓ+b+d+2 + q/2) ∨
+      (ℓ+1 ≤ q ∧ (outs A x).card < d+ℓ-1)) := by
+  let S := insert x (univ.filter fun y => A y x)
+  obtain ⟨a, ha, mx⟩ := S.exists_max_image f ⟨x, mem_insert_self _ _⟩
+  have upper (y) (h : A y x) : f y ≤ f a := mx y (mem_insert_of_mem (mem_filter.mpr ⟨mem_univ _, h⟩))
+  refine ⟨f a, upper, ?_⟩
+  by_contra! enough
+  let g y := if y = x then f a + 1 else f y
+  have gx : g x = f a + 1 := if_pos rfl
+  have stay (y) (h : y ≠ x) : g y = f y := if_neg h
+  have rise (y) : f y ≤ g y := by
+    by_cases h : y = x
+    · subst y; omega
+    · rw [stay y h]
+  have up : Fea A ℓ b d g := by
+    intro y hy
+    by_cases eq : y = x
+    · subst y
+      refine ⟨?_, ?_, ?_⟩
+      · intro big
+        have ne : a ≠ x := by intro h; rw [h] at gx; omega
+        exact ⟨a, (mem_filter.mp ((mem_insert.mp ha).resolve_left ne)).2, by rw [stay a ne, gx]⟩
+      · intro le
+        refine ⟨f a, by omega, ?_⟩
+        have sub : supply A f (f a) x ⊆ supply A g (f a) x := by
+          intro z hz
+          obtain ⟨zv, edge, rest⟩ := mem_filter.mp hz
+          have ne : z ≠ x := by rintro rfl; exact o _ _ edge edge
+          exact mem_filter.mpr ⟨zv, edge, by rw [stay z ne]; exact rest⟩
+        have h1 := card_le_card sub
+        have h2 := enough.1 (by omega)
+        omega
+      · intro lt
+        exact enough.2 (by omega)
+    · rw [stay y eq] at hy ⊢
+      obtain ⟨pre, cert, wide⟩ := ok y hy
+      refine ⟨?_, ?_, wide⟩
+      · intro high
+        obtain ⟨z, e, pz⟩ := pre high
+        have ne : z ≠ x := by rintro rfl; omega
+        exact ⟨z, e, by rw [stay z ne, pz]⟩
+      · intro le
+        obtain ⟨q, qt, paid⟩ := cert le
+        refine ⟨q, qt, ?_⟩
+        have sub : supply A f q y ⊆ supply A g q y := by
+          intro z hz
+          obtain ⟨zv, edge, rest⟩ := mem_filter.mp hz
+          refine mem_filter.mpr ⟨zv, edge, ?_⟩
+          by_cases ne : z = x
+          · subst z; have := upper y edge; omega
+          · rw [stay z ne]; exact rest
+        have := card_le_card sub
+        omega
+  have greater : ∑ y, f y < ∑ y, g y := sum_lt_sum (fun y _ => rise y) ⟨x, mem_univ _, by omega⟩
+  exact greater.not_ge (top g up)
+
+/-- Without the tree, `2k-3` colours are enough. -/
+theorem paint : Col A univ (2*(ℓ+b+d+2) - 3) := by
+  set p := 2*(ℓ+b+d+2) - 3 with hp
+  have cap := slack.1
+  let G := fromRel A
+  let Z := univ.filter fun x => f x = 0
+  let lab : ℕ → ℕ := fun n => if n = 1 then 0 else 1 + n % (ℓ+1)
+  have labt (n) : lab n < ℓ+2 := by
+    dsimp only [lab]
+    have := Nat.mod_lt n (show 0 < ℓ+1 by omega)
+    split <;> omega
+  let label (x : V) : Fin p := ⟨lab (f x), by have := labt (f x); omega⟩
+  let forbid (x : V) := (univ.filter fun y => 0 < f y ∧ G.Adj x y).image label
+  let L (x : V) := univ \ forbid x
+  have total (x) : (L x).card + (forbid x).card = p := by
+    simpa only [L, card_univ, Fintype.card_fin] using card_sdiff_add_card_eq_card (subset_univ (forbid x))
+  have count (U : Finset V) (sub : U ⊆ Z) (x) (hx : x ∈ U) : 2 * (U.filter (A x)).card < (L x).card := by
+    have tot := total x
+    obtain ⟨q, tp, ⟨ql, small⟩ | ⟨ql, small⟩⟩ := zeroCut o ok top (mem_filter.mp (sub hx)).2
+    · let H := univ.filter fun y => A x y ∧ q < f y
+      let D := univ.filter fun i : Fin p => ∃ n, 1 ≤ n ∧ n ≤ q ∧ i.val = lab n
+      have dc : D.card ≤ q := by
+        have h := card_le_card_of_injOn (s := D) (t := (Finset.Icc 1 q).image lab) Fin.val
+          (fun i hi => by
+            obtain ⟨-, n, h1, h2, e⟩ := mem_filter.mp (mem_coe.mp hi)
+            exact mem_coe.mpr (mem_image.mpr ⟨n, Finset.mem_Icc.mpr ⟨h1, h2⟩, e.symm⟩)) Fin.val_injective.injOn
+        have h' := h.trans card_image_le
+        rwa [Nat.card_Icc, Nat.add_sub_cancel] at h'
+      have near : forbid x ⊆ D ∪ H.image label := by
+        intro i hi
+        obtain ⟨y, hy, rfl⟩ := mem_image.mp hi
+        obtain ⟨_, pos, adj⟩ := mem_filter.mp hy
+        by_cases le : f y ≤ q
+        · exact mem_union_left _ (mem_filter.mpr ⟨mem_univ _, f y, pos, le, rfl⟩)
+        · have edge := ((fromRel_adj _ _ _).mp adj).2.resolve_right fun e => le (tp y e)
+          exact mem_union_right _ (mem_image_of_mem _ (mem_filter.mpr ⟨mem_univ _, edge, by omega⟩))
+      have price := (card_le_card near).trans ((card_union_le _ _).trans (Nat.add_le_add dc card_image_le))
+      have zero (z) (hz : z ∈ U.filter (A x)) : f z = 0 := (mem_filter.mp (sub (mem_filter.mp hz).1)).2
+      have dis : Disjoint (U.filter (A x)) H := by
+        refine disjoint_left.mpr fun z hz zh => ?_
+        have := zero z hz
+        have := (mem_filter.mp zh).2.2
+        omega
+      have inside : U.filter (A x) ∪ H ⊆ supply A f q x := by
+        intro z hz
+        rcases mem_union.mp hz with h | h
+        · exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp h).2, .inl (zero z h)⟩
+        · exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp h).2.1, .inr (mem_filter.mp h).2.2⟩
+      have size := card_le_card inside
+      rw [card_union_of_disjoint dis] at size
+      omega
+    · have h1 : (forbid x).card ≤ ℓ+2 := by
+        have h := card_le_card_of_injOn (s := forbid x) (t := range (ℓ+2)) Fin.val
+          (fun i hi => by
+            obtain ⟨y, -, rfl⟩ := mem_image.mp (mem_coe.mp hi)
+            exact mem_coe.mpr (mem_range.mpr (labt _))) Fin.val_injective.injOn
+        rwa [card_range] at h
+      have h2 : (U.filter (A x)).card ≤ (outs A x).card :=
+        card_le_card fun z hz => mem_outs.mpr (mem_filter.mp hz).2
+      omega
+  have sparse (U : Finset V) (sub : U ⊆ Z) (ne : U.Nonempty) :
+      ∃ x ∈ U, (U.filter (G.Adj x)).card < (L x).card := by
+    by_contra! none
+    have strict := sum_lt_sum_of_nonempty ne (fun x hx => (count U sub x hx).trans_le (none x hx))
+    rw [← Finset.mul_sum] at strict
+    exact strict.ne (sum_degrees A o U).symm
+  obtain ⟨c, mem, diff⟩ := listColor G (show 0 < p by omega) L Z sparse
+  have positive (x) (hx : x ∉ Z) : 0 < f x :=
+    Nat.pos_of_ne_zero fun e => hx (mem_filter.mpr ⟨mem_univ _, e⟩)
+  have cross (x y) (hx : x ∈ Z) (hy : y ∉ Z) (adj : G.Adj x y) : c x ≠ label y := by
+    intro eq
+    exact (mem_sdiff.mp (mem x hx)).2 (mem_image.mpr
+      ⟨y, mem_filter.mpr ⟨mem_univ _, positive y hy, adj⟩, eq.symm⟩)
+  have adj {x y} (a : A x y) : G.Adj x y :=
+    (fromRel_adj _ _ _).mpr ⟨by rintro rfl; exact o _ _ a a, .inl a⟩
+  -- the ranked part
+  have ranked {x y} (a : A x y) (hx : 0 < f x) (hy : 0 < f y) : label x ≠ label y := by
+    intro eq
+    have ne := separate o π slack deg no ok top hℓ a hx
+    have eq : lab (f x) = lab (f y) := congrArg Fin.val eq
+    dsimp only [lab] at eq
+    split_ifs at eq with h1 h2 h2
+    · omega
+    · omega
+    · omega
+    have eq : f x % (ℓ+1) = f y % (ℓ+1) := by omega
+    by_cases high : ℓ+1 ≤ f y
+    · have h := (closed o hℓ π slack deg no ok _ y rfl high).2 x a
+      have h3 := Nat.sub_mod_eq_zero_of_mod_eq eq.symm
+      rw [Nat.mod_eq_of_lt (by omega)] at h3
+      omega
+    · have far : f y + (ℓ+1) ≤ f x := by
+        rw [Nat.mod_eq_of_lt (show f y < ℓ+1 by omega)] at eq
+        have h3 := Nat.div_add_mod (f x) (ℓ+1)
+        rcases Nat.eq_zero_or_pos (f x / (ℓ+1)) with h | h
+        · rw [h] at h3; omega
+        · have := Nat.mul_le_mul_left (ℓ+1) h
+          omega
+      obtain ⟨w, wy, hw⟩ := (ok y hy).1 (by omega)
+      have tip : d+ℓ-1 ≤ (outs A y).card := by
+        obtain ⟨q, qt, fee⟩ := (ok y hy).2.1 (by omega)
+        have h1 : (supply A f q y).card ≤ (outs A y).card :=
+          card_le_card fun z hz => mem_outs.mpr (mem_filter.mp hz).2.1
+        omega
+      have := (gate o hℓ π slack deg no ok (n := f x) (by omega) rfl
+        (fun z h _ => (closed o hℓ π slack deg no ok _ z rfl h).1) a (.inl (by omega)) tip).2 w wy
+      omega
+  refine ⟨fun x => if x ∈ Z then (c x).val else (label x).val, ?_, ?_⟩
+  · intro x _
+    dsimp only
+    split
+    · exact (c x).2
+    · exact (label x).2
+  · intro x _ y _ a
+    dsimp only
+    split_ifs with hx hy hy
+    · exact fun e => diff _ hx _ hy (adj a) (Fin.ext e)
+    · exact fun e => cross _ _ hx hy (adj a) (Fin.ext e)
+    · exact fun e => cross _ _ hy hx (adj a).symm (Fin.ext e.symm)
+    · exact fun e => ranked a (positive x hx) (positive y hy) (Fin.ext e)
+end free
+
+omit [Fintype V] in
+theorem tipRel (o : ∀ x y, A x y → ¬ A y x) (hℓ : 1 ≤ ℓ) (π : Fin b → Fin ℓ) (slack : Slack d π)
+    (S : Finset V) (high : ¬ Col A S (2*(ℓ+b+d+2) - 3)) :
+    Has A 1 d π (Fin.elim0 : Fin 0 → Fin ℓ) := by
+  obtain ⟨B, -, -, bad, deg⟩ := crit o high
+  let A' : B → B → Prop := fun x y => A x y
+  have move (P : V → Prop) : (univ.filter (fun y : B => P y)).card = (B.filter P).card := by
+    rw [← card_map (Function.Embedding.subtype _)]
+    congr 1
+    ext y
+    simp only [mem_map, mem_filter, mem_univ, true_and, Function.Embedding.subtype_apply]
+    constructor
+    · rintro ⟨z, hz, rfl⟩
+      exact ⟨z.2, hz⟩
+    · rintro ⟨yB, hy⟩
+      exact ⟨⟨y, yB⟩, hy, rfl⟩
+  by_contra no
+  have no' : ¬ Has A' 1 d π (Fin.elim0 : Fin 0 → Fin ℓ) := by
+    rintro ⟨f, fi, hf⟩
+    exact no ⟨fun x => f x, Subtype.val_injective.comp fi, hf⟩
+  obtain ⟨f, ok, top⟩ := peak A' ℓ b d
+  obtain ⟨c, lt, pr⟩ := paint (A := A') (fun x y => o x y) hℓ π slack (fun x => by
+    have h1 := move (A x)
+    have h2 := move (fun y => A y x)
+    have h3 := deg x x.2
+    change _ ≤ (univ.filter (fun y : B => A x y)).card + (univ.filter (fun y : B => A y x)).card
+    rw [h1, h2]
+    exact h3) no' ok top
+  refine bad ⟨fun x => if h : x ∈ B then c ⟨x, h⟩ else 0, ?_, ?_⟩
+  · intro x hx
+    simp only [hx, dif_pos]
+    exact lt _ (mem_univ _)
+  · intro x hx y hy a
+    simp only [hx, hy, dif_pos]
+    exact pr _ (mem_univ _) _ (mem_univ _) a
+
+open OMA.S_opg_oriented_trees_in_n_chromatic_digraphs
+
+theorem tipTree (hℓ : 1 ≤ ℓ) (π : Fin b → Fin ℓ) (slack : Slack d π) (V : Type) [Fintype V] (G : Digraph V)
+    (chi : ((2 * Fintype.card (Vert ℓ 1 b 0 d) - 2 : ℕ) : ℕ∞) ≤ (fromRel G.Adj).chromaticNumber) :
+    ContainsSubdigraph G (tree 1 d π (Fin.elim0 : Fin 0 → Fin ℓ)) := by
+  rw [size, show ℓ+1+1+b+0+d = ℓ+b+d+2 by omega] at chi
+  let n := Fintype.equivFin V
+  obtain ⟨A, hA⟩ : ∃ A : V → V → Prop, ∀ x y, A x y ↔ G.Adj x y ∧ x ≠ y ∧ (G.Adj y x → n x < n y) :=
+    ⟨_, fun _ _ => Iff.rfl⟩
+  have o : ∀ x y, A x y → ¬ A y x := by
+    intro x y h h'
+    obtain ⟨a, -, u⟩ := (hA _ _).mp h
+    obtain ⟨a', -, u'⟩ := (hA _ _).mp h'
+    exact lt_asymm (u a') (u' a)
+  have high : ¬ Col A univ (2*(ℓ+b+d+2) - 3) := by
+    rintro ⟨f, lt, pr⟩
+    have one : ∀ x y, x ≠ y → G.Adj x y → f x ≠ f y := by
+      intro x y ne a
+      by_cases back : G.Adj y x
+      · rcases lt_trichotomy (n x) (n y) with q | q | q
+        · exact pr x (mem_univ _) y (mem_univ _) ((hA _ _).mpr ⟨a, ne, fun _ => q⟩)
+        · exact (ne (n.injective q)).elim
+        · exact (pr y (mem_univ _) x (mem_univ _) ((hA _ _).mpr ⟨back, ne.symm, fun _ => q⟩)).symm
+      · exact pr x (mem_univ _) y (mem_univ _) ((hA _ _).mpr ⟨a, ne, fun h => (back h).elim⟩)
+    have col : (fromRel G.Adj).Colorable (2*(ℓ+b+d+2) - 3) :=
+      ⟨Coloring.mk (fun x => ⟨f x, lt x (mem_univ _)⟩) (by
+        intro x y a e
+        obtain ⟨ne, a⟩ := (fromRel_adj _ _ _).mp a
+        have e := congrArg Fin.val e
+        rcases a with a | a
+        · exact one x y ne a e
+        · exact one y x ne.symm a e.symm)⟩
+    have le := chi.trans (chromaticNumber_le_iff_colorable.mpr col)
+    have : 2*(ℓ+b+d+2) - 2 ≤ 2*(ℓ+b+d+2) - 3 := by exact_mod_cast le
+    omega
+  obtain ⟨f, inj, hf⟩ := tipRel o hℓ π slack univ high
+  exact ⟨f, inj, fun x y h => ((hA _ _).mp (hf x y h)).1⟩
+
+/-- Burr's bound, official definitions, for every copy `T` of the tree on `Fin k`. -/
+theorem tipFin (hℓ : 1 ≤ ℓ) (π : Fin b → Fin ℓ) (slack : Slack d π)
+    (k : ℕ) (T : Digraph (Fin k)) (φ : Vert ℓ 1 b 0 d ≃ Fin k)
+    (iso : ∀ x y, (tree 1 d π (Fin.elim0 : Fin 0 → Fin ℓ)).Adj x y ↔ T.Adj (φ x) (φ y)) :
+    k = ℓ+b+d+2 ∧ IsOrientedTree T ∧ ∀ (V : Type) [Fintype V] (G : Digraph V),
+      ((2 * k - 2 : ℕ) : ℕ∞) ≤ (fromRel G.Adj).chromaticNumber → ContainsSubdigraph G T := by
+  have hk : Fintype.card (Vert ℓ 1 b 0 d) = k := by simpa using Fintype.card_congr φ
+  refine ⟨by rw [← hk, size]; omega, ⟨?_, ?_⟩, ?_⟩
+  · intro x y h h'
+    rw [← φ.apply_symm_apply x, ← φ.apply_symm_apply y, ← iso] at h h'
+    exact asym π _ _ _ h h'
+  · have e : fromRel (tree 1 d π (Fin.elim0 : Fin 0 → Fin ℓ)).Adj ≃g fromRel T.Adj :=
+      { toEquiv := φ
+        map_rel_iff' := by
+          intro x y
+          simp only [fromRel_adj, iso, ne_eq, EmbeddingLike.apply_eq_iff_eq] }
+    exact e.isTree_iff.mp (isOrientedTree π _).2
+  · intro V _ G chi
+    rw [← hk] at chi
+    obtain ⟨f, inj, hf⟩ := tipTree hℓ π slack V G chi
+    refine ⟨f ∘ φ.symm, inj.comp φ.symm.injective, ?_⟩
+    intro x y h
+    apply hf
+    rw [iso]
+    simpa using h
+end CLBurrTip
+end
+
+/- Start of the extension by Rafael Jerônimo de Lima e Silva and Codex. -/
+
+section
+/-!
+## Increasing paths after the marked vertex
+
+Rafael Jerônimo de Lima e Silva with Codex. We use Claude's uncapped
+ranks from R28. A backward arc forces a path of unit increments.
+Consequently the high vertices that have no increasing continuation of
+length r need only r colours. The separate span condition in positivePaint
+is an explicit hypothesis, not a general embedding result.
+-/
+namespace BurrHeight
+open Finset SimpleGraph CLBurrTip CLBurrPath BurrFamilyTools.CLBurrThree
+open scoped Classical
+variable {V : Type} [Fintype V] {A : V → V → Prop} {f : V → ℕ}
+  {ℓ b d r : ℕ}
+
+def Step (A : V → V → Prop) (f : V → ℕ) (x y : V) : Prop :=
+  A x y ∧ f x + 1 = f y
+
+/-- Raising the whole forward closure by an arbitrary positive amount. -/
+theorem forcedPath (ok : Fea A ℓ b d f)
+    (top : ∀ g, Fea A ℓ b d g → ∑ x, g x ≤ ∑ x, f x)
+    {a c : V} (e : A a c) (lo : ℓ+1 < f c) (back : f c ≤ f a) :
+    Relation.ReflTransGen (Step A f) c a := by
+  by_contra na
+  let P y := Relation.ReflTransGen (Step A f) c y
+  have pc : P c := .refl
+  have reach (y) (hy : P y) : f c ≤ f y := by
+    induction hy with
+    | refl => exact le_rfl
+    | tail _ edge ih => have := edge.2; omega
+  let g y := if P y then f y + (f a + 1 - f c) else f y
+  have rise (y) : f y ≤ g y := by dsimp only [g]; split <;> omega
+  have nz (y) (hy : 0 < g y) : 0 < f y := by
+    by_cases py : P y
+    · exact (Nat.zero_lt_of_lt lo).trans_le (reach y py)
+    · rwa [show g y = f y from if_neg py] at hy
+  have up : Fea A ℓ b d g := by
+    intro y hy
+    obtain ⟨prior, cert, wide⟩ := ok y (nz y hy)
+    refine ⟨?_, ?_, ?_⟩
+    · intro big
+      by_cases py : P y
+      · rcases Relation.ReflTransGen.cases_tail py with eq | ⟨x, px, arc⟩
+        · subst y
+          exact ⟨a, e, by simp only [g, if_neg (show ¬ P a from na), if_pos pc]; omega⟩
+        · exact ⟨x, arc.1, by
+            simp only [g, if_pos (show P x from px), if_pos py]; have := arc.2; omega⟩
+      · have gy : g y = f y := if_neg py
+        obtain ⟨x, xy, eq⟩ := prior (by omega)
+        have px : ¬ P x := fun h => py (Relation.ReflTransGen.tail h ⟨xy, eq⟩)
+        exact ⟨x, xy, by rw [gy, show g x = f x from if_neg px, eq]⟩
+    · intro le
+      obtain ⟨q, qt, paid⟩ := cert ((rise y).trans le)
+      refine ⟨q, qt.trans_le (rise y), ?_⟩
+      have sub : supply A f q y ⊆ supply A g q y := by
+        intro z hz
+        obtain ⟨zv, edge, rest⟩ := mem_filter.mp hz
+        refine mem_filter.mpr ⟨zv, edge, ?_⟩
+        rcases rest with hz | hz
+        · exact .inl (Nat.eq_zero_of_not_pos fun h => (nz z h).ne' hz)
+        · exact .inr (hz.trans_le (rise z))
+      have := card_le_card sub
+      omega
+    · intro lt
+      by_cases py : P y
+      · exact wide (lo.trans_le (reach y py))
+      · exact wide (by rwa [show g y = f y from if_neg py] at lt)
+  have greater : ∑ y, f y < ∑ y, g y :=
+    sum_lt_sum (fun y _ => rise y) ⟨c, mem_univ _, by simp only [g, if_pos pc]; omega⟩
+  exact greater.not_ge (top g up)
+
+def Climb (A : V → V → Prop) (f : V → ℕ) : ℕ → V → Prop
+  | 0, _ => True
+  | j+1, x => ∃ y, A x y ∧ f x < f y ∧ Climb A f j y
+
+omit [Fintype V] in
+theorem shorten {x : V} {m n : ℕ} (h : Climb A f n x) (le : m ≤ n) : Climb A f m x := by
+  induction m generalizing x n with
+  | zero => trivial
+  | succ m ih =>
+    cases n with
+    | zero => omega
+    | succ n =>
+      obtain ⟨y,a,l,c⟩ := h
+      exact ⟨y,a,l,ih c (by omega)⟩
+
+omit [Fintype V] in
+theorem prepend {x y : V} (path : Relation.ReflTransGen (Step A f) x y) :
+    ∀ n, Climb A f n y → Climb A f (n + (f y - f x)) x := by
+  induction path with
+  | refl => simp
+  | @tail a b _ e ih =>
+    intro n h
+    have H := ih (n+1) ⟨b,e.1,by have := e.2; omega,h⟩
+    exact shorten H (by have := e.2; omega)
+
+/-- No condition on the input degrees or on the existence of the target tree. -/
+theorem shortPaint (o : ∀ x y, A x y → ¬ A y x) (ok : Fea A ℓ b d f)
+    (top : ∀ g, Fea A ℓ b d g → ∑ x, g x ≤ ∑ x, f x) (r : ℕ) :
+    Col A (univ.filter (fun x => ℓ+1 < f x ∧ ¬ Climb A f r x)) r := by
+  let h (x : V) := (range r).filter (fun n => Climb A f n x)
+  let c (x : V) := (h x).sup id
+  let S := univ.filter (fun x => ℓ+1 < f x ∧ ¬ Climb A f r x)
+  have exactH (x) (hx : x ∈ S) : c x < r ∧ Climb A f (c x) x := by
+    have pos : 0 < r := Nat.pos_of_ne_zero (by
+      intro eq; subst r; exact (mem_filter.mp hx).2.2 (by trivial))
+    have ne : (h x).Nonempty := ⟨0,mem_filter.mpr ⟨mem_range.mpr pos,by trivial⟩⟩
+    obtain ⟨n,hn,eq⟩ := Finset.exists_mem_eq_sup (h x) ne id
+    have := mem_filter.mp hn
+    dsimp only [c]
+    rw [eq]
+    exact ⟨mem_range.mp this.1,this.2⟩
+  have grow (x) (hx : x ∈ S) (n) (hn : Climb A f n x) : n ≤ c x := by
+    have lt : n < r := lt_of_not_ge fun ge => (mem_filter.mp hx).2.2 (shorten hn ge)
+    exact le_sup (f := id) (show n ∈ h x from mem_filter.mpr ⟨mem_range.mpr lt,hn⟩)
+  refine ⟨c,fun x hx => (exactH x hx).1,?_⟩
+  intro x hx y hy a eq
+  by_cases lt : f x < f y
+  · have := grow x hx (c y+1) ⟨y,a,lt,(exactH y hy).2⟩
+    omega
+  · have p := forcedPath ok top a (mem_filter.mp hy).2.1 (le_of_not_gt lt)
+    have strict : f y < f x := by
+      have : y = x ∨ f y < f x := by
+        clear eq hx hy a lt
+        induction p with
+        | refl => exact .inl rfl
+        | tail _ e ih => right; have := e.2; rcases ih with rfl|h <;> omega
+      exact this.resolve_left (by rintro rfl; exact o _ _ a a)
+    have := grow y hy _ (prepend p _ (exactH x hx).2)
+    omega
+
+/-- The colours of low ranks are preserved, so the first case of zeroCut
+still forbids at most q colours from ranks one through q. -/
+theorem positivePaint (o : ∀ x y, A x y → ¬ A y x) (ok : Fea A ℓ b d f)
+    (top : ∀ g, Fea A ℓ b d g → ∑ x, g x ≤ ∑ x, f x)
+    (low : ∀ x y, A x y → 0 < f x → f x ≤ ℓ+1 → f x ≠ f y)
+    (span : ∀ x y, A x y → ℓ+1 < f x → ℓ+1 < f y → Climb A f r x → Climb A f r y →
+      f x ≠ f y ∧ f x ≤ f y + r ∧ f y ≤ f x + (ℓ+1)) :
+    ∃ c : V → ℕ, (∀ x, 0 < f x → c x < ℓ+1 + (max (ℓ+1) r + 1) + r) ∧
+      (∀ x, 0 < f x → f x ≤ ℓ+1 → c x = f x - 1) ∧
+      ∀ x y, A x y → 0 < f x → 0 < f y → c x ≠ c y := by
+  let m := max (ℓ+1) r + 1
+  have mt : ℓ+1 < m := Nat.lt_succ_of_le (le_max_left _ _)
+  have mr : r < m := Nat.lt_succ_of_le (le_max_right _ _)
+  obtain ⟨a,al,ap⟩ := shortPaint o ok top r
+  let c (x : V) := if f x ≤ ℓ+1 then f x - 1 else if Climb A f r x then
+    ℓ+1 + f x % m else ℓ+1 + m + a x
+  have mc (x) : f x % m < m := Nat.mod_lt _ (by omega)
+  refine ⟨c,?_,fun x _ hx => if_pos hx,?_⟩
+  · intro x pos
+    change c x < ℓ+1 + m + r
+    have := mc x
+    dsimp only [c]
+    split_ifs with h u
+    · omega
+    · omega
+    · have := al x (mem_filter.mpr ⟨mem_univ _,by omega,u⟩)
+      omega
+  · intro x y e xp yp equ
+    have mx := mc x
+    have my := mc y
+    dsimp only [c] at equ
+    by_cases lx : f x ≤ ℓ+1
+    · rw [if_pos lx] at equ
+      by_cases ly : f y ≤ ℓ+1
+      · rw [if_pos ly] at equ
+        exact low x y e xp lx (by omega)
+      · rw [if_neg ly] at equ; split at equ <;> omega
+    · rw [if_neg lx] at equ
+      by_cases ly : f y ≤ ℓ+1
+      · rw [if_pos ly] at equ; split at equ <;> omega
+      rw [if_neg ly] at equ
+      split_ifs at equ with u v v
+      · obtain ⟨ne,le,ge⟩ := span x y e (by omega) (by omega) u v
+        have eq : f x % m = f y % m := by omega
+        have h1 := Nat.sub_mod_eq_zero_of_mod_eq eq
+        have h2 := Nat.sub_mod_eq_zero_of_mod_eq eq.symm
+        rw [Nat.mod_eq_of_lt (by omega)] at h1 h2
+        omega
+      · omega
+      · omega
+      · exact ap x (mem_filter.mpr ⟨mem_univ _,by omega,u⟩) y
+          (mem_filter.mpr ⟨mem_univ _,by omega,v⟩) e (by omega)
+
+/-- Same positive rank is impossible if the last certified level meets
+the relaxed degree requirement. Adapted from CLBurrTip.separate. -/
+theorem splitLevels (o : ∀ x y, A x y → ¬ A y x) (ok : Fea A ℓ b d f)
+    (top : ∀ g, Fea A ℓ b d g → ∑ x, g x ≤ ∑ x, f x)
+    (budget : ℓ ≤ 2*b+4) {a c : V} (e : A a c) (pos : 0 < f a) : f a ≠ f c := by
+  intro same
+  let R := fun x y => A x y ∧ f x + 1 = f y
+  let P y := Relation.ReflTransGen R c y
+  have reach (y) (hy : P y) : c = y ∨ f c < f y := by
+    induction hy with
+    | refl => exact .inl rfl
+    | @tail y z _ edge ih =>
+      have eq : f y + 1 = f z := edge.2
+      right
+      rcases ih with rfl | lt <;> omega
+  have pa : ¬ P a := by
+    intro h
+    rcases reach a h with rfl | lt
+    · exact o _ _ e e
+    · omega
+  let g y := if P y then f y + 1 else f y
+  have rise (y) : f y ≤ g y := by dsimp only [g]; split <;> omega
+  have zero (y) (hy : 0 < g y) : 0 < f y := by
+    by_cases py : P y
+    · rcases reach y py with rfl | lt <;> omega
+    · rwa [show g y = f y from if_neg py] at hy
+  have up : Fea A ℓ b d g := by
+    intro y hy
+    obtain ⟨prior, cert, wide⟩ := ok y (zero y hy)
+    refine ⟨?_, ?_, ?_⟩
+    · intro big
+      by_cases py : P y
+      · rcases Relation.ReflTransGen.cases_tail py with eq | ⟨x, px, arc⟩
+        · subst y
+          exact ⟨a, e, by simp only [g, if_neg pa, if_pos py, same]⟩
+        · exact ⟨x, arc.1, by simp only [g, if_pos (show P x from px), if_pos py, arc.2]⟩
+      · have gy : g y = f y := if_neg py
+        obtain ⟨x, xy, eq⟩ := prior (by omega)
+        have px : ¬ P x := fun h => py (Relation.ReflTransGen.tail h ⟨xy, eq⟩)
+        exact ⟨x, xy, by rw [gy, show g x = f x from if_neg px, eq]⟩
+    · intro le
+      obtain ⟨q, qt, paid⟩ := cert ((rise y).trans le)
+      refine ⟨q, qt.trans_le (rise y), ?_⟩
+      have sub : supply A f q y ⊆ supply A g q y := by
+        intro z hz
+        obtain ⟨zv, edge, rest⟩ := mem_filter.mp hz
+        refine mem_filter.mpr ⟨zv, edge, ?_⟩
+        rcases rest with hz | hz
+        · exact .inl (Nat.eq_zero_of_not_pos fun h => (zero z h).ne' hz)
+        · exact .inr (hz.trans_le (rise z))
+      have := card_le_card sub
+      omega
+    · intro lt
+      by_cases h : ℓ+1 ≤ f y
+      · by_cases h' : ℓ+1 < f y
+        · exact wide h'
+        obtain ⟨q,hq,fee⟩ := cert (by omega)
+        have : (supply A f q y).card ≤ (outs A y).card :=
+          card_le_card fun _ z => mem_outs.mpr (mem_filter.mp z).2.1
+        omega
+      · have : g y ≤ f y + 1 := by dsimp only [g]; split <;> omega
+        omega
+  have greater : ∑ y, f y < ∑ y, g y :=
+    sum_lt_sum (fun y _ => rise y) ⟨c, mem_univ _, by simp [g, show P c from Relation.ReflTransGen.refl]⟩
+  exact greater.not_ge (top g up)
+
+/-- Conditional colouring for an interior mark. Only arcs between high
+vertices admitting increasing continuations need a span bound.
+This extends Claude's zero-rank list argument in CLBurrTip.paint. -/
+theorem spanPaint (o : ∀ x y, A x y → ¬ A y x) (ok : Fea A ℓ b d f)
+    (top : ∀ g, Fea A ℓ b d g → ∑ x, g x ≤ ∑ x, f x)
+    (nontrivial : 2 ≤ ℓ + d)
+    (budget : ℓ+1 + (max (ℓ+1) r + 1) + r ≤ 2*b+4)
+    (span : ∀ x y, A x y → ℓ+1 < f x → ℓ+1 < f y → Climb A f r x → Climb A f r y →
+      f x ≤ f y + r ∧ f y ≤ f x + (ℓ+1)) :
+    Col A univ (2*(ℓ+b+d+2) - 3) := by
+  set p := 2*(ℓ+b+d+2) - 3 with hp
+  set P := ℓ+1 + (max (ℓ+1) r + 1) + r with hP
+  have sep := @splitLevels V _ A f ℓ b d o ok top (by omega)
+  obtain ⟨lab,lt,cheap,adjacent⟩ := positivePaint (r := r) o ok top
+    (fun _ _ e pos _ => sep e pos)
+    (fun _ _ e h h' l l' => ⟨sep e (by omega),span _ _ e h h' l l'⟩)
+  let G := fromRel A
+  let Z := univ.filter fun x => f x = 0
+  have labt (x : V) : (if 0 < f x then lab x else 0) < P := by
+    split
+    · exact lt x (by assumption)
+    · omega
+  have pm : P ≤ p := by omega
+  let label (x : V) : Fin p := ⟨if 0 < f x then lab x else 0,(labt x).trans_le pm⟩
+  have ranked {x y} (a : A x y) (hx : 0 < f x) (hy : 0 < f y) : label x ≠ label y := by
+    intro eq
+    have h := congrArg Fin.val eq
+    exact adjacent x y a hx hy (by simpa only [label, if_pos hx, if_pos hy] using h)
+  let forbid (x : V) := (univ.filter fun y => 0 < f y ∧ G.Adj x y).image label
+  let L (x : V) := univ \ forbid x
+  have total (x) : (L x).card + (forbid x).card = p := by
+    simpa only [L, card_univ, Fintype.card_fin] using card_sdiff_add_card_eq_card (subset_univ (forbid x))
+  have count (U : Finset V) (sub : U ⊆ Z) (x) (hx : x ∈ U) : 2 * (U.filter (A x)).card < (L x).card := by
+    have tot := total x
+    obtain ⟨q, tp, ⟨ql, small⟩ | ⟨ql, small⟩⟩ := CLBurrTip.zeroCut o ok top (mem_filter.mp (sub hx)).2
+    · let H := univ.filter fun y => A x y ∧ q < f y
+      let D := univ.filter fun i : Fin p => i.val < q
+      have dc : D.card ≤ q := by
+        have h := card_le_card_of_injOn (s := D) (t := range q) Fin.val
+          (fun _ hi => mem_range.mpr (mem_filter.mp hi).2) Fin.val_injective.injOn
+        rwa [card_range] at h
+      have near : forbid x ⊆ D ∪ H.image label := by
+        intro i hi
+        obtain ⟨y, hy, rfl⟩ := mem_image.mp hi
+        obtain ⟨_, pos, adj⟩ := mem_filter.mp hy
+        by_cases le : f y ≤ q
+        · refine mem_union_left _ (mem_filter.mpr ⟨mem_univ _, ?_⟩)
+          change (if 0 < f y then lab y else 0) < q
+          rw [if_pos pos, cheap y pos (by omega)]
+          omega
+        · have edge := ((fromRel_adj _ _ _).mp adj).2.resolve_right fun e => le (tp y e)
+          exact mem_union_right _ (mem_image_of_mem _ (mem_filter.mpr ⟨mem_univ _, edge, by omega⟩))
+      have price := (card_le_card near).trans ((card_union_le _ _).trans (Nat.add_le_add dc card_image_le))
+      have zero (z) (hz : z ∈ U.filter (A x)) : f z = 0 := (mem_filter.mp (sub (mem_filter.mp hz).1)).2
+      have dis : Disjoint (U.filter (A x)) H := by
+        refine disjoint_left.mpr fun z hz zh => ?_
+        have := zero z hz
+        have := (mem_filter.mp zh).2.2
+        omega
+      have inside : U.filter (A x) ∪ H ⊆ supply A f q x := by
+        intro z hz
+        rcases mem_union.mp hz with h | h
+        · exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp h).2, .inl (zero z h)⟩
+        · exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp h).2.1, .inr (mem_filter.mp h).2.2⟩
+      have size := card_le_card inside
+      rw [card_union_of_disjoint dis] at size
+      omega
+    · have h1 : (forbid x).card ≤ P := by
+        have h := card_le_card_of_injOn (s := forbid x) (t := range (P)) Fin.val
+          (fun i hi => by
+            obtain ⟨y, -, rfl⟩ := mem_image.mp (mem_coe.mp hi)
+            exact mem_coe.mpr (mem_range.mpr (labt _))) Fin.val_injective.injOn
+        rwa [card_range] at h
+      have h2 : (U.filter (A x)).card ≤ (outs A x).card :=
+        card_le_card fun z hz => mem_outs.mpr (mem_filter.mp hz).2
+      omega
+  have sparse (U : Finset V) (sub : U ⊆ Z) (ne : U.Nonempty) :
+      ∃ x ∈ U, (U.filter (G.Adj x)).card < (L x).card := by
+    by_contra! none
+    have strict := sum_lt_sum_of_nonempty ne (fun x hx => (count U sub x hx).trans_le (none x hx))
+    rw [← Finset.mul_sum] at strict
+    exact strict.ne (sum_degrees A o U).symm
+  obtain ⟨c, mem, diff⟩ := listColor G (show 0 < p by omega) L Z sparse
+  have positive (x) (hx : x ∉ Z) : 0 < f x :=
+    Nat.pos_of_ne_zero fun e => hx (mem_filter.mpr ⟨mem_univ _, e⟩)
+  have cross (x y) (hx : x ∈ Z) (hy : y ∉ Z) (adj : G.Adj x y) : c x ≠ label y := by
+    intro eq
+    exact (mem_sdiff.mp (mem x hx)).2 (mem_image.mpr
+      ⟨y, mem_filter.mpr ⟨mem_univ _, positive y hy, adj⟩, eq.symm⟩)
+  have adj {x y} (a : A x y) : G.Adj x y :=
+    (fromRel_adj _ _ _).mpr ⟨by rintro rfl; exact o _ _ a a, .inl a⟩
+  refine ⟨fun x => if x ∈ Z then (c x).val else (label x).val, ?_, ?_⟩
+  · intro x _
+    dsimp only
+    split
+    · exact (c x).2
+    · exact (label x).2
+  · intro x _ y _ a
+    dsimp only
+    split_ifs with hx hy hy
+    · exact fun e => diff _ hx _ hy (adj a) (Fin.ext e)
+    · exact fun e => cross _ _ hx hy (adj a) (Fin.ext e)
+    · exact fun e => cross _ _ hy hx (adj a).symm (Fin.ext e.symm)
+    · exact fun e => ranked a (positive x hx) (positive y hy) (Fin.ext e)
+end BurrHeight
+end
+
+section
+/-!
+A graded version of B490–B491, by Rafael Jerônimo de Lima e Silva
+with Codex. Claude's R28 half-rank saving applies at every level in
+the bounded variant. The list proof and the path extraction follow
+CLBurrPath, using the same listColor and sum_degrees credit as there.
+-/
+namespace BurrHalfPath
+open Finset SimpleGraph CLBurrPath
+open scoped Classical
+variable {V : Type} [Fintype V] {A : V → V → Prop} {k c : ℕ}
+
+def StrongRanks (A : V → V → Prop) (k : ℕ) (f : V → ℕ) :=
+  ∀ x, 0 < f x →
+    (1 < f x → ∃ y, A y x ∧ f y + 1 = f x) ∧
+    ∃ q < f x, k + q/2 ≤ (supply A f q x).card + q + 1
+
+def Maximum (A : V → V → Prop) (k : ℕ) (f : V → ℕ) :=
+  StrongRanks A k f ∧ ∀ g : V → ℕ, (∀ x, g x ≤ k) → StrongRanks A k g →
+    (∑ x, g x) ≤ ∑ x, f x
+
+lemma chooseMaximum (A : V → V → Prop) (k : ℕ) :
+    ∃ f, Maximum A k f := by
+  let S := univ.filter fun g : V → Fin (k+1) => StrongRanks A k (fun x => (g x).val)
+  have start : (fun _ => (0 : Fin (k+1))) ∈ S := by
+    refine mem_filter.mpr ⟨mem_univ _,?_⟩
+    simp [StrongRanks]
+  obtain ⟨g,hg,top⟩ := S.exists_max_image (fun u => ∑ x, (u x).val) ⟨_,start⟩
+  refine ⟨fun x => (g x).val,(mem_filter.mp hg).2,?_⟩
+  intro f bound ok
+  exact top (fun x => ⟨f x,Nat.lt_succ_of_le (bound x)⟩)
+    (mem_filter.mpr ⟨mem_univ _,ok⟩)
+
+variable {f : V → ℕ}
+
+/- Raise a vertex and all its tight successors. No positive certificate
+   is lost, since no new vertex leaves rank zero. -/
+lemma separateRanks (ori : ∀ x y, A x y → ¬ A y x)
+    (peak : Maximum A k f) (low : ∀ x, f x < k) {a b : V}
+    (e : A a b) (pos : 0 < f a) : f a ≠ f b := by
+  intro same
+  let R := fun x y => A x y ∧ f x + 1 = f y
+  let P y := Relation.ReflTransGen R b y
+  have reach (y) (hy : P y) : b=y ∨ f b < f y := by
+    induction hy with
+    | refl => exact .inl rfl
+    | @tail y z _ edge ih =>
+      have eq : f y + 1 = f z := edge.2
+      right
+      rcases ih with rfl|lt <;> omega
+  have pa : ¬P a := by
+    intro h
+    rcases reach a h with rfl|lt
+    · exact ori _ _ e e
+    omega
+  let g y := if P y then f y + 1 else f y
+  have rise (y) : f y ≤ g y := by unfold g; split <;> omega
+  have zero (y) (hy : 0 < g y) : 0 < f y := by
+    by_cases py : P y
+    · rcases reach y py with rfl|lt <;> omega
+    rwa [show g y=f y from if_neg py] at hy
+  have up : StrongRanks A k g := by
+    intro y hy
+    obtain ⟨prior,q,qt,paid⟩ := peak.1 y (zero y hy)
+    constructor
+    · intro big
+      by_cases py : P y
+      · rcases Relation.ReflTransGen.cases_tail py with eq|⟨x,px,arc⟩
+        · subst y
+          exact ⟨a,e,by simp only [g,if_neg pa,if_pos py,same]⟩
+        exact ⟨x,arc.1,by simp only [g,if_pos (show P x from px),if_pos py,arc.2]⟩
+      have gy : g y=f y := if_neg py
+      obtain ⟨x,xy,eq⟩ := prior (by omega)
+      have px : ¬P x := fun h => py (Relation.ReflTransGen.tail h ⟨xy,eq⟩)
+      exact ⟨x,xy,by rw [gy,show g x=f x from if_neg px,eq]⟩
+    refine ⟨q,qt.trans_le (rise y),?_⟩
+    have sub : supply A f q y ⊆ supply A g q y := by
+      intro z hz
+      obtain ⟨zv,edge,rest⟩ := mem_filter.mp hz
+      refine mem_filter.mpr ⟨zv,edge,?_⟩
+      rcases rest with hz|hz
+      · exact .inl (Nat.eq_zero_of_not_pos fun h => (zero z h).ne' hz)
+      exact .inr (hz.trans_le (rise z))
+    have := card_le_card sub
+    omega
+  have greater : (∑ y, f y) < ∑ y, g y := by
+    apply sum_lt_sum (fun y _ => rise y)
+    exact ⟨b,mem_univ _,by simp [g,show P b from Relation.ReflTransGen.refl]⟩
+  exact greater.not_ge (peak.2 g (by intro y;have := low y;unfold g;split <;> omega) up)
+
+lemma zeroCut (ori : ∀ x y, A x y → ¬ A y x)
+    (peak : Maximum A k f) (low : ∀ x, f x < k) (x : V) (zero : f x=0) :
+    ∃ q, (∀ y, A y x → f y ≤ q) ∧ (supply A f q x).card + q + 1 < k + q/2 := by
+  let S := insert x (univ.filter fun y => A y x)
+  obtain ⟨a,ha,top⟩ := S.exists_max_image f ⟨x,mem_insert_self _ _⟩
+  have upper (y) (h : A y x) : f y ≤ f a :=
+    top y (mem_insert_of_mem (mem_filter.mpr ⟨mem_univ _,h⟩))
+  refine ⟨f a,upper,?_⟩
+  by_contra! enough
+  let g y := if y=x then f a+1 else f y
+  have gx : g x=f a+1 := if_pos rfl
+  have stay (y) (h : y≠x) : g y=f y := if_neg h
+  have rise (y) : f y ≤ g y := by
+    by_cases h : y=x
+    · subst y;omega
+    rw [stay y h]
+  have up : StrongRanks A k g := by
+    intro y hy
+    by_cases eq : y=x
+    · subst y
+      constructor
+      · intro big
+        have ne : a≠x := by intro h;rw [h] at gx;omega
+        exact ⟨a,(mem_filter.mp ((mem_insert.mp ha).resolve_left ne)).2,by rw [stay a ne,gx]⟩
+      refine ⟨f a,by omega,?_⟩
+      have sub : supply A f (f a) x ⊆ supply A g (f a) x := by
+        intro z hz
+        obtain ⟨zv,edge,rest⟩ := mem_filter.mp hz
+        have ne : z≠x := by rintro rfl;exact ori _ _ edge edge
+        exact mem_filter.mpr ⟨zv,edge,by rw [stay z ne];exact rest⟩
+      have := card_le_card sub
+      omega
+    rw [stay y eq] at hy ⊢
+    obtain ⟨pre,q,qt,paid⟩ := peak.1 y hy
+    constructor
+    · intro high
+      obtain ⟨z,e,pz⟩ := pre high
+      have ne : z≠x := by rintro rfl;omega
+      exact ⟨z,e,by rw [stay z ne,pz]⟩
+    refine ⟨q,qt,?_⟩
+    have sub : supply A f q y ⊆ supply A g q y := by
+      intro z hz
+      obtain ⟨zv,edge,rest⟩ := mem_filter.mp hz
+      refine mem_filter.mpr ⟨zv,edge,?_⟩
+      by_cases ne : z=x
+      · subst z;have := upper y edge;omega
+      rw [stay z ne];exact rest
+    have := card_le_card sub
+    omega
+  have greater : (∑ y, f y) < ∑ y, g y :=
+    sum_lt_sum (fun y _ => rise y) ⟨x,mem_univ _,by omega⟩
+  exact greater.not_ge (peak.2 g (by
+    intro y;have := low y;have := low a;unfold g;split <;> omega) up)
+
+/- Zero vertices use lists avoiding the colors of their ranked neighbors.
+   The first q colors cost q in total. Any additional forbidden color
+   comes from an outgoing edge already included in the supply. -/
+set_option maxHeartbeats 1000000 in
+lemma reachesTop (ori : ∀ x y, A x y → ¬ A y x) (hk : 2 ≤ k)
+    (chi : ((2*k-2 : ℕ) : ℕ∞) ≤ (fromRel A).chromaticNumber)
+    (peak : Maximum A k f) : ∃ x, k ≤ f x := by
+  by_contra! low
+  let p := 2*k-3
+  let G := fromRel A
+  let B := univ.filter fun x => f x=0
+  let label (x : V) : Fin p := ⟨f x-1,by have := low x;unfold p;omega⟩
+  let forbid (x : V) := (univ.filter fun y => 0 < f y ∧ G.Adj x y).image label
+  let L (x : V) := univ \ forbid x
+  have count (U : Finset V) (sub : U ⊆ B) (x) (hx : x∈U) :
+      2*(U.filter (A x)).card < (L x).card := by
+    obtain ⟨q,top,small⟩ := zeroCut ori peak low x (mem_filter.mp (sub hx)).2
+    let H := univ.filter fun y => A x y ∧ q < f y
+    let D := univ.filter fun i : Fin p => i.val < q
+    have d : D.card ≤ q := by
+      have h := card_le_card_of_injOn (s:=D) (t:=range q) Fin.val
+        (fun _ hi => mem_range.mpr (mem_filter.mp hi).2) Fin.val_injective.injOn
+      rwa [card_range] at h
+    have near : forbid x ⊆ D ∪ H.image label := by
+      intro i hi
+      obtain ⟨y,hy,rfl⟩ := mem_image.mp hi
+      obtain ⟨_,pos,adj⟩ := mem_filter.mp hy
+      by_cases le : f y ≤ q
+      · exact mem_union_left _ (mem_filter.mpr ⟨mem_univ _,by change f y-1 < q;omega⟩)
+      have edge := ((fromRel_adj _ _ _).mp adj).2.resolve_right fun e => le (top y e)
+      exact mem_union_right _ (mem_image_of_mem _ (mem_filter.mpr ⟨mem_univ _,edge,by omega⟩))
+    have price := (card_le_card near).trans
+      ((card_union_le _ _).trans (Nat.add_le_add d card_image_le))
+    have zero (z) (hz : z∈U.filter (A x)) : f z=0 :=
+      (mem_filter.mp (sub (mem_filter.mp hz).1)).2
+    have dis : Disjoint (U.filter (A x)) H := by
+      refine disjoint_left.mpr ?_
+      intro z hz zh
+      have := zero z hz
+      have := (mem_filter.mp zh).2.2
+      omega
+    have inside : U.filter (A x) ∪ H ⊆ supply A f q x := by
+      intro z hz
+      rcases mem_union.mp hz with h|h
+      · exact mem_filter.mpr ⟨mem_univ _,(mem_filter.mp h).2,.inl (zero z h)⟩
+      exact mem_filter.mpr ⟨mem_univ _,(mem_filter.mp h).2.1,.inr (mem_filter.mp h).2.2⟩
+    have size := card_le_card inside
+    rw [card_union_of_disjoint dis] at size
+    have total : (L x).card+(forbid x).card=p := by
+      simpa only [L,card_univ,Fintype.card_fin] using card_sdiff_add_card_eq_card (subset_univ (forbid x))
+    unfold p at total
+    omega
+  have sparse (U : Finset V) (sub : U ⊆ B) (ne : U.Nonempty) :
+      ∃ x∈U, (U.filter (G.Adj x)).card < (L x).card := by
+    by_contra! none
+    have strict := sum_lt_sum_of_nonempty ne (fun x hx => (count U sub x hx).trans_le (none x hx))
+    rw [← Finset.mul_sum] at strict
+    exact strict.ne (sum_degrees A ori U).symm
+  obtain ⟨paint,mem,diff⟩ :=
+    listColor G
+      (show 0 < p by unfold p;omega) L B sparse
+  let color x := if x∈B then paint x else label x
+  have positive (x) (hx : x∉B) : 0 < f x :=
+    Nat.pos_of_ne_zero fun e => hx (mem_filter.mpr ⟨mem_univ _,e⟩)
+  have cross (x y) (hx : x∈B) (hy : y∉B) (adj : G.Adj x y) : paint x ≠ label y := by
+    intro eq
+    exact (mem_sdiff.mp (mem x hx)).2 (mem_image.mpr
+      ⟨y,mem_filter.mpr ⟨mem_univ _,positive y hy,adj⟩,eq.symm⟩)
+  have proper {x y} (adj : G.Adj x y) : color x ≠ color y := by
+    unfold color
+    split_ifs with hx hy hy
+    · exact diff _ hx _ hy adj
+    · exact cross _ _ hx hy adj
+    · exact (cross _ _ hy hx adj.symm).symm
+    intro eq
+    have same : f x-1=f y-1 := congrArg Fin.val eq
+    have xp := positive x hx
+    have yp := positive y hy
+    rcases ((fromRel_adj _ _ _).mp adj).2 with e|e
+    · exact separateRanks ori peak low e xp (by omega)
+    exact separateRanks ori peak low e yp (by omega)
+  have col : G.Colorable p := ⟨Coloring.mk color proper⟩
+  have le := chi.trans (chromaticNumber_le_iff_colorable.mpr col)
+  have : 2*k-2 ≤ p := by exact_mod_cast le
+  unfold p at this
+  omega
+
+theorem gradedPath (ori : ∀ x y, A x y → ¬ A y x) (hk : 2 ≤ k)
+    (chi : ((2*k-2 : ℕ) : ℕ∞) ≤ (fromRel A).chromaticNumber) (ck : c ≤ k) :
+    ∃ p : ℕ → V, Set.InjOn p (range c : Set ℕ) ∧
+      (∀ i, i+1 < c → A (p i) (p (i+1))) ∧
+      ∀ i, i < c →
+        k ≤ (univ.filter (A (p i))).card + 1 + (i+1)/2 ∧
+        ∃ q ≤ i, k + q/2 ≤ (univ.filter (A (p i))).card + q + 1 ∧
+          k + q/2 ≤ (univ.filter fun z => z ∉ (range c).image p ∧ A (p i) z).card + c := by
+  obtain ⟨f,peak⟩ := chooseMaximum A k
+  obtain ⟨x,large⟩ := reachesTop ori hk chi peak
+  have weak : Feasible A k f := by
+    intro z hz
+    obtain ⟨u,q,h,a⟩ := peak.1 z hz
+    exact ⟨u,q,h,by omega⟩
+  obtain ⟨p,_,rank,step⟩ := traceRanks weak (f x-1) x (by omega)
+  have lab (i) (hi : i < c) : f (p i) = i+1 := rank _ (by omega)
+  refine ⟨p,?_,fun i hi => step _ (by omega),?_⟩
+  · intro i hi j hj eq
+    have same := congrArg f eq
+    rw [lab i (mem_range.mp hi), lab j (mem_range.mp hj)] at same
+    omega
+  intro i hi
+  have ri := lab i hi
+  obtain ⟨q,qt,fee⟩ := (peak.1 (p i) (by omega)).2
+  let W := univ.filter fun z => z ∉ (range c).image p ∧ A (p i) z
+  let I := (range c \ range q).erase i
+  have size : I.card + q + 1 = c := by
+    have ci : i ∈ range c \ range q := mem_sdiff.mpr ⟨mem_range.mpr hi,by simp;omega⟩
+    have := card_sdiff_add_card_eq_card (range_mono (show q ≤ c by omega))
+    rw [card_range,card_range] at this
+    have := card_erase_add_one ci
+    unfold I
+    omega
+  have sub : supply A f q (p i) ⊆ W ∪ I.image p := by
+    intro z hz
+    obtain ⟨zv,edge,ok⟩ := mem_filter.mp hz
+    by_cases used : z ∈ (range c).image p
+    · obtain ⟨j,hj,rfl⟩ := mem_image.mp used
+      have := lab j (mem_range.mp hj)
+      have ne : j ≠ i := by rintro rfl;exact ori _ _ edge edge
+      exact mem_union_right _ (mem_image_of_mem _ (mem_erase.mpr
+        ⟨ne,mem_sdiff.mpr ⟨hj,fun h => by have := mem_range.mp h;omega⟩⟩))
+    exact mem_union_left _ (mem_filter.mpr ⟨zv,used,edge⟩)
+  have upper := (card_le_card sub).trans ((card_union_le _ _).trans (Nat.add_le_add_left card_image_le _))
+  have deg : (supply A f q (p i)).card ≤ (univ.filter (A (p i))).card :=
+    card_le_card fun _ h => mem_filter.mpr ⟨mem_univ _,(mem_filter.mp h).2.1⟩
+  refine ⟨by omega,q,by omega,by omega,?_⟩
+  change k + q/2 ≤ W.card + c
+  omega
+
+
+end BurrHalfPath
+end
