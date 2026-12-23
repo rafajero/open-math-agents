@@ -4375,3 +4375,375 @@ theorem midFinCore (hℓ : 1 ≤ ℓ) (hg : 1 ≤ g) (π : Fin b → Fin ℓ) (�
 end CLBurrMid
 
 end
+
+/- OB05. Balanced closure and terminal-first reservation, Rafael with Codex. -/
+section
+open BurrFamilyTools
+namespace CLBurrFam
+open Finset SimpleGraph CLBurrThree
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {B H : Finset V} {ℓ c b : ℕ}
+
+theorem balancedEnds (irr : ∀ x, ¬ A x x) {s : ℕ} (hℓ : 1 ≤ ℓ) (sub : H ⊆ B)
+    (rich : ∀ x ∈ H, ℓ + s ≤ (B.filter (A x)).card)
+    (bad : ∀ P, Path A H ℓ P → ∃ E : Finset V, E.card ≤ s ∧
+      ∀ e ∈ B, A (P (ℓ-1)) e → (∀ i < ℓ, P i ≠ e) → e ∉ E →
+       e ∈ H ∧ (B.filter (fun y => A y e)).card + s ≤ (B.filter (A e)).card)
+    (finish : ∀ P, Path A H ℓ P →
+      (∀ i < ℓ, (B.filter (A (P i))).card ≤ (B.filter (fun y => A y (P i))).card + s) → False) :
+    ¬ ∃ P, Path A H ℓ P := by
+  intro ex
+  let L := fun (P : ℕ → V) (e : V) =>
+    e ∈ B ∧ A (P (ℓ-1)) e ∧ (∀ i < ℓ, P i ≠ e) ∧ e ∈ H ∧
+    (B.filter (fun y => A y e)).card + s ≤ (B.filter (A e)).card
+  let ends := fun U : Finset V => B.filter (fun e => ∃ P, Path A U ℓ P ∧ L P e)
+  have mono : ∀ {U U' : Finset V}, U ⊆ U' → ends U ⊆ ends U' := by
+    intro U U' h e he
+    obtain ⟨m,P,p,z⟩ := mem_filter.mp he
+    exact mem_filter.mpr ⟨m,P,⟨p.1,fun i hi => h (p.2.1 i hi),p.2.2⟩,z⟩
+  obtain ⟨U, hu, mini⟩ := exists_min_image
+    (H.powerset.filter (fun U => (∃ P, Path A U ℓ P) ∧ ends U ⊆ U)) card
+    ⟨H,mem_filter.mpr ⟨mem_powerset_self _,ex,by
+      intro e he
+      obtain ⟨_,_,_,z⟩ := mem_filter.mp he
+      exact z.2.2.2.1⟩⟩
+  obtain ⟨uh,⟨P,p⟩,cl⟩ := mem_filter.mp hu
+  rw [mem_powerset] at uh
+  have up : ∀ {R}, Path A U ℓ R → Path A H ℓ R :=
+    fun r => ⟨r.1,fun i hi => uh (r.2.1 i hi),r.2.2⟩
+  have step {R} (r : Path A U ℓ R) : ∃ e, L R e := by
+    obtain ⟨E, es, ok⟩ := bad R (up r)
+    have small := card_union_le ((range ℓ).image R) E
+    rw [r.card] at small
+    have big := rich _ ((up r).2.1 (ℓ-1) (by omega))
+    have last : R (ℓ-1) ∈ (range ℓ).image R ∪ E := mem_union_left _ (mem_img (by omega))
+    have cut := card_erase_lt_of_mem last
+    obtain ⟨e,m,n⟩ := exists_mem_notMem_of_card_lt_card
+      (show (((range ℓ).image R ∪ E).erase (R (ℓ-1))).card < (B.filter (A (R (ℓ-1)))).card by omega)
+    obtain ⟨em,a⟩ := mem_filter.mp m
+    have n : e ∉ (range ℓ).image R ∪ E := fun mem =>
+      n (mem_erase.mpr ⟨fun eq => irr _ (eq ▸ a), mem⟩)
+    have ne : ∀ i < ℓ, R i ≠ e := fun i hi eq => n (mem_union_left _ (eq ▸ mem_img hi))
+    exact ⟨e,em,a,ne,ok e em a ne (fun h => n (mem_union_right _ h))⟩
+  have suffix (t : ℕ) (ht : t ≤ ℓ) :
+      ∃ R, Path A U ℓ R ∧ ∀ i < ℓ, ℓ ≤ i+t → R i ∈ ends U := by
+    induction t with
+    | zero => exact ⟨P,p,fun i hi h => by omega⟩
+    | succ t ih =>
+      obtain ⟨R,r,tail⟩ := ih (by omega)
+      obtain ⟨e,m⟩ := step r
+      have me : e ∈ ends U := mem_filter.mpr ⟨m.1,R,r,m⟩
+      obtain ⟨Q,q,last,rest⟩ := slidePath hℓ r (cl me) m.2.2.1 m.2.1
+      refine ⟨Q,q,fun i hi h => ?_⟩
+      by_cases u : i+1 < ℓ
+      · rw [rest i u]
+        exact tail _ u (by omega)
+      rw [show i = ℓ-1 by omega,last]
+      exact me
+  obtain ⟨R,r,tail⟩ := suffix ℓ le_rfl
+  have eq : ends U = U := eq_of_subset_of_card_le cl (mini _ (mem_filter.mpr
+    ⟨mem_powerset.mpr (cl.trans uh), ⟨R,r.1,fun i hi => tail i hi (by omega),r.2.2⟩,
+      mono cl⟩))
+  have non : U.Nonempty := ⟨P 0,p.2.1 0 hℓ⟩
+  have bounds : ∀ x ∈ U, (U.filter (fun y => A y x)).card ≤ (U.filter (A x)).card ∧
+      ((U.filter (fun y => A y x)).card = (U.filter (A x)).card →
+        (B.filter (A x)).card ≤ (B.filter (fun y => A y x)).card + s) := by
+    intro x hx
+    have hx' : x ∈ ends U := by rwa [eq]
+    obtain ⟨_,Q,q,d⟩ := mem_filter.mp hx'
+    obtain ⟨J,j,last,_⟩ := slidePath hℓ q hx d.2.2.1 d.2.1
+    obtain ⟨E,es,ok⟩ := bad J (up j)
+    have inc : B.filter (A x) ⊆ U.filter (A x) ∪ E := by
+      intro e he
+      obtain ⟨em,a⟩ := mem_filter.mp he
+      by_cases m : e ∈ E
+      · exact mem_union_right _ m
+      refine mem_union_left _ (mem_filter.mpr ⟨?_,a⟩)
+      by_cases n : ∀ i < ℓ, J i ≠ e
+      · rw [← last] at a
+        exact cl (mem_filter.mpr ⟨em,J,j,em,a,n,ok e em a n m⟩)
+      push Not at n
+      obtain ⟨i,hi,rfl⟩ := n
+      exact j.2.1 _ hi
+    have le := (card_le_card inc).trans (card_union_le _ _)
+    have le' := card_le_card (filter_subset_filter (fun y => A y x) (uh.trans sub))
+    have := d.2.2.2.2
+    omega
+
+  apply finish P (up p)
+  intro i hi
+  have m := p.2.1 i hi
+  apply (bounds _ m).2
+  by_contra neq
+  have h := sum_lt_sum (fun x hx => (bounds x hx).1)
+    ⟨P i, m, lt_of_le_of_ne (bounds _ m).1 neq⟩
+  rw [dbl A U] at h
+  exact lt_irrefl _ h
+
+end CLBurrFam
+end
+
+section
+open BurrFamilyTools
+/-!
+## A second critical subgraph removes the path-length loss in the list bound
+By Rafael Jerônimo de Lima e Silva with Codex, adapting Claude's R22 proof.
+Keep all leaf supplies in B but close path shifts inside a critical D.
+-/
+namespace CLBurrMid
+open Finset SimpleGraph CLBurrThree CLBurrFam CLBurrPath SupAll
+open OMA.S_opg_oriented_trees_in_n_chromatic_digraphs
+open scoped Classical
+variable {ℓ c b g : ℕ}
+section
+variable {V : Type} [Fintype V] {A : V → V → Prop}
+omit [Fintype V] in
+theorem buildEqual {B : Finset V} (hg : 1 ≤ g) (o : ∀ x y, A x y → ¬ A y x) (π : Fin b → Fin ℓ) (σ : Fin g → Fin ℓ) {Q : ℕ → V}
+    (qi : Set.InjOn Q (range (ℓ + 1) : Set ℕ)) (st : ∀ i < ℓ, A (Q i) (Q (i + 1)))
+    (inn : ∀ i < ℓ, ℓ + g + c - 1 ≤ (B.filter (fun y => A y (Q i))).card)
+    (big : ∀ i < ℓ, ℓ + c + b + g ≤ (B.filter (A (Q i))).card)
+    (rich : ℓ + g + c - 1 ≤ (B.filter (fun y => A y (Q ℓ))).card) : Has A c π σ := by
+  have irr : ∀ x, ¬ A x x := fun x h => o _ _ h h
+  set X := (range (ℓ + 1)).image Q with hX
+  have Xc : X.card ≤ ℓ + 1 := Xcard
+  obtain ⟨r, ri, hr⟩ := pick (fun _ : Fin c => B.filter (fun y => A y (Q ℓ))) X (by
+    intro _
+    rw [Fintype.card_fin]
+    exact room (x := Q ℓ) (m := ℓ) (mem_img (by omega))
+      (fun h => irr _ (mem_filter.mp h).2) Xc (by omega))
+  have rsize : (univ.image r).card ≤ c := by
+    simpa using card_image_le (s := (univ : Finset (Fin c))) (f := r)
+  have xr := card_union_le X (univ.image r)
+  obtain ⟨u,ui,hu⟩ := pick (fun j : Fin g => B.filter (fun y => A y (Q (σ j))))
+    (X ∪ univ.image r) (by
+      intro j
+      rw [Fintype.card_fin]
+      have s := (σ j).2
+      have z := inn _ s
+      refine room2 (x := Q (σ j)) (y := Q (σ j + 1)) (m := ℓ + c - 1)
+        (mem_union_left _ (mem_img (by omega))) (mem_union_left _ (mem_img (by omega)))
+        ?_ ?_ ?_ (by omega) (by omega)
+      · intro h
+        have := qi (mem_range.mpr (by omega)) (mem_range.mpr (by omega)) h
+        omega
+      · exact fun h => irr _ (mem_filter.mp h).2
+      · exact fun h => o _ _ (st _ s) (mem_filter.mp h).2)
+  have Uc : (univ.image u).card ≤ g := by
+    simpa using card_image_le (s := (univ : Finset (Fin g))) (f := u)
+  have c1 := card_union_le X (univ.image u)
+  set Z := (X ∪ univ.image u) ∪ univ.image r with hZ
+  have Zc : Z.card ≤ ℓ + c + g + 1 := by
+    have h1 := card_union_le (X ∪ univ.image u) (univ.image r)
+    have h3 : (univ.image r).card ≤ c := by
+      simpa using card_image_le (s := (univ : Finset (Fin c))) (f := r)
+    rw [← hZ] at h1
+    omega
+  obtain ⟨w, wi, hw⟩ := pick (fun j : Fin b => B.filter (A (Q (π j)))) Z (by
+    intro j
+    rw [Fintype.card_fin]
+    have := big _ (π j).2
+    refine room (x := Q (π j)) (m := ℓ + c + g) ?_ ?_ Zc (by omega)
+    · exact mem_union_left _ (mem_union_left _ (mem_img (by have := (π j).2; omega)))
+    · exact fun h => irr _ (mem_filter.mp h).2)
+  exact assemble π σ qi st ri wi ui
+    (fun j => (hr j).2)
+    (fun j h => (hw j).2 (mem_union_left _ (mem_union_left _ h))) (fun j h => (hu j).2 (mem_union_left _ h))
+    (fun i j h => (hw j).2 (mem_union_right _ (h ▸ mem_image_of_mem _ (mem_univ i))))
+    (fun i j h => (hu j).2 (mem_union_right _ (h.symm ▸ mem_image_of_mem _ (mem_univ i))))
+    (fun i j h => (hw i).2 (mem_union_left _ (mem_union_right _ (h ▸ mem_image_of_mem _ (mem_univ j)))))
+    (fun j => (mem_filter.mp (hr j).1).2) (fun j => (mem_filter.mp (hw j).1).2) (fun j => (mem_filter.mp (hu j).1).2)
+
+theorem midRelEdge (o : ∀ x y, A x y → ¬ A y x) (hℓ : 1 ≤ ℓ) (hg : 1 ≤ g)
+    (π : Fin b → Fin ℓ) (σ : Fin g → Fin ℓ) (h1 : ℓ + g ≤ c + 1) (h2 : ℓ + g ≤ b + 2)
+    (S : Finset V) (high : ¬ Col A S (2 * (ℓ + 1 + c + b + g) - 3)) : Has A c π σ := by
+  obtain ⟨B, -, -, bad, deg⟩ := crit o high
+  by_contra no
+  have irr : ∀ x, ¬ A x x := fun x h => o _ _ h h
+  -- moderate in-degree
+  obtain ⟨M, hM⟩ : ∃ M : Finset V, ∀ x, x ∈ M ↔ x ∈ B ∧
+      ℓ + g - 1 ≤ (B.filter (fun y => A y x)).card ∧
+      (B.filter (fun y => A y x)).card < ℓ + c + b + g :=
+    ⟨B.filter (fun x => ℓ + g - 1 ≤ (B.filter (fun y => A y x)).card ∧
+      (B.filter (fun y => A y x)).card < ℓ + c + b + g), fun x => by simp⟩
+  have Mout : ∀ x ∈ M, ℓ + c + b + g ≤ (B.filter (A x)).card := by
+    intro x hx
+    obtain ⟨xB, h, h'⟩ := (hM x).mp hx
+    have := deg x xB
+    omega
+  have colP : Col A (B.filter (fun x => ¬ ℓ + g - 1 ≤ (B.filter (fun y => A y x)).card))
+      (2 * (ℓ + g - 2) + 1) := by
+    refine degen o (fun x hx => ?_)
+    have h := (mem_filter.mp hx).2
+    have := card_le_card (filter_subset_filter (fun y => A y x)
+      (filter_subset (fun x => ¬ ℓ + g - 1 ≤ (B.filter (fun y => A y x)).card) B))
+    omega
+
+  let L := B.filter (fun x => ℓ + g - 1 ≤ (B.filter (fun y => A y x)).card)
+  have hard : ¬ Col A L (2 * b + 2 * c + 2) := by
+    intro col
+    exact bad (monoCol (glue (p := fun x => ℓ + g - 1 ≤ (B.filter (fun y => A y x)).card)
+      col colP) (by omega))
+  obtain ⟨D,ds,_,nd,dd⟩ := crit o hard
+  have DB : D ⊆ B := ds.trans (filter_subset _ _)
+  have MD : ¬ ∃ Q, Path A (D ∩ M) (ℓ + 1) Q := by
+    refine balancedEnds (B := D) (s := 0) irr (by omega) inter_subset_left ?_ ?_ ?_
+    · intro x hx
+      obtain ⟨xd,xm⟩ := mem_inter.mp hx
+      have v := ((hM x).mp xm).2.2
+      have i := card_le_card (filter_subset_filter (fun y => A y x) DB)
+      have := dd x xd
+      omega
+    · intro P p
+      refine ⟨∅,by simp,?_⟩
+      intro e ed a fresh _
+      obtain ⟨Q,q,last,front⟩ := slidePath (by omega)
+        (show Path A D (ℓ + 1) P from ⟨p.1,fun i h => (mem_inter.mp (p.2.1 i h)).1,p.2.2⟩)
+        ed fresh a
+      have qm : ∀ i < ℓ, Q i ∈ M := fun i hi => by
+        rw [front i (by omega)]
+        exact (mem_inter.mp (p.2.1 _ (by omega))).2
+      have thin : (B.filter (fun y => A y e)).card < ℓ + g + c := by
+        by_contra! rich
+        refine no (buildThin (B := B) o π σ q.1 (fun i hi => q.2.2 i (by omega))
+          (fun i hi => ((hM _).mp (qm i hi)).2.1) (fun i hi => Mout _ (qm i hi)) ?_)
+        rw [show ℓ = ℓ+1-1 by omega, last]
+        exact rich
+      have i := card_le_card (filter_subset_filter (fun y => A y e) DB)
+      have := dd e ed
+      exact ⟨mem_inter.mpr ⟨ed,(hM e).mpr ⟨DB ed,(mem_filter.mp (ds ed)).2,by omega⟩⟩,by omega⟩
+    intro P p equal
+    have enough (i : ℕ) (hi : i < ℓ + 1) :
+        ℓ + g + c - 1 ≤ (B.filter (fun y => A y (P i))).card := by
+      have d := dd _ (mem_inter.mp (p.2.1 i hi)).1
+      have w := equal i hi
+      have m := card_le_card (filter_subset_filter (fun y => A y (P i)) DB)
+      omega
+    exact no (buildEqual (B := B) hg o π σ p.1 (fun i hi => p.2.2 i (by omega))
+      (fun i hi => enough _ (by omega))
+      (fun i hi => Mout _ (mem_inter.mp (p.2.1 i (by omega))).2)
+      (enough ℓ (by omega)))
+  obtain ⟨R, hR⟩ : ∃ R : V → V → Prop, ∀ x y, R x y ↔ A x y ∧ x ∈ D ∧ y ∈ D := ⟨_, fun _ _ => Iff.rfl⟩
+  have oR : ∀ x y, R x y → ¬ R y x := fun x y h h' => o _ _ ((hR _ _).mp h).1 ((hR _ _).mp h').1
+  obtain ⟨f, bound, top⟩ := chooseTop R (ℓ + 1 + (b + g)) (2 * ℓ + 1)
+  have pos : ∀ x, 0 < f x → x ∈ D := by
+    intro x hx
+    by_contra out
+    obtain ⟨pre, q, qt, paid⟩ := top.1 x hx
+    have : supply R f q x = ∅ := by
+      ext z
+      simp [supply, hR, out]
+    rw [this, card_empty] at paid
+    obtain ⟨y, yx, -⟩ := pre (by omega)
+    exact out ((hR _ _).mp yx).2.2
+  have cap : ∀ n, ∀ x, f x = n → ℓ < f x → x ∈ M := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      intro x hx big
+      have xD := pos x (by omega)
+      obtain ⟨xB, xin⟩ := mem_filter.mp (ds xD)
+      rw [hM]
+      refine ⟨xB, xin, ?_⟩
+      by_contra rich
+      obtain ⟨Q, qi, ql, st, qp, free⟩ := chain (A := A) (B := B) irr
+        (fun x y h => ⟨((hR _ _).mp h).1, DB ((hR _ _).mp h).2.2⟩) top.1 big (fun y h1 h2 => by
+          have := Mout y (ih (f y) (by omega) y rfl h1)
+          omega)
+      refine no (buildRich (B := B) o π σ qi (fun i hi => ((hR _ _).mp (st i hi)).1)
+        (fun i hi => (mem_filter.mp (ds (pos _ (qp i hi.le)))).2) free (by rw [ql]; omega))
+  have low : ∀ x, f x < 2 * ℓ + 1 := by
+    intro x
+    by_contra h
+    have e : f x = 2 * ℓ + 1 := by have := bound x; omega
+    obtain ⟨p, last, rank, step⟩ := traceRanks top.1 (2 * ℓ) x e
+    refine MD
+      ⟨fun i => p (i + ℓ), ?_, ?_, ?_⟩
+    · intro i hi j hj q
+      have hi := mem_range.mp hi
+      have hj := mem_range.mp hj
+      have := congrArg f q
+      rw [rank _ (by omega), rank _ (by omega)] at this
+      omega
+    · intro i hi
+      have r := rank (i + ℓ) (by omega)
+      exact mem_inter.mpr ⟨pos (p (i + ℓ)) (by omega),cap _ (p (i + ℓ)) rfl (by omega)⟩
+    · intro i hi
+      have := step (i + ℓ) (by omega)
+      rw [show i + ℓ + 1 = i + 1 + ℓ by omega] at this
+      exact ((hR _ _).mp this).1
+  obtain ⟨color, proper⟩ := paint oR (show 2 ≤ ℓ + 1 + (b + g) by omega) (by omega) top low
+  have colD : Col A D (2 * b + 2 * c + 2) := by
+    refine monoCol (m := 2 * (ℓ + 1 + (b + g)) - 3) ⟨fun x => (color x).val, fun x _ => (color x).2, ?_⟩
+      (by omega)
+    intro x hx y hy a q
+    refine proper x y ?_ (Fin.ext q)
+    rw [fromRel_adj]
+    exact ⟨by rintro rfl; exact o _ _ a a, .inl ((hR _ _).mpr ⟨a, hx, hy⟩)⟩
+  exact nd colD
+end
+theorem midTreeEdge (hℓ : 1 ≤ ℓ) (hg : 1 ≤ g) (π : Fin b → Fin ℓ) (σ : Fin g → Fin ℓ)
+    (h1 : ℓ + g ≤ c + 1) (h2 : ℓ + g ≤ b + 2) (V : Type) [Fintype V] (D : Digraph V)
+    (chi : ((2 * Fintype.card (Vert ℓ c b g) - 2 : ℕ) : ℕ∞) ≤ (fromRel D.Adj).chromaticNumber) :
+    ContainsSubdigraph D (tree c π σ) := by
+  rw [size] at chi
+  let n := Fintype.equivFin V
+  obtain ⟨A, hA⟩ : ∃ A : V → V → Prop, ∀ x y, A x y ↔ D.Adj x y ∧ x ≠ y ∧ (D.Adj y x → n x < n y) :=
+    ⟨_, fun _ _ => Iff.rfl⟩
+  have o : ∀ x y, A x y → ¬ A y x := by
+    intro x y h h'
+    obtain ⟨a, -, u⟩ := (hA _ _).mp h
+    obtain ⟨a', -, u'⟩ := (hA _ _).mp h'
+    exact lt_asymm (u a') (u' a)
+  have high : ¬ Col A univ (2 * (ℓ + 1 + c + b + g) - 3) := by
+    rintro ⟨f, lt, pr⟩
+    have one : ∀ x y, x ≠ y → D.Adj x y → f x ≠ f y := by
+      intro x y ne a
+      by_cases back : D.Adj y x
+      · rcases lt_trichotomy (n x) (n y) with q | q | q
+        · exact pr x (mem_univ _) y (mem_univ _) ((hA _ _).mpr ⟨a, ne, fun _ => q⟩)
+        · exact (ne (n.injective q)).elim
+        · exact (pr y (mem_univ _) x (mem_univ _) ((hA _ _).mpr ⟨back, ne.symm, fun _ => q⟩)).symm
+      · exact pr x (mem_univ _) y (mem_univ _) ((hA _ _).mpr ⟨a, ne, fun h => (back h).elim⟩)
+    have col : (fromRel D.Adj).Colorable (2 * (ℓ + 1 + c + b + g) - 3) :=
+      ⟨Coloring.mk (fun x => ⟨f x, lt x (mem_univ _)⟩) (by
+        intro x y a e
+        obtain ⟨ne, a⟩ := (fromRel_adj _ _ _).mp a
+        have e := congrArg Fin.val e
+        rcases a with a | a
+        · exact one x y ne a e
+        · exact one y x ne.symm a e.symm)⟩
+    have le := chi.trans (chromaticNumber_le_iff_colorable.mpr col)
+    have : 2 * (ℓ + 1 + c + b + g) - 2 ≤ 2 * (ℓ + 1 + c + b + g) - 3 := by exact_mod_cast le
+    omega
+  obtain ⟨f, inj, hf⟩ := midRelEdge o hℓ hg π σ h1 h2 univ high
+  exact ⟨f, inj, fun x y h => ((hA _ _).mp (hf x y h)).1⟩
+
+/-- Burr's bound, official definitions, for every copy `T` of the tree on `Fin k`. -/
+theorem midFinEdge (hℓ : 1 ≤ ℓ) (hg : 1 ≤ g) (π : Fin b → Fin ℓ) (σ : Fin g → Fin ℓ)
+    (h1 : ℓ + g ≤ c + 1) (h2 : ℓ + g ≤ b + 2)
+    (k : ℕ) (T : Digraph (Fin k)) (φ : Vert ℓ c b g ≃ Fin k)
+    (iso : ∀ x y, (tree c π σ).Adj x y ↔ T.Adj (φ x) (φ y)) :
+    k = ℓ + 1 + c + b + g ∧ IsOrientedTree T ∧ ∀ (V : Type) [Fintype V] (D : Digraph V),
+      ((2 * k - 2 : ℕ) : ℕ∞) ≤ (fromRel D.Adj).chromaticNumber → ContainsSubdigraph D T := by
+  have hk : Fintype.card (Vert ℓ c b g) = k := by simpa using Fintype.card_congr φ
+  refine ⟨hk ▸ size, ⟨?_, ?_⟩, ?_⟩
+  · intro x y h h'
+    rw [← φ.apply_symm_apply x, ← φ.apply_symm_apply y, ← iso] at h h'
+    exact asym π σ _ _ h h'
+  · have e : fromRel (tree c π σ).Adj ≃g fromRel T.Adj :=
+      { toEquiv := φ
+        map_rel_iff' := by
+          intro x y
+          simp only [fromRel_adj, iso, ne_eq, EmbeddingLike.apply_eq_iff_eq] }
+    exact e.isTree_iff.mp (isOrientedTree π σ).2
+  · intro V _ D chi
+    rw [← hk] at chi
+    obtain ⟨f, inj, hf⟩ := midTreeEdge hℓ hg π σ h1 h2 V D chi
+    refine ⟨f ∘ φ.symm, inj.comp φ.symm.injective, ?_⟩
+    intro x y h
+    apply hf
+    rw [iso]
+    simpa using h
+end CLBurrMid
+
+end
