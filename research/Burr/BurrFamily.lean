@@ -3739,7 +3739,7 @@ theorem chain (irrA : ∀ x, ¬ A x x) (RA : ∀ x y, R x y → A x y ∧ y ∈ 
 
 omit [Fintype V] in
 /-- List colouring of `Y` over a coloured remainder `D`. -/
-theorem over (o : ∀ x y, A x y → ¬ A y x) {D Y : Finset V} {M t s : ℕ}
+theorem «over» (o : ∀ x y, A x y → ¬ A y x) {D Y : Finset V} {M t s : ℕ}
     (hM : 2 * t + s < M) (base : Col A D M)
     (thin : ∀ x ∈ Y, (Y.filter (fun y => A y x)).card + (D.filter (fun y => A y x)).card ≤ t)
     (outs : ∀ x ∈ Y, (D.filter (A x)).card ≤ s) : Col A (D ∪ Y) M := by
@@ -3802,7 +3802,7 @@ theorem over (o : ∀ x y, A x y → ¬ A y x) {D Y : Finset V} {M t s : ℕ}
 omit [Fintype V] in
 theorem degen (o : ∀ x y, A x y → ¬ A y x) {S : Finset V} {t : ℕ}
     (thin : ∀ x ∈ S, (S.filter (fun y => A y x)).card ≤ t) : Col A S (2 * t + 1) := by
-  have := over (A := A) o (D := ∅) (Y := S) (M := 2 * t + 1) (t := t) (s := 0)
+  have := «over» (A := A) o (D := ∅) (Y := S) (M := 2 * t + 1) (t := t) (s := 0)
     (by omega) ⟨fun _ => 0, by simp, by simp⟩ (by simpa using thin) (by simp)
   simpa using this
 
@@ -3959,7 +3959,7 @@ theorem midRel (o : ∀ x y, A x y → ¬ A y x) (hℓ : 1 ≤ ℓ) (hg : 1 ≤ 
   have dis : Disjoint D Y := disjoint_left.mpr fun x h h' => (mem_filter.mp h).2.2 h'
   have YB : Y ⊆ B := fun x hx => ((hM x).mp (YM x hx)).1
   have colDY : Col A (D ∪ Y) (2 * b + 2 * c + 2) := by
-    refine over o (t := ℓ + g + c - 1) (s := ℓ - 1) (by omega) colD ?_ Yout
+    refine «over» o (t := ℓ + g + c - 1) (s := ℓ - 1) (by omega) colD ?_ Yout
     intro x hx
     have h := Ythin x hx
     rw [add_comm, ← card_union_of_disjoint (disjoint_filter_filter dis), ← filter_union]
@@ -7369,3 +7369,414 @@ theorem oneThird (hℓ : 2 ≤ ℓ) (gd : g = 0 ∨ d = 0) (h1 : ℓ + g + d ≤
 end CLBurrCat
 
 end
+
+/- Proof and Lean formalization of the extension below by Claude (CL-BURR-R27).
+   The original closure and crown family are credited above. -/
+/-!
+# CL-BURR-R27: many terminal centres
+
+The family of `CLBurrFam.crownFin` (Rafael Jerônimo de Lima e Silva with Codex): a directed spine of `ℓ`
+vertices whose last vertex sends to `r` centres, `b` out-leaves on the spine, `c` in-leaves on the centres.
+There the number of centres is bounded by `r ≤ 2b+1`. Here every centre receives a leaf and the bound is
+replaced by `r ≤ 2b+2` or `ℓ+r ≤ 2b+c+5`.
+
+A path state that misses the tree has at most `m` exits outside the closed set, for some `m < r`; its other
+successors then have in-degree at most `ℓ+r+c-2-m`, hence a surplus of at least `2b+1+2m`. Double counting
+of these arcs shows that the surplus outweighs the exits.
+-/
+
+open BurrFamilyTools
+namespace CLBurrFam
+open Finset SimpleGraph CLBurrThree
+open scoped Classical
+variable {V : Type} {A : V → V → Prop} {B H : Finset V} {ℓ r c b : ℕ}
+
+/-- Hall for thresholds: if the `i`-th one is met by `r-i` candidates, the centres can be chosen. -/
+theorem nested {F : Finset V} (w : V → ℕ) {θ : Fin r → ℕ}
+    (h : ∀ i : Fin r, r - i.val ≤ (F.filter (fun e => θ i ≤ w e)).card) :
+    ∃ f : Fin r → V, Function.Injective f ∧ ∀ i, f i ∈ F ∧ θ i ≤ w (f i) := by
+  obtain ⟨f, fi, hf⟩ := (Finset.all_card_le_biUnion_card_iff_existsInjective'
+    (fun i : Fin r => F.filter (fun e => θ i ≤ w e))).mp (by
+      intro s
+      rcases s.eq_empty_or_nonempty with rfl | ne
+      · simp
+      obtain ⟨i, hi, mini⟩ := exists_min_image s id ne
+      have h1 : s.card ≤ r - i.val := by
+        have h := card_le_card_of_injOn (s := s) (t := Finset.Ico i.val r) (fun j => j.val)
+          (fun j hj => mem_coe.mpr (Finset.mem_Ico.mpr ⟨mini j hj, j.2⟩)) (fun _ _ _ _ e => Fin.ext e)
+        rwa [Nat.card_Ico] at h
+      have h2 : F.filter (fun e => θ i ≤ w e) ⊆ s.biUnion (fun i => F.filter (fun e => θ i ≤ w e)) :=
+        subset_biUnion_of_mem (fun i => F.filter (fun e => θ i ≤ w e)) hi
+      exact h1.trans ((h i).trans (card_le_card h2)))
+  exact ⟨f, fi, fun i => mem_filter.mp (hf i)⟩
+
+/-- Leaves of the first `i+1` centres. -/
+def upTo (τ : Fin c → Fin r) (i : Fin r) : ℕ := (univ.filter (fun j => τ j ≤ i)).card
+
+theorem upTo_le (τ : Fin c → Fin r) (sur : Function.Surjective τ) (i : Fin r) :
+    upTo τ i + (r - 1 - i.val) ≤ c := by
+  have h1 := card_filter_add_card_filter_not (s := (univ : Finset (Fin c))) (fun j => τ j ≤ i)
+  have h2 : (univ : Finset (Fin r)).filter (fun t => ¬ t ≤ i) ⊆
+      (univ.filter (fun j => ¬ τ j ≤ i)).image τ := by
+    intro t ht
+    obtain ⟨j, rfl⟩ := sur t
+    exact mem_image_of_mem _ (mem_filter.mpr ⟨mem_univ _, (mem_filter.mp ht).2⟩)
+  have h3 := (card_le_card h2).trans card_image_le
+  have h4 := card_filter_add_card_filter_not (s := (univ : Finset (Fin r))) (fun t => t ≤ i)
+  have h5 := card_le_card_of_injOn (s := (univ : Finset (Fin r)).filter (fun t => t ≤ i))
+    (t := range (i.val + 1)) (fun j => j.val)
+    (fun j hj => by
+      have h : j ≤ i := (mem_filter.mp (mem_coe.mp hj)).2
+      exact mem_coe.mpr (mem_range.mpr (Nat.lt_succ_of_le h)))
+    (fun _ _ _ _ e => Fin.ext e)
+  rw [card_range] at h5
+  rw [card_univ, Fintype.card_fin] at h1 h4
+  unfold upTo
+  omega
+
+/-- A state either yields the tree, or some threshold has few candidates. -/
+theorem fewExits (o : ∀ x y, A x y → ¬ A y x) (hℓ : 1 ≤ ℓ) (π : Fin b → Fin ℓ) (τ : Fin c → Fin r)
+    (sub : H ⊆ B) (rich : ∀ x ∈ H, ℓ+r+c+b-1 ≤ (B.filter (A x)).card)
+    (no : ¬ Within A B (crown π τ).Adj) {P : ℕ → V} (p : Path A H ℓ P) :
+    ∃ i : Fin r, ((B.filter (A (P (ℓ-1))) \ (range ℓ).image P).filter
+      (fun e => ℓ+r-1+upTo τ i ≤ (B.filter (fun y => A y e)).card)).card ≤ r - 1 - i.val := by
+  by_contra! many
+  obtain ⟨f, fi, mf⟩ := nested (F := B.filter (A (P (ℓ-1))) \ (range ℓ).image P)
+    (fun e => (B.filter (fun y => A y e)).card) (θ := fun i => ℓ+r-1+upTo τ i)
+    (fun i => by have := many i; omega)
+  have fm (i) := mem_sdiff.mp (mf i).1
+  let Y := (range ℓ).image P
+  let X := Y ∪ univ.image f
+  have sz : X.card ≤ ℓ+r := by
+    have w : (univ.image f).card ≤ r := by
+      simpa using card_image_le (s := univ) (f := f)
+    exact (card_union_le _ _).trans (Nat.add_le_add p.card.le w)
+  obtain ⟨u, ui, mu⟩ := (Finset.all_card_le_biUnion_card_iff_existsInjective'
+    (fun j : Fin c => B.filter (fun y => A y (f (τ j))) \ X)).mp (by
+      intro s
+      rcases s.eq_empty_or_nonempty with rfl | ne
+      · simp
+      obtain ⟨j, hj, maxi⟩ := exists_max_image s τ ne
+      have h1 : s.card ≤ upTo τ (τ j) :=
+        card_le_card fun x hx => mem_filter.mpr ⟨mem_univ _, maxi x hx⟩
+      have h2 : upTo τ (τ j) ≤ (B.filter (fun y => A y (f (τ j))) \ X).card := by
+        refine room (x := f (τ j)) (m := ℓ+r-1) (mem_union_right _ (mem_image_of_mem f (mem_univ _)))
+          (fun z => o _ _ (mem_filter.mp z).2 (mem_filter.mp z).2) (by omega) ?_
+        have := (mf (τ j)).2
+        omega
+      exact h1.trans (h2.trans (card_le_card
+        (subset_biUnion_of_mem (fun j : Fin c => B.filter (fun y => A y (f (τ j))) \ X) hj))))
+  have mu (j) := mem_sdiff.mp (mu j)
+  let Z := X ∪ univ.image u
+  have sz' : Z.card ≤ ℓ+r+c := by
+    have w : (univ.image u).card ≤ c := by
+      simpa using card_image_le (s := univ) (f := u)
+    exact (card_union_le _ _).trans (Nat.add_le_add sz w)
+  obtain ⟨g, gi, mg⟩ := pick (fun j : Fin b => B.filter (A (P (π j)))) Z (by
+    intro j
+    rw [Fintype.card_fin]
+    have hi := rich _ (p.2.1 _ (π j).2)
+    refine room (m := ℓ+r+c-1) (x := P (π j)) ?_ ?_ (by omega) (by omega)
+    · exact mem_union_left _ (mem_union_left _ (mem_img (π j).2))
+    exact fun z => o _ _ (mem_filter.mp z).2 (mem_filter.mp z).2)
+  exact no (crownFit π τ (P := P) ⟨p.1, fun i hi => sub (p.2.1 i hi), p.2.2⟩ fi gi ui fm
+    (fun i => ⟨(mg i).1, fun z => (mg i).2 (mem_union_left _ (mem_union_left _ z))⟩) mu
+    (fun i j e => (mg j).2 (mem_union_left _ (mem_union_right _ (mem_image.mpr ⟨i, mem_univ _, e⟩))))
+    (fun i j e => (mg j).2 (mem_union_right _ (mem_image.mpr ⟨i, mem_univ _, e⟩))))
+
+/-- Abstract closure: exits of a state are paid by the surplus of its other successors.
+`N` bounds in-degrees, `G` counts the successors that stay. -/
+theorem paidEnds (o : ∀ x y, A x y → ¬ A y x) {N G t R : ℕ} (hℓ : 1 ≤ ℓ) (sub : H ⊆ B) (G1 : 1 ≤ G)
+    (ends : ∀ P, Path A H ℓ P → ∃ m ≤ R, ∃ E : Finset V, E.card ≤ m ∧
+      m + (ℓ-1) + G ≤ (B.filter (A (P (ℓ-1)))).card ∧
+      ∀ e ∈ B, A (P (ℓ-1)) e → (∀ i < ℓ, P i ≠ e) → e ∉ E → e ∈ H ∧
+        (B.filter (fun y => A y e)).card + m ≤ N ∧
+        2*N + t + 1 ≤ (B.filter (A e)).card + (B.filter (fun y => A y e)).card)
+    (win : R ≤ t + 1 ∨ N - 1 ≤ 2*G) :
+    ¬ ∃ P, Path A H ℓ P := by
+  intro ex
+  have irr : ∀ x, ¬ A x x := fun x h => o _ _ h h
+  choose! μ μR X Xc Xd ok using ends
+  let S := fun (P : ℕ → V) (e : V) => e ∈ B ∧ A (P (ℓ-1)) e ∧ (∀ i < ℓ, P i ≠ e) ∧ e ∉ X P
+  let En := fun U : Finset V => B.filter (fun e => ∃ P, Path A U ℓ P ∧ S P e)
+  have mono : ∀ {U U' : Finset V}, U ⊆ U' → En U ⊆ En U' := by
+    intro U U' h e he
+    obtain ⟨m, P, p, z⟩ := mem_filter.mp he
+    exact mem_filter.mpr ⟨m, P, ⟨p.1, fun i hi => h (p.2.1 i hi), p.2.2⟩, z⟩
+  obtain ⟨U, hu, mini⟩ := exists_min_image
+    (H.powerset.filter (fun U => (∃ P, Path A U ℓ P) ∧ En U ⊆ U)) card
+    ⟨H, mem_filter.mpr ⟨mem_powerset_self _, ex, by
+      intro e he
+      obtain ⟨m, P, p, z⟩ := mem_filter.mp he
+      exact (ok P p e z.1 z.2.1 z.2.2.1 z.2.2.2).1⟩⟩
+  obtain ⟨uh, ⟨P, p⟩, cl⟩ := mem_filter.mp hu
+  rw [mem_powerset] at uh
+  have up : ∀ {R}, Path A U ℓ R → Path A H ℓ R :=
+    fun r => ⟨r.1, fun i hi => uh (r.2.1 i hi), r.2.2⟩
+  -- the staying successors of a state
+  let F := fun P : ℕ → V => (B.filter (A (P (ℓ-1))) \ (range ℓ).image P) \ X P
+  have Fm : ∀ {P e}, e ∈ F P ↔ S P e := by
+    intro P e
+    simp only [F, S, mem_sdiff, mem_filter, mem_image, mem_range, not_exists, not_and]
+    tauto
+  have Fc : ∀ {P}, Path A U ℓ P → G ≤ (F P).card := by
+    intro P p
+    have h1 := Xd P (up p)
+    have h2 := Xc P (up p)
+    have h3 := le_card_sdiff (X P) (B.filter (A (P (ℓ-1))) \ (range ℓ).image P)
+    have h4 : μ P + G ≤ (B.filter (A (P (ℓ-1))) \ (range ℓ).image P).card :=
+      room (x := P (ℓ-1)) (m := ℓ-1) (mem_img (by omega)) (fun h => irr _ (mem_filter.mp h).2)
+        (by rw [p.card]; omega) (by omega)
+    change G ≤ ((B.filter (A (P (ℓ-1))) \ (range ℓ).image P) \ X P).card
+    omega
+  have step {R} (r : Path A U ℓ R) : ∃ e, S R e := by
+    obtain ⟨e, he⟩ := card_pos.mp (show 0 < (F R).card by have := Fc r; omega)
+    exact ⟨e, Fm.mp he⟩
+  have suffix (t : ℕ) (ht : t ≤ ℓ) :
+      ∃ R, Path A U ℓ R ∧ ∀ i < ℓ, ℓ ≤ i+t → R i ∈ En U := by
+    induction t with
+    | zero => exact ⟨P, p, fun i hi h => by omega⟩
+    | succ t ih =>
+      obtain ⟨R, r, tail⟩ := ih (by omega)
+      obtain ⟨e, m⟩ := step r
+      have me : e ∈ En U := mem_filter.mpr ⟨m.1, R, r, m⟩
+      obtain ⟨Q, q, last, rest⟩ := slidePath hℓ r (cl me) m.2.2.1 m.2.1
+      refine ⟨Q, q, fun i hi h => ?_⟩
+      by_cases u : i+1 < ℓ
+      · rw [rest i u]
+        exact tail _ u (by omega)
+      rw [show i = ℓ-1 by omega, last]
+      exact me
+  obtain ⟨R', r', tail⟩ := suffix ℓ le_rfl
+  have eq : En U = U := eq_of_subset_of_card_le cl (mini _ (mem_filter.mpr
+    ⟨mem_powerset.mpr (cl.trans uh), ⟨R', r'.1, fun i hi => tail i hi (by omega), r'.2.2⟩, mono cl⟩))
+  have non : U.Nonempty := ⟨P 0, p.2.1 0 hℓ⟩
+  have arr : ∀ x ∈ U, ∃ J, (Path A U ℓ J ∧ J (ℓ-1) = x) := by
+    intro x hx
+    have hx' : x ∈ En U := by rwa [eq]
+    obtain ⟨-, Q, q, d⟩ := mem_filter.mp hx'
+    obtain ⟨J, j, last, -⟩ := slidePath hℓ q hx d.2.2.1 d.2.1
+    exact ⟨J, j, last⟩
+  choose! J jp jl using arr
+  -- in-degrees and surplus in `U`
+  have sur : ∀ x ∈ U, (B.filter (fun y => A y x)).card ≤ N ∧
+      2*N + t + 1 ≤ (B.filter (A x)).card + (B.filter (fun y => A y x)).card := by
+    intro x hx
+    have hx' : x ∈ En U := by rwa [eq]
+    obtain ⟨-, Q, q, d⟩ := mem_filter.mp hx'
+    have := ok Q (up q) x d.1 d.2.1 d.2.2.1 d.2.2.2
+    omega
+  let M := fun x => N - (B.filter (fun y => A y x)).card
+  let m := fun x => μ (J x)
+  have stay : ∀ x ∈ U, F (J x) ⊆ U.filter (A x) ∧ ∀ e ∈ F (J x), m x ≤ M e := by
+    intro x hx
+    have key : ∀ e ∈ F (J x), e ∈ U ∧ A x e ∧ m x ≤ M e := by
+      intro e he
+      have s := Fm.mp he
+      have h1 := ok _ (up (jp x hx)) e s.1 s.2.1 s.2.2.1 s.2.2.2
+      refine ⟨cl (mem_filter.mpr ⟨s.1, _, jp x hx, s⟩), ?_, ?_⟩
+      · have := s.2.1
+        rwa [jl x hx] at this
+      · dsimp only [M, m]
+        omega
+    exact ⟨fun e he => mem_filter.mpr ⟨(key e he).1, (key e he).2.1⟩, fun e he => (key e he).2.2⟩
+  have outs : ∀ x ∈ U, (B.filter (A x)).card ≤ (U.filter (A x)).card + m x := by
+    intro x hx
+    have h1 : B.filter (A x) ⊆ U.filter (A x) ∪ X (J x) := by
+      intro e he
+      obtain ⟨eB, a⟩ := mem_filter.mp he
+      by_cases eX : e ∈ X (J x)
+      · exact mem_union_right _ eX
+      refine mem_union_left _ (mem_filter.mpr ⟨?_, a⟩)
+      by_cases z : ∀ i < ℓ, J x i ≠ e
+      · exact cl (mem_filter.mpr ⟨eB, _, jp x hx, eB, by rwa [jl x hx], z, eX⟩)
+      · push Not at z
+        obtain ⟨i, hi, rfl⟩ := z
+        exact (jp x hx).2.1 _ hi
+    have h2 := (card_le_card h1).trans (card_union_le _ _)
+    have h3 := Xc _ (up (jp x hx))
+    dsimp only [m]
+    omega
+  -- balance: the exits pay for the whole surplus
+  have bal : ∑ x ∈ U, (t + 1 + 2 * M x) ≤ ∑ x ∈ U, m x := by
+    have h1 : ∑ x ∈ U, ((U.filter (fun y => A y x)).card + (t + 1 + 2 * M x)) ≤
+        ∑ x ∈ U, ((U.filter (A x)).card + m x) := by
+      refine sum_le_sum fun x hx => ?_
+      have h1 := outs x hx
+      have h2 := sur x hx
+      have h3 := card_le_card (filter_subset_filter (fun y => A y x) (uh.trans sub))
+      dsimp only [M]
+      omega
+    have h2 := dbl A U
+    simp only [sum_add_distrib] at h1 ⊢
+    omega
+  have big : ∀ x ∈ U, m x ≤ R := fun x hx => μR _ (up (jp x hx))
+  rcases win with w | w
+  · -- few centres
+    have h1 : ∀ x ∈ U, M x = 0 := by
+      by_contra! h
+      obtain ⟨x, hx, ne⟩ := h
+      have := sum_lt_sum (s := U) (f := m) (g := fun x => t + 1 + 2 * M x)
+        (fun y hy => by have := big y hy; omega) ⟨x, hx, by have := big x hx; omega⟩
+      omega
+    have h2 : ∀ x ∈ U, m x = 0 := by
+      intro x hx
+      obtain ⟨e, he⟩ := card_pos.mp (show 0 < (F (J x)).card by have := Fc (jp x hx); omega)
+      have h3 := (stay x hx).2 e he
+      have h4 := h1 e (mem_filter.mp ((stay x hx).1 he)).1
+      omega
+    have h3 := sum_lt_sum_of_nonempty non (f := m) (g := fun x => t + 1 + 2 * M x)
+      (fun x hx => by have := h2 x hx; omega)
+    omega
+  · -- double counting
+    have h1 : ∑ x ∈ U, G * m x ≤ ∑ x ∈ U, ∑ e ∈ U.filter (A x), M e := by
+      refine sum_le_sum fun x hx => ?_
+      have h2 : G * m x ≤ ∑ e ∈ F (J x), M e := by
+        calc G * m x ≤ (F (J x)).card * m x := Nat.mul_le_mul_right _ (Fc (jp x hx))
+          _ = ∑ _e ∈ F (J x), m x := by rw [sum_const, smul_eq_mul]
+          _ ≤ _ := sum_le_sum (stay x hx).2
+      exact h2.trans (sum_le_sum_of_subset (stay x hx).1)
+    have h2 : ∑ x ∈ U, ∑ e ∈ U.filter (A x), M e =
+        ∑ e ∈ U, (U.filter (fun y => A y e)).card * M e := by
+      simp only [sum_filter]
+      rw [sum_comm]
+      refine sum_congr rfl fun e _ => ?_
+      rw [← sum_filter, sum_const, smul_eq_mul]
+    have h3 : ∑ e ∈ U, (U.filter (fun y => A y e)).card * M e ≤ ∑ e ∈ U, G * (2 * M e) := by
+      refine sum_le_sum fun e he => ?_
+      have h4 := card_le_card (filter_subset_filter (fun y => A y e) (uh.trans sub))
+      rcases Nat.eq_zero_or_pos (M e) with z | z
+      · rw [z]
+        simp
+      · have h5 : (U.filter (fun y => A y e)).card ≤ 2 * G := by
+          dsimp only [M] at z
+          omega
+        calc _ ≤ 2 * G * M e := Nat.mul_le_mul_right _ h5
+          _ = _ := by ring
+    rw [h2] at h1
+    have h4 := h1.trans h3
+    rw [← mul_sum, ← mul_sum] at h4
+    have h5 := Nat.le_of_mul_le_mul_left h4 G1
+    rw [sum_add_distrib, sum_const, smul_eq_mul] at bal
+    have h6 := card_pos.mpr non
+    have h7 : 1 ≤ U.card * (t + 1) := Nat.mul_pos h6 (by omega)
+    omega
+
+/-- `manyEnds` with the new bound on the number of centres. -/
+theorem wideEnds (o : ∀ x y, A x y → ¬ A y x)
+    (hℓ : 1 ≤ ℓ) (hr : 1 ≤ r) (cap : r ≤ 2*b+2 ∨ ℓ+r ≤ 2*b+c+5)
+    (π : Fin b → Fin ℓ) (τ : Fin c → Fin r) (surj : Function.Surjective τ)
+    (deg : ∀ x ∈ B, 2*(ℓ+r+c+b)-3 ≤ (B.filter (A x)).card + (B.filter (fun y => A y x)).card)
+    (no : ¬ Within A B (crown π τ).Adj)
+    (hb : H = B.filter (fun x => ℓ+r+c+b-1 ≤ (B.filter (A x)).card)) :
+    ¬ ∃ P, Path A H ℓ P := by
+  have sub : H ⊆ B := by rw [hb]; exact filter_subset _ _
+  have rich (x) (hx : x ∈ H) : ℓ+r+c+b-1 ≤ (B.filter (A x)).card := by
+    rw [hb] at hx
+    exact (mem_filter.mp hx).2
+  have rc : r ≤ c := by
+    simpa using Fintype.card_le_of_surjective τ surj
+  refine paidEnds (N := ℓ+r+c-2) (G := b+c+1) (t := 2*b) (R := r-1) o hℓ sub (by omega) ?_
+    (by omega)
+  intro P p
+  obtain ⟨i, few⟩ := fewExits o hℓ π τ sub rich no p
+  have h1 := rich _ (p.2.1 (ℓ-1) (by omega))
+  have h2 := upTo_le τ surj i
+  have h3 := i.2
+  refine ⟨r-1-i.val, by omega, _, few, by omega, ?_⟩
+  intro e em a n ne
+  have lo : ¬ ℓ+r-1+upTo τ i ≤ (B.filter (fun y => A y e)).card := fun hi =>
+    ne (mem_filter.mpr ⟨mem_sdiff.mpr ⟨mem_filter.mpr ⟨em, a⟩, by
+      intro m
+      obtain ⟨i, hi, eq⟩ := mem_image.mp m
+      exact n i (mem_range.mp hi) eq⟩, hi⟩)
+  have := deg e em
+  rw [hb]
+  exact ⟨mem_filter.mpr ⟨em, by omega⟩, by omega, by omega⟩
+
+theorem wideRel [Fintype V] (o : ∀ x y, A x y → ¬ A y x) (hℓ : 1 ≤ ℓ)
+    (hr : 1 ≤ r) (cap : r ≤ 2*b+2 ∨ ℓ+r ≤ 2*b+c+5) (budget : ℓ ≤ 2*c+1)
+    (π : Fin b → Fin ℓ) (τ : Fin c → Fin r) (surj : Function.Surjective τ)
+    (S : Finset V) (high : ¬ Col A S (2*(ℓ+r+c+b)-3)) : Within A S (crown π τ).Adj := by
+  obtain ⟨B, sub, _, bad, deg⟩ := crit o high
+  suffices Within A B (crown π τ).Adj by
+    obtain ⟨f, fi, m, a⟩ := this
+    exact ⟨f, fi, fun i => sub (m i), a⟩
+  by_contra no
+  have rc : r ≤ c := by
+    simpa using Fintype.card_le_of_surjective τ surj
+  let h := fun x => ℓ+r+c+b-1 ≤ (B.filter (A x)).card
+  have highCol : Col A (B.filter h) (ℓ-1) := by
+    by_contra hi
+    exact wideEnds o hℓ hr cap π τ surj deg no rfl (long o hℓ hi)
+  let L := B.filter (fun x => ¬ h x)
+  have inn : ∀ x ∈ L, ℓ+r+c+b-1 ≤ (B.filter (fun y => A y x)).card := by
+    intro x hx
+    obtain ⟨m, n⟩ := mem_filter.mp hx
+    unfold h at n
+    have := deg x m
+    omega
+  have lowCol := crownLow o hℓ hr π τ (filter_subset _ _) inn no
+  exact bad (monoCol (glue (p := h) highCol lowCol) (by omega))
+/-- Burr's bound for a directed spine with many terminal centres. -/
+theorem wideTree (hℓ : 1 ≤ ℓ) (hr : 1 ≤ r) (cap : r ≤ 2*b+2 ∨ ℓ+r ≤ 2*b+c+5) (budget : ℓ ≤ 2*c+1)
+    (π : Fin b → Fin ℓ) (τ : Fin c → Fin r) (surj : Function.Surjective τ) (V : Type) [Fintype V] (D : Digraph V)
+    (chi : ((2 * Fintype.card (Nodes ℓ r c b) - 2 : ℕ) : ℕ∞) ≤ (fromRel D.Adj).chromaticNumber) :
+    OMA.S_opg_oriented_trees_in_n_chromatic_digraphs.ContainsSubdigraph D (crown π τ) := by
+  have size : Fintype.card (Nodes ℓ r c b) = ℓ+r+c+b := by simp [Nodes]; omega
+  rw [size] at chi
+  let n := Fintype.equivFin V
+  obtain ⟨A, hA⟩ : ∃ A : V → V → Prop, ∀ x y, A x y ↔ D.Adj x y ∧ x ≠ y ∧ (D.Adj y x → n x < n y) :=
+    ⟨_, fun _ _ => Iff.rfl⟩
+  have o : ∀ x y, A x y → ¬ A y x := by
+    intro x y h h'
+    obtain ⟨a, -, u⟩ := (hA _ _).mp h
+    obtain ⟨a', -, u'⟩ := (hA _ _).mp h'
+    exact lt_asymm (u a') (u' a)
+  have high : ¬ Col A univ (2 * (ℓ + r + c + b) - 3) := by
+    rintro ⟨f, lt, pr⟩
+    have one : ∀ x y, x ≠ y → D.Adj x y → f x ≠ f y := by
+      intro x y ne a
+      by_cases back : D.Adj y x
+      · rcases lt_trichotomy (n x) (n y) with q | q | q
+        · exact pr x (mem_univ _) y (mem_univ _) ((hA _ _).mpr ⟨a, ne, fun _ => q⟩)
+        · exact (ne (n.injective q)).elim
+        · exact (pr y (mem_univ _) x (mem_univ _) ((hA _ _).mpr ⟨back, ne.symm, fun _ => q⟩)).symm
+      · exact pr x (mem_univ _) y (mem_univ _) ((hA _ _).mpr ⟨a, ne, fun h => (back h).elim⟩)
+    have col : (fromRel D.Adj).Colorable (2 * (ℓ + r + c + b) - 3) :=
+      ⟨Coloring.mk (fun x => ⟨f x, lt x (mem_univ _)⟩) (by
+        intro x y a e
+        obtain ⟨ne, a⟩ := (fromRel_adj _ _ _).mp a
+        have e := congrArg Fin.val e
+        rcases a with a | a
+        · exact one x y ne a e
+        · exact one y x ne.symm a e.symm)⟩
+    have le := chi.trans (chromaticNumber_le_iff_colorable.mpr col)
+    have : 2 * (ℓ + r + c + b) - 2 ≤ 2 * (ℓ + r + c + b) - 3 := by exact_mod_cast le
+    omega
+  obtain ⟨f,fi,_,fa⟩ := wideRel o hℓ hr cap budget π τ surj univ high
+  exact ⟨f,fi,fun i j h => ((hA _ _).mp (fa i j h)).1⟩
+open OMA.S_opg_oriented_trees_in_n_chromatic_digraphs
+
+/-- Official form on `Fin k`. The two steps from `wideRel` follow `crownTree` and `crownFin`. -/
+theorem wideFin (hℓ : 1 ≤ ℓ) (hr : 1 ≤ r)
+    (cap : r ≤ 2*b+2 ∨ ℓ+r ≤ 2*b+c+5) (budget : ℓ ≤ 2*c+1) (π : Fin b → Fin ℓ) (τ : Fin c → Fin r)
+    (surj : Function.Surjective τ)
+    {k : ℕ} (eq : k = ℓ+r+c+b)
+    (σ : Fin k ≃ Nodes ℓ r c b) (T : Digraph (Fin k))
+    (lab : ∀ i j, T.Adj i j ↔ (crown π τ).Adj (σ i) (σ j)) :
+    IsOrientedTree T ∧ ∀ (V : Type) [Fintype V] (D : Digraph V),
+      ((2*k-2 : ℕ) : ℕ∞) ≤ (fromRel D.Adj).chromaticNumber → ContainsSubdigraph D T := by
+  have t := crownOriented hℓ π τ
+  have iso : fromRel T.Adj ≃g fromRel (crown π τ).Adj :=
+    { toEquiv := σ
+      map_rel_iff' := by
+        intro i j
+        simp only [fromRel_adj,lab,ne_eq,σ.injective.eq_iff] }
+  refine ⟨⟨fun i j h g => t.1 _ _ ((lab _ _).mp h) ((lab _ _).mp g),
+    iso.isTree_iff.mpr t.2⟩,?_⟩
+  intro V _ D high
+  have size : Fintype.card (Nodes ℓ r c b) = k := by simp [Nodes,eq]; omega
+  obtain ⟨f,fi,fa⟩ := wideTree hℓ hr cap budget π τ surj V D (by rw [size]; exact high)
+  exact ⟨f ∘ σ,fi.comp σ.injective,fun i j h => fa _ _ ((lab i j).mp h)⟩
+end CLBurrFam
